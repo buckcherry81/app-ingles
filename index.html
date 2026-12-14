@@ -548,17 +548,35 @@
               <tr>
                 <th class="px-4 py-3 whitespace-nowrap">
                   <div class="flex flex-col gap-1">
-                    <span>Estado</span>
+                    <button type="button" onclick="handleSort('learned')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-indigo-700 transition text-left w-fit" title="Ordenar por estado (Aprendidas / Pendientes)">
+                      <span>Estado</span>
+                      <span id="sortIcon-learned" class="text-[11px] text-slate-400">⇅</span>
+                    </button>
                     <label class="inline-flex items-center gap-1.5 font-medium normal-case text-[11px] text-slate-600 cursor-pointer select-none">
                       <input id="hideLearnedCheckbox" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
                       <span>Ocultar aprendidas</span>
                     </label>
                   </div>
                 </th>
-                <th class="px-4 py-3">Inglés</th>
+                <th class="px-4 py-3 whitespace-nowrap">
+                  <button type="button" onclick="handleSort('english')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-indigo-700 transition" title="Ordenar alfabéticamente (A-Z / Z-A)">
+                    <span>Inglés</span>
+                    <span id="sortIcon-english" class="text-[11px] text-slate-400">⇅</span>
+                  </button>
+                </th>
                 <th class="px-4 py-3">Español</th>
-                <th class="px-4 py-3">Categoría</th>
-                <th class="px-4 py-3">Nivel</th>
+                <th class="px-4 py-3 whitespace-nowrap">
+                  <button type="button" onclick="handleSort('category')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-indigo-700 transition" title="Ordenar categorías alfabéticamente (A-Z / Z-A)">
+                    <span>Categoría</span>
+                    <span id="sortIcon-category" class="text-[11px] text-indigo-600">▲</span>
+                  </button>
+                </th>
+                <th class="px-4 py-3 whitespace-nowrap">
+                  <button type="button" onclick="handleSort('level')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-indigo-700 transition" title="Ordenar por nivel (Básico / Avanzado)">
+                    <span>Nivel</span>
+                    <span id="sortIcon-level" class="text-[11px] text-slate-400">⇅</span>
+                  </button>
+                </th>
                 <th class="px-4 py-3">Notas / Ejemplo</th>
                 <th class="px-4 py-3 text-right">Acciones</th>
               </tr>
@@ -1254,7 +1272,12 @@
       { id: "exp_v3", english: "Thorough", spanish: "Minucioso / Exhaustivo / Completo", category: "Vocabulary", notes: "They did a very thorough check of the system.", learned: false },
       { id: "exp_v4", english: "Insight", spanish: "Perspectiva / Visión profunda / Comprensión", category: "Vocabulary", notes: "The book offers great insight into how habits work.", learned: false },
       { id: "exp_v5", english: "Resilient", spanish: "Resiliente / Capaz de adaptarse y recuperarse", category: "Vocabulary", notes: "Children are often much more resilient than we think.", learned: false }
-    ].map(item => ({ ...item, level: ADVANCED_IDS.has(item.id) ? 'Avanzado' : 'Básico' }));
+    ].map(item => ({
+      ...item,
+      english: capitalizeFirst(item.english),
+      spanish: capitalizeFirst(item.spanish),
+      level: ADVANCED_IDS.has(item.id) ? 'Avanzado' : 'Básico'
+    }));
 
     // =========================================================================
     // CONTENIDO INICIAL DE CONNECTING WORDS
@@ -1712,6 +1735,8 @@
     let currentCategory = 'all';
     let currentStatus = 'all';
     let currentLevel = 'all';
+    let sortColumn = 'category'; // 'learned' | 'english' | 'category' | 'level'
+    let sortDirection = 'asc';   // 'asc' | 'desc'
     let currentSoundGroup = 'all';
     let currentSoundLevel = 'all';
     let globalRate = 1.0;
@@ -1750,6 +1775,15 @@
 
     function normalizeKey(str) {
       return String(str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    /**
+     * Pone en mayúscula la primera letra de una cadena (respetando signos iniciales como ¡ o ¿).
+     */
+    function capitalizeFirst(str) {
+      const cleaned = String(str || '').trim();
+      if (!cleaned) return '';
+      return cleaned.replace(/^([^a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]*)([a-zA-Záéíóúüñ])/, (_, prefix, ch) => prefix + ch.toUpperCase());
     }
 
     /**
@@ -1893,6 +1927,11 @@
           : 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200';
       });
 
+      resetSort();
+      if (tabId === 'table' && vocabList.length) {
+        renderVocabTable();
+      }
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1904,20 +1943,31 @@
       const existingIds = new Set(savedList.map(i => i.id));
       let changed = false;
 
-      INITIAL_DATA.forEach(item => {
-        const key = normalizeKey(item.english);
-        if (!existingIds.has(item.id) && !existingKeys.has(key)) {
-          savedList.push({ ...item });
-          existingKeys.add(key);
-          existingIds.add(item.id);
+      // Garantizar nivel en todas las entradas existentes y primera letra en mayúscula
+      savedList.forEach(item => {
+        if (!item.level || (item.level !== 'Básico' && item.level !== 'Avanzado')) {
+          item.level = ADVANCED_IDS.has(item.id) ? 'Avanzado' : 'Básico';
+          changed = true;
+        }
+        const capEn = capitalizeFirst(item.english);
+        const capEs = capitalizeFirst(item.spanish);
+        if (item.english !== capEn) {
+          item.english = capEn;
+          changed = true;
+        }
+        if (item.spanish !== capEs) {
+          item.spanish = capEs;
           changed = true;
         }
       });
 
-      // Garantizar nivel en todas las entradas existentes
-      savedList.forEach(item => {
-        if (!item.level || (item.level !== 'Básico' && item.level !== 'Avanzado')) {
-          item.level = ADVANCED_IDS.has(item.id) ? 'Avanzado' : 'Básico';
+      // Añadir nuevas entradas del diccionario base sin duplicar existentes
+      INITIAL_DATA.forEach(baseItem => {
+        const key = normalizeKey(baseItem.english);
+        if (!existingIds.has(baseItem.id) && !existingKeys.has(key)) {
+          savedList.push({ ...baseItem });
+          existingIds.add(baseItem.id);
+          existingKeys.add(key);
           changed = true;
         }
       });
@@ -2015,6 +2065,7 @@
       container.querySelectorAll('.cat-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           currentCategory = btn.dataset.cat;
+          resetSort();
           renderCategoryFilters();
           renderVocabTable();
         });
@@ -2076,10 +2127,31 @@
         return true;
       });
 
-      // Ordenar por categoría y alfabéticamente (A-Z)
+      updateSortIndicators();
+
+      // Ordenar según la columna y dirección seleccionadas
       filtered.sort((a, b) => {
-        const catCompare = a.category.localeCompare(b.category, 'es');
-        if (catCompare !== 0) return catCompare;
+        let primary = 0;
+        if (sortColumn === 'english') {
+          primary = a.english.localeCompare(b.english, 'en', { sensitivity: 'base' });
+        } else if (sortColumn === 'category') {
+          primary = a.category.localeCompare(b.category, 'es', { sensitivity: 'base' });
+        } else if (sortColumn === 'learned') {
+          // 'asc' = Aprendidas primero; 'desc' = Pendientes primero
+          const aVal = a.learned ? 0 : 1;
+          const bVal = b.learned ? 0 : 1;
+          primary = aVal - bVal;
+        } else if (sortColumn === 'level') {
+          // 'asc' = Básico primero; 'desc' = Avanzado primero
+          const aVal = a.level === 'Básico' ? 0 : 1;
+          const bVal = b.level === 'Básico' ? 0 : 1;
+          primary = aVal - bVal;
+        }
+
+        if (primary !== 0) {
+          return sortDirection === 'asc' ? primary : -primary;
+        }
+        // Desempate alfabético por inglés (A-Z)
         return a.english.localeCompare(b.english, 'en', { sensitivity: 'base' });
       });
 
@@ -2115,27 +2187,57 @@
                 <span class="font-bold text-slate-900">${escapeHtml(item.english)}</span>
               </div>
             </td>
-            <td class="px-4 py-3 text-slate-700">${escapeHtml(item.spanish)}</td>
+            <td class="px-4 py-3 text-slate-700 font-medium">${escapeHtml(item.spanish)}</td>
             <td class="px-4 py-3 whitespace-nowrap">
-              <span data-tooltip="${escapeHtml(meta.tooltip)}" class="cat-tooltip inline-block px-2.5 py-1 rounded-lg text-xs font-semibold border ${meta.color}">
+              <span data-tooltip="${escapeHtml(meta.tooltip)}" class="cat-tooltip inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold border ${meta.color}">
                 ${escapeHtml(meta.label)}
               </span>
             </td>
             <td class="px-4 py-3 whitespace-nowrap">
-              <button type="button" onclick="toggleLevel('${escapeHtml(item.id)}')" title="Haz clic para cambiar entre Básico y Avanzado" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${isAdv ? 'bg-violet-50 text-violet-700 border-violet-200 hover:bg-violet-100' : 'bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100'}">
-                ${escapeHtml(item.level)}
+              <button type="button" onclick="toggleLevel('${escapeHtml(item.id)}')" title="Clic para cambiar entre Básico y Avanzado" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${isAdv ? 'bg-violet-50 text-violet-700 border-violet-200 hover:bg-violet-100' : 'bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100'}">
+                ${escapeHtml(item.level || 'Básico')}
               </button>
             </td>
-            <td class="px-4 py-3 min-w-[260px] max-w-md">${formatNotesWithAudio(item.notes)}</td>
+            <td class="px-4 py-3 text-sm max-w-md">${formatNotesWithAudio(item.notes)}</td>
             <td class="px-4 py-3 whitespace-nowrap text-right">
               <div class="inline-flex items-center gap-1">
-                <button type="button" onclick="openEditModal('${escapeHtml(item.id)}')" title="Editar" class="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition">✏️</button>
-                <button type="button" onclick="deleteEntry('${escapeHtml(item.id)}')" title="Eliminar" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition">🗑️</button>
+                <button type="button" onclick="openEditModal('${escapeHtml(item.id)}')" title="Editar entrada" class="p-1.5 rounded-lg text-slate-500 hover:text-indigo-700 hover:bg-indigo-50 transition">✏️</button>
+                <button type="button" onclick="deleteEntry('${escapeHtml(item.id)}')" title="Eliminar entrada" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-700 hover:bg-rose-50 transition">🗑️</button>
               </div>
             </td>
           </tr>
         `;
       }).join('');
+    }
+
+    function resetSort() {
+      sortColumn = 'category';
+      sortDirection = 'asc';
+    }
+
+    function handleSort(column) {
+      if (sortColumn === column) {
+        sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+      } else {
+        sortColumn = column;
+        sortDirection = 'asc';
+      }
+      renderVocabTable();
+    }
+
+    function updateSortIndicators() {
+      const cols = ['learned', 'english', 'category', 'level'];
+      cols.forEach(col => {
+        const icon = document.getElementById(`sortIcon-${col}`);
+        if (!icon) return;
+        if (col === sortColumn) {
+          icon.textContent = sortDirection === 'asc' ? '▲' : '▼';
+          icon.className = 'text-[11px] text-indigo-600 font-bold';
+        } else {
+          icon.textContent = '⇅';
+          icon.className = 'text-[11px] text-slate-400';
+        }
+      });
     }
 
     function toggleLearned(id) {
@@ -2616,8 +2718,8 @@
                 const k = keys.find(key => patterns.some(p => key.toLowerCase().includes(p)));
                 return k ? String(row[k]).trim() : '';
               };
-              const english = findCol(['ingl', 'english', 'word', 'term', 'expres']);
-              const spanish = findCol(['espa', 'spanish', 'traduc', 'meaning', 'signif']);
+              const english = capitalizeFirst(findCol(['ingl', 'english', 'word', 'term', 'expres']));
+              const spanish = capitalizeFirst(findCol(['espa', 'spanish', 'traduc', 'meaning', 'signif']));
               const notes = findCol(['nota', 'ejem', 'note', 'example']);
               const levelRaw = findCol(['nivel', 'level']);
               const level = /avanz|adv/i.test(levelRaw) ? 'Avanzado' : 'Básico';
@@ -2754,8 +2856,8 @@
         const id = document.getElementById('editId').value;
         const item = vocabList.find(i => i.id === id);
         if (!item) return;
-        item.english = document.getElementById('editEnglish').value.trim();
-        item.spanish = document.getElementById('editSpanish').value.trim();
+        item.english = capitalizeFirst(document.getElementById('editEnglish').value);
+        item.spanish = capitalizeFirst(document.getElementById('editSpanish').value);
         item.category = document.getElementById('editCategory').value;
         item.level = document.getElementById('editLevel').value;
         item.notes = document.getElementById('editNotes').value.trim();
@@ -2901,8 +3003,8 @@
       // Alta manual
       document.getElementById('addEntryForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const english = document.getElementById('addEnglish').value.trim();
-        const spanish = document.getElementById('addSpanish').value.trim();
+        const english = capitalizeFirst(document.getElementById('addEnglish').value);
+        const spanish = capitalizeFirst(document.getElementById('addSpanish').value);
         const category = document.getElementById('addCategory').value;
         const level = document.getElementById('addLevel').value;
         const notes = document.getElementById('addNotes').value.trim();
@@ -2974,8 +3076,8 @@
             if (!Array.isArray(parsed)) throw new Error();
             vocabList = parsed.map(item => ({
               id: item.id || ('json_' + Math.random().toString(36).slice(2, 9)),
-              english: String(item.english || '').trim(),
-              spanish: String(item.spanish || '').trim(),
+              english: capitalizeFirst(item.english),
+              spanish: capitalizeFirst(item.spanish),
               category: item.category || 'Vocabulary',
               level: item.level === 'Avanzado' ? 'Avanzado' : (ADVANCED_IDS.has(item.id) ? 'Avanzado' : 'Básico'),
               notes: String(item.notes || '').trim(),
