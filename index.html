@@ -120,6 +120,25 @@
       background-color: #2563eb;
       color: #ffffff;
     }
+    @media (max-width: 767px) {
+      .cw-speak-btn {
+        width: 2.15rem;
+        height: 2.15rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    /* Separación entre vista de escritorio (incluyendo Preview dividido) y móviles reales (< 520px) */
+    @media (min-width: 521px) {
+      .mobile-dict-only {
+        display: none !important;
+      }
+    }
+    @media (max-width: 520px) {
+      .desktop-dict-only {
+        display: none !important;
+      }
+    }
 
     /* Resaltado de palabras objetivo en Los 44 sonidos del inglés */
     .sound-highlight {
@@ -158,8 +177,8 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- CABECERA FIJA -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+  <!-- CABECERA FIJA (fija en ordenador/Preview y fluida en móviles estrechos) -->
+  <header class="relative sm:sticky sm:top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <!-- Marca y título -->
@@ -239,7 +258,15 @@
   </header>
 
   <!-- NOTIFICACIÓN TOAST -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700 transition-all"></div>
+  <div id="toast" class="fixed bottom-20 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700 transition-all"></div>
+
+  <!-- BOTÓN FLOTANTE VOLVER ARRIBA -->
+  <button id="scrollToTopBtn" type="button" title="Volver arriba" aria-label="Volver arriba" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-indigo-600/25 border border-indigo-500/40 opacity-0 pointer-events-none translate-y-2 transition-all duration-200">
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+    <span>Arriba</span>
+  </button>
 
   <!-- CONTENIDO PRINCIPAL -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
@@ -334,33 +361,24 @@
         <!-- Recomendación de navegador -->
         <div class="mt-4 flex items-start gap-2.5 p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-xs sm:text-sm text-sky-900">
           <span class="text-base leading-none mt-0.5">🌐</span>
-          <p class="leading-relaxed">
-            <strong>Navegador recomendado:</strong> Aunque la aplicación funciona en todos los navegadores modernos (Chrome, Safari, Firefox, etc.), se recomienda utilizar <strong>Microsoft Edge</strong> por la gran naturalidad de sus voces integradas en inglés y español y su excelente soporte de reconocimiento de voz.
-          </p>
+          <p><strong>Recomendación de navegador:</strong> Para disfrutar de las mejores voces naturales en inglés y del dictado por voz continuo, te recomendamos usar <strong>Microsoft Edge</strong> o <strong>Google Chrome</strong>.</p>
         </div>
       </div>
 
       <!-- 1. Diccionario -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-2">
           <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
             <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 inline-flex items-center justify-center text-sm">1</span>
             Diccionario
           </h3>
-          <button type="button" onclick="switchTab('table')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">Abrir Diccionario →</button>
+          <button type="button" onclick="switchTab('table')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">Abrir →</button>
         </div>
         <p class="text-sm text-slate-600 leading-relaxed">
-          Es tu base de datos personal de vocabulario y expresiones, organizada automáticamente <strong>por categoría y en orden alfabético (A–Z)</strong>.
+          Tu base de datos personal organizada por categorías, niveles (<strong>Básico / Avanzado</strong>) y estado (<em>Pendiente / Aprendida</em>), con audio normal y lento tanto en las palabras como en sus ejemplos.
         </p>
-        <ul class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm text-slate-600">
-          <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>Control de estado:</strong> Cambia cualquier palabra entre <em>Pendiente</em> y <em>Aprendida</em> y usa <strong>«Ocultar aprendidas»</strong> para enfocarte en lo pendiente.</span></li>
-          <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>Nivel Básico / Avanzado:</strong> Filtra por nivel o haz clic en la etiqueta de cualquier fila para reclasificarla al instante.</span></li>
-          <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>Audio en palabras y ejemplos:</strong> Cada término y su ejemplo en inglés cuentan con botones de audio normal (🔊) y lento (🐢), omitiendo automáticamente las aclaraciones en español.</span></li>
-          <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>Buscador, edición y tooltips:</strong> Busca al instante, edita cualquier fila y pasa el ratón sobre las categorías para ver su significado.</span></li>
-        </ul>
 
-        <!-- Tabla de categorías -->
-        <div class="overflow-x-auto rounded-xl border border-slate-200 mt-2">
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
           <table class="min-w-full divide-y divide-slate-200 text-sm">
             <thead class="bg-slate-50 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
               <tr>
@@ -528,24 +546,63 @@
           </div>
         </div>
 
-        <!-- Filtros de categoría -->
-        <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Filtros de categoría y contador -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
           <div id="categoryFilterContainer" class="flex flex-wrap items-center gap-1.5"></div>
-          <div class="flex items-center gap-3 text-xs text-slate-500">
-            <span id="resultsCount" class="font-semibold text-slate-700">0 resultados</span>
-            <button type="button" onclick="switchTab('manage')" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-semibold hover:bg-indigo-100 transition">
-              + Añadir palabra
-            </button>
-          </div>
+          <span id="resultsCount" class="text-xs font-semibold text-slate-500 whitespace-nowrap">0 resultados</span>
         </div>
       </div>
 
-      <!-- Tabla del Diccionario -->
+      <!-- Tabla del Diccionario (escritorio) y Tarjetas (móvil) -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
+        <!-- Controles rápidos solo para móvil -->
+        <div class="mobile-dict-only p-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+            <input id="hideLearnedCheckboxMobile" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+            <span>Ocultar aprendidas</span>
+          </label>
+          <div class="flex items-center gap-1.5">
+            <label for="mobileSortSelect" class="text-xs font-semibold text-slate-500">Orden:</label>
+            <select id="mobileSortSelect" class="text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="category-asc">Categoría (A–Z)</option>
+              <option value="category-desc">Categoría (Z–A)</option>
+              <option value="english-asc">Inglés (A–Z)</option>
+              <option value="english-desc">Inglés (Z–A)</option>
+              <option value="learned-asc">Aprendidas primero</option>
+              <option value="learned-desc">Pendientes primero</option>
+              <option value="level-asc">Básico primero</option>
+              <option value="level-desc">Avanzado primero</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Vista de tarjetas para móvil -->
+        <div id="vocabMobileCards" class="mobile-dict-only divide-y divide-slate-200"></div>
+
+        <!-- Vista de tabla para tablet/escritorio -->
+        <div class="desktop-dict-only overflow-x-auto">
           <table class="min-w-full divide-y divide-slate-200 text-sm">
             <thead class="bg-slate-50 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
               <tr>
+                <th class="px-4 py-3 whitespace-nowrap">
+                  <button type="button" onclick="handleSort('english')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-indigo-700 transition" title="Ordenar alfabéticamente (A-Z / Z-A)">
+                    <span>Inglés</span>
+                    <span id="sortIcon-english" class="text-[11px] text-slate-400">⇅</span>
+                  </button>
+                </th>
+                <th class="px-4 py-3">Español</th>
+                <th class="px-4 py-3 whitespace-nowrap">
+                  <button type="button" onclick="handleSort('category')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-indigo-700 transition" title="Ordenar categorías alfabéticamente (A-Z / Z-A)">
+                    <span>Categoría</span>
+                    <span id="sortIcon-category" class="text-[11px] text-slate-400">⇅</span>
+                  </button>
+                </th>
+                <th class="px-4 py-3 whitespace-nowrap">
+                  <button type="button" onclick="handleSort('level')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-indigo-700 transition" title="Ordenar por nivel (Básico / Avanzado)">
+                    <span>Nivel</span>
+                    <span id="sortIcon-level" class="text-[11px] text-slate-400">⇅</span>
+                  </button>
+                </th>
                 <th class="px-4 py-3 whitespace-nowrap">
                   <div class="flex flex-col gap-1">
                     <button type="button" onclick="handleSort('learned')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-indigo-700 transition text-left w-fit" title="Ordenar por estado (Aprendidas / Pendientes)">
@@ -557,25 +614,6 @@
                       <span>Ocultar aprendidas</span>
                     </label>
                   </div>
-                </th>
-                <th class="px-4 py-3 whitespace-nowrap">
-                  <button type="button" onclick="handleSort('english')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-indigo-700 transition" title="Ordenar alfabéticamente (A-Z / Z-A)">
-                    <span>Inglés</span>
-                    <span id="sortIcon-english" class="text-[11px] text-slate-400">⇅</span>
-                  </button>
-                </th>
-                <th class="px-4 py-3">Español</th>
-                <th class="px-4 py-3 whitespace-nowrap">
-                  <button type="button" onclick="handleSort('category')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-indigo-700 transition" title="Ordenar categorías alfabéticamente (A-Z / Z-A)">
-                    <span>Categoría</span>
-                    <span id="sortIcon-category" class="text-[11px] text-indigo-600">▲</span>
-                  </button>
-                </th>
-                <th class="px-4 py-3 whitespace-nowrap">
-                  <button type="button" onclick="handleSort('level')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-indigo-700 transition" title="Ordenar por nivel (Básico / Avanzado)">
-                    <span>Nivel</span>
-                    <span id="sortIcon-level" class="text-[11px] text-slate-400">⇅</span>
-                  </button>
                 </th>
                 <th class="px-4 py-3">Notas / Ejemplo</th>
                 <th class="px-4 py-3 text-right">Acciones</th>
@@ -1735,27 +1773,31 @@
     let currentCategory = 'all';
     let currentStatus = 'all';
     let currentLevel = 'all';
-    let sortColumn = 'category'; // 'learned' | 'english' | 'category' | 'level'
+    let sortColumn = null; // null (orden inicial) | 'learned' | 'english' | 'category' | 'level'
     let sortDirection = 'asc';   // 'asc' | 'desc'
     let currentSoundGroup = 'all';
     let currentSoundLevel = 'all';
     let globalRate = 1.0;
     let availableVoices = [];
-    let pendingExcelRows = [];
-
-    // Estado del traductor de voz
-    let trDirection = 'es-en'; // 'es-en' | 'en-es'
+    let trDirection = 'es-en';
     let recognition = null;
     let isListening = false;
     let manualStopRequested = false;
     let accumulatedFinalTranscript = '';
     let latestInterimTranscript = '';
+    let pendingExcelRows = [];
 
     // =========================================================================
     // UTILIDADES GENERALES
     // =========================================================================
+    function capitalizeFirst(str) {
+      const trimmed = String(str || '').trim();
+      if (!trimmed) return '';
+      return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+    }
+
     function escapeHtml(str) {
-      return String(str || '')
+      return String(str ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -1763,262 +1805,214 @@
         .replace(/'/g, '&#39;');
     }
 
+    function normalizeKey(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
     function showToast(message) {
       const toast = document.getElementById('toast');
+      if (!toast) return;
       toast.textContent = message;
       toast.classList.remove('hidden');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
-      }, 3000);
+      }, 3200);
     }
 
-    function normalizeKey(str) {
-      return String(str || '').trim().toLowerCase().replace(/\s+/g, ' ');
-    }
-
-    /**
-     * Pone en mayúscula la primera letra de una cadena (respetando signos iniciales como ¡ o ¿).
-     */
-    function capitalizeFirst(str) {
-      const cleaned = String(str || '').trim();
-      if (!cleaned) return '';
-      return cleaned.replace(/^([^a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]*)([a-zA-Záéíóúüñ])/, (_, prefix, ch) => prefix + ch.toUpperCase());
-    }
-
-    /**
-     * Vincula un botón "✕" de borrado rápido a un cuadro de búsqueda.
-     * Solo se muestra cuando el campo tiene texto y al pulsarlo limpia y refresca resultados.
-     */
     function setupSearchClear(inputId, clearBtnId, onClearCallback) {
       const input = document.getElementById(inputId);
       const clearBtn = document.getElementById(clearBtnId);
       if (!input || !clearBtn) return;
 
-      const syncVisibility = () => {
+      const toggleBtn = () => {
         clearBtn.classList.toggle('hidden', input.value.length === 0);
       };
 
-      input.addEventListener('input', syncVisibility);
+      input.addEventListener('input', toggleBtn);
       clearBtn.addEventListener('click', () => {
         input.value = '';
-        syncVisibility();
-        input.focus();
+        toggleBtn();
         if (typeof onClearCallback === 'function') onClearCallback();
+        input.focus();
       });
-
-      syncVisibility();
+      toggleBtn();
     }
 
     // =========================================================================
-    // MOTOR DE VOZ (SÍNCRONO Y FIABLE EN EDGE / CHROME / SAFARI)
+    // SÍNTESIS DE VOZ (INGLÉS Y ESPAÑOL)
     // =========================================================================
     function loadVoices() {
       if (!('speechSynthesis' in window)) return;
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices.length) return;
-      availableVoices = voices;
-
-      const enVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
       const select = document.getElementById('voiceSelect');
-      const savedVoiceName = localStorage.getItem(STORAGE_KEY_VOICE) || '';
+      if (!select) return;
 
-      select.innerHTML = '';
-      if (!enVoices.length) {
-        select.innerHTML = '<option value="">Voz del sistema (EN)</option>';
+      const allVoices = window.speechSynthesis.getVoices() || [];
+      const enVoices = allVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+      availableVoices = enVoices.length ? enVoices : allVoices;
+
+      if (!availableVoices.length) {
+        select.innerHTML = '<option value="">Voz predeterminada</option>';
         return;
       }
 
-      enVoices.forEach(v => {
-        const opt = document.createElement('option');
-        opt.value = v.name;
-        opt.textContent = `${v.name} (${v.lang})`;
-        select.appendChild(opt);
+      const savedVoiceURI = localStorage.getItem(STORAGE_KEY_VOICE) || '';
+      select.innerHTML = availableVoices.map(v => {
+        const selected = v.voiceURI === savedVoiceURI ? 'selected' : '';
+        return `<option value="${escapeHtml(v.voiceURI)}" ${selected}>${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`;
+      }).join('');
+
+      if (!savedVoiceURI) {
+        const preferred = availableVoices.find(v => /en-(GB|US)/i.test(v.lang) && /natural|neural|google|daniel|samantha|libby|aria/i.test(v.name))
+          || availableVoices.find(v => /en-(GB|US)/i.test(v.lang))
+          || availableVoices[0];
+        if (preferred) {
+          select.value = preferred.voiceURI;
+        }
+      }
+    }
+
+    function speakText(text, rateOverride = null) {
+      const clean = String(text || '').trim();
+      if (!clean) return;
+      if (!('speechSynthesis' in window)) {
+        showToast('Tu navegador no soporta reproducción de voz.');
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(clean);
+      const selectedURI = document.getElementById('voiceSelect')?.value;
+      const voice = availableVoices.find(v => v.voiceURI === selectedURI)
+        || availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+
+      if (voice) {
+        utterance.voice = voice;
+        utterance.lang = voice.lang;
+      } else {
+        utterance.lang = 'en-US';
+      }
+      utterance.rate = rateOverride !== null ? rateOverride : globalRate;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakSpanishText(text, rateOverride = 1.0) {
+      const clean = String(text || '').trim();
+      if (!clean) return;
+      if (!('speechSynthesis' in window)) {
+        showToast('Tu navegador no soporta reproducción de voz.');
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(clean);
+      const allVoices = window.speechSynthesis.getVoices() || [];
+      const esVoice = allVoices.find(v => v.lang && /^es(-ES)?$/i.test(v.lang))
+        || allVoices.find(v => v.lang && v.lang.toLowerCase().startsWith('es'));
+
+      if (esVoice) {
+        utterance.voice = esVoice;
+        utterance.lang = esVoice.lang;
+      } else {
+        utterance.lang = 'es-ES';
+      }
+      utterance.rate = rateOverride;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // =========================================================================
+    // NAVEGACIÓN ENTRE PESTAÑAS
+    // =========================================================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
       });
 
-      if (savedVoiceName && enVoices.some(v => v.name === savedVoiceName)) {
-        select.value = savedVoiceName;
-      } else {
-        const preferred =
-          enVoices.find(v => /natural/i.test(v.name) && /en-US|en-GB/i.test(v.lang)) ||
-          enVoices.find(v => /google|microsoft/i.test(v.name) && /en-US|en-GB/i.test(v.lang)) ||
-          enVoices[0];
-        if (preferred) select.value = preferred.name;
-      }
-    }
-
-    function speakText(rawText, customRate) {
-      const text = String(rawText || '').trim();
-      if (!text) {
-        showToast('No hay texto para reproducir.');
-        return;
-      }
-      if (!('speechSynthesis' in window)) {
-        showToast('Tu navegador no soporta síntesis de voz.');
-        return;
-      }
-
-      const synth = window.speechSynthesis;
-      synth.cancel();
-      if (synth.paused) synth.resume();
-
-      // Reemplaza "/" por pausa natural para que no lea "slash"
-      const cleanText = text.replace(/\s*\/\s*/g, '. ');
-      const utter = new SpeechSynthesisUtterance(cleanText);
-      utter.lang = 'en-US';
-      utter.rate = typeof customRate === 'number' ? customRate : globalRate;
-
-      const selectedName = document.getElementById('voiceSelect')?.value;
-      const chosen = availableVoices.find(v => v.name === selectedName);
-      if (chosen) {
-        utter.voice = chosen;
-        utter.lang = chosen.lang;
-      }
-
-      window._currentUtterance = utter;
-      synth.speak(utter);
-    }
-
-    function speakSpanishText(rawText, customRate) {
-      const text = String(rawText || '').trim();
-      if (!text) {
-        showToast('No hay texto en español para reproducir.');
-        return;
-      }
-      if (!('speechSynthesis' in window)) {
-        showToast('Tu navegador no soporta síntesis de voz.');
-        return;
-      }
-
-      const synth = window.speechSynthesis;
-      synth.cancel();
-      if (synth.paused) synth.resume();
-
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'es-ES';
-      utter.rate = typeof customRate === 'number' ? customRate : globalRate;
-
-      const esVoices = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('es'));
-      const preferredEs =
-        esVoices.find(v => /natural/i.test(v.name) && /es-ES/i.test(v.lang)) ||
-        esVoices.find(v => /es-ES/i.test(v.lang)) ||
-        esVoices[0];
-      if (preferredEs) {
-        utter.voice = preferredEs;
-        utter.lang = preferredEs.lang;
-      }
-
-      window._currentUtterance = utter;
-      synth.speak(utter);
-    }
-
-    // =========================================================================
-    // NAVEGACIÓN POR PESTAÑAS
-    // =========================================================================
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      const target = document.getElementById(`tab-${tabId}`);
-      if (target) target.classList.remove('hidden');
-
       document.querySelectorAll('.tab-btn').forEach(btn => {
-        const active = btn.dataset.tab === tabId;
-        btn.className = active
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = isActive
           ? 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm'
           : 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200';
       });
 
       resetSort();
-      if (tabId === 'table' && vocabList.length) {
+      if (tabName === 'table') {
         renderVocabTable();
       }
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // =========================================================================
-    // CARGA, FUSIÓN Y LIMPIEZA DE DUPLICADOS DEL DICCIONARIO
+    // GESTIÓN Y ALMACENAMIENTO DEL DICCIONARIO
     // =========================================================================
-    function mergeNewEntries(savedList) {
-      const existingKeys = new Set(savedList.map(i => normalizeKey(i.english)));
-      const existingIds = new Set(savedList.map(i => i.id));
-      let changed = false;
-
-      // Garantizar nivel en todas las entradas existentes y primera letra en mayúscula
-      savedList.forEach(item => {
-        if (!item.level || (item.level !== 'Básico' && item.level !== 'Avanzado')) {
-          item.level = ADVANCED_IDS.has(item.id) ? 'Avanzado' : 'Básico';
-          changed = true;
-        }
-        const capEn = capitalizeFirst(item.english);
-        const capEs = capitalizeFirst(item.spanish);
-        if (item.english !== capEn) {
-          item.english = capEn;
-          changed = true;
-        }
-        if (item.spanish !== capEs) {
-          item.spanish = capEs;
-          changed = true;
-        }
-      });
-
-      // Añadir nuevas entradas del diccionario base sin duplicar existentes
-      INITIAL_DATA.forEach(baseItem => {
-        const key = normalizeKey(baseItem.english);
-        if (!existingIds.has(baseItem.id) && !existingKeys.has(key)) {
-          savedList.push({ ...baseItem });
-          existingIds.add(baseItem.id);
-          existingKeys.add(key);
-          changed = true;
-        }
-      });
-
-      return changed;
-    }
-
     function removeKnownDuplicates(list) {
-      const duplicateRules = [
-        { english: 'actually', category: 'Vocabulary' },
-        { english: 'sensible', category: 'Vocabulary' },
-        { english: 'perhaps', category: 'Vocabulary' },
-        { english: 'therefore', category: 'Vocabulary' },
-        { english: 'although', category: 'Vocabulary' },
-        { english: 'instead', category: 'Vocabulary' },
-        { english: 'hangout', category: 'Vocabulary' },
-        { english: 'put it in a nutshell', category: 'Expressions' }
-      ];
+      const map = new Map();
+      let removed = 0;
 
-      const before = list.length;
-      const filtered = list.filter(item => {
-        const eng = normalizeKey(item.english);
-        return !duplicateRules.some(r => r.english === eng && r.category === item.category);
+      list.forEach(item => {
+        const key = normalizeKey(item.english);
+        if (!key) return;
+        if (map.has(key)) {
+          const existing = map.get(key);
+          if (item.learned) existing.learned = true;
+          removed++;
+        } else {
+          map.set(key, { ...item });
+        }
       });
 
-      return { list: filtered, removed: before - filtered.length };
+      return { list: Array.from(map.values()), removed };
+    }
+
+    function mergeNewEntries(list) {
+      const existingKeys = new Set(list.map(i => normalizeKey(i.english)));
+      let added = 0;
+
+      INITIAL_DATA.forEach(initItem => {
+        const key = normalizeKey(initItem.english);
+        if (!existingKeys.has(key)) {
+          list.push({ ...initItem });
+          existingKeys.add(key);
+          added++;
+        }
+      });
+
+      return added;
     }
 
     function loadVocab() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_VOCAB);
-        if (!raw) {
-          vocabList = INITIAL_DATA.map(i => ({ ...i }));
-          saveVocab();
-          return;
-        }
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length) {
-          vocabList = parsed;
-          const merged = mergeNewEntries(vocabList);
-          const dedup = removeKnownDuplicates(vocabList);
-          vocabList = dedup.list;
-          if (merged || dedup.removed > 0) saveVocab();
-        } else {
-          vocabList = INITIAL_DATA.map(i => ({ ...i }));
-          saveVocab();
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) {
+            const normalized = parsed.map(item => ({
+              id: item.id || 'loc_' + Math.random().toString(36).slice(2, 8),
+              english: capitalizeFirst(item.english),
+              spanish: capitalizeFirst(item.spanish),
+              category: item.category || 'Vocabulary',
+              level: item.level === 'Avanzado' || item.level === 'Básico'
+                ? item.level
+                : (ADVANCED_IDS.has(item.id) ? 'Avanzado' : 'Básico'),
+              notes: item.notes || '',
+              learned: Boolean(item.learned)
+            }));
+            const dedup = removeKnownDuplicates(normalized);
+            vocabList = dedup.list;
+            mergeNewEntries(vocabList);
+            saveVocab();
+            return;
+          }
         }
       } catch (e) {
-        vocabList = INITIAL_DATA.map(i => ({ ...i }));
-        saveVocab();
+        // Si falla la lectura, restaurar desde INITIAL_DATA
       }
+      vocabList = INITIAL_DATA.map(i => ({ ...i }));
+      saveVocab();
     }
 
     function saveVocab() {
@@ -2029,39 +2023,47 @@
     function updateProgressUI() {
       const total = vocabList.length;
       const learned = vocabList.filter(i => i.learned).length;
-      const pct = total ? Math.round((learned / total) * 100) : 0;
-      document.getElementById('progressText').textContent = `${learned} / ${total}`;
-      document.getElementById('progressBar').style.width = `${pct}%`;
+      const pct = total > 0 ? Math.round((learned / total) * 100) : 0;
+
+      const textEl = document.getElementById('progressText');
+      const barEl = document.getElementById('progressBar');
+      if (textEl) textEl.textContent = `${learned} / ${total}`;
+      if (barEl) barEl.style.width = `${pct}%`;
     }
 
     // =========================================================================
-    // RENDERIZADO DEL DICCIONARIO
+    // FILTROS Y RENDERIZADO DE LA TABLA DEL DICCIONARIO
     // =========================================================================
     function renderCategoryFilters() {
       const container = document.getElementById('categoryFilterContainer');
+      if (!container) return;
+
       const counts = {};
       vocabList.forEach(item => {
         counts[item.category] = (counts[item.category] || 0) + 1;
       });
 
-      const categories = Array.from(new Set([...CATEGORY_ORDER, ...Object.keys(counts)])).filter(c => counts[c] > 0);
+      const categories = Array.from(new Set([...CATEGORY_ORDER, ...Object.keys(counts)])).filter(cat => counts[cat] > 0);
+      const allActive = currentCategory === 'all';
+
       let html = `
-        <button data-cat="all" type="button" class="cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition border ${currentCategory === 'all' ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
+        <button type="button" data-cat="all" class="cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition ${allActive ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
           Todas (${vocabList.length})
         </button>
       `;
 
-      categories.forEach(cat => {
+      html += categories.map(cat => {
         const meta = CATEGORY_META[cat] || { label: cat, tooltip: cat };
-        const active = currentCategory === cat;
-        html += `
-          <button data-cat="${escapeHtml(cat)}" type="button" data-tooltip="${escapeHtml(meta.tooltip)}" class="cat-filter-btn cat-tooltip px-3 py-1.5 rounded-xl text-xs font-semibold transition border ${active ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
-            ${escapeHtml(meta.label)} (${counts[cat] || 0})
+        const isActive = currentCategory === cat;
+        return `
+          <button type="button" data-cat="${escapeHtml(cat)}" data-tooltip="${escapeHtml(meta.tooltip)}" class="cat-tooltip cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition ${isActive ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+            ${escapeHtml(meta.label)} (${counts[cat]})
           </button>
         `;
-      });
+      }).join('');
 
       container.innerHTML = html;
+
       container.querySelectorAll('.cat-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           currentCategory = btn.dataset.cat;
@@ -2073,55 +2075,50 @@
     }
 
     function formatNotesWithAudio(notes) {
-      const raw = String(notes || '').trim();
-      if (!raw) return '<span class="text-slate-400 italic">—</span>';
+      const text = String(notes || '').trim();
+      if (!text) return '<span class="text-slate-400 italic text-xs">Sin notas</span>';
 
-      const ejRegex = /^(.*?)\b(Ej\.?:|Ejemplo:)\s*(.+)$/i;
-      const match = raw.match(ejRegex);
-
-      if (match) {
-        const explanation = match[1].trim();
-        const label = match[2];
-        const englishExample = match[3].trim();
-        const safeSpeak = escapeHtml(englishExample);
+      const ejMatch = text.match(/^(.*?)\bEj\.:\s*(.+)$/i);
+      if (ejMatch) {
+        const prefix = ejMatch[1].trim();
+        const example = ejMatch[2].trim();
         return `
           <div class="space-y-1">
-            ${explanation ? `<div class="text-xs text-slate-500 leading-snug">${escapeHtml(explanation)}</div>` : ''}
+            ${prefix ? `<p class="text-xs text-slate-500">${escapeHtml(prefix)}</p>` : ''}
             <div class="flex items-start gap-1.5">
               <div class="inline-flex items-center gap-1 shrink-0 mt-0.5">
-                <button type="button" onclick="speakText(this.dataset.speak)" data-speak="${safeSpeak}" title="Escuchar ejemplo (normal)" class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white border border-blue-200 inline-flex items-center justify-center text-[11px] transition">🔊</button>
-                <button type="button" onclick="speakText(this.dataset.speak, 0.65)" data-speak="${safeSpeak}" title="Escuchar ejemplo (lento)" class="w-6 h-6 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-200 inline-flex items-center justify-center text-[11px] transition">🐢</button>
+                <button type="button" onclick="speakText(this.dataset.speak)" data-speak="${escapeHtml(example)}" title="Escuchar ejemplo (normal)" class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white border border-blue-200 inline-flex items-center justify-center text-[11px] transition">🔊</button>
+                <button type="button" onclick="speakText(this.dataset.speak, 0.65)" data-speak="${escapeHtml(example)}" title="Escuchar ejemplo (lento)" class="w-6 h-6 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-200 inline-flex items-center justify-center text-[11px] transition">🐢</button>
               </div>
-              <span class="text-slate-700 leading-snug"><strong class="text-slate-500 font-semibold">${escapeHtml(label)}</strong> ${escapeHtml(englishExample)}</span>
+              <span class="text-slate-700 italic">${escapeHtml(example)}</span>
             </div>
           </div>
         `;
       }
 
-      const safeSpeak = escapeHtml(raw);
       return `
         <div class="flex items-start gap-1.5">
           <div class="inline-flex items-center gap-1 shrink-0 mt-0.5">
-            <button type="button" onclick="speakText(this.dataset.speak)" data-speak="${safeSpeak}" title="Escuchar ejemplo (normal)" class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white border border-blue-200 inline-flex items-center justify-center text-[11px] transition">🔊</button>
-            <button type="button" onclick="speakText(this.dataset.speak, 0.65)" data-speak="${safeSpeak}" title="Escuchar ejemplo (lento)" class="w-6 h-6 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-200 inline-flex items-center justify-center text-[11px] transition">🐢</button>
+            <button type="button" onclick="speakText(this.dataset.speak)" data-speak="${escapeHtml(text)}" title="Escuchar ejemplo (normal)" class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white border border-blue-200 inline-flex items-center justify-center text-[11px] transition">🔊</button>
+            <button type="button" onclick="speakText(this.dataset.speak, 0.65)" data-speak="${escapeHtml(text)}" title="Escuchar ejemplo (lento)" class="w-6 h-6 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-200 inline-flex items-center justify-center text-[11px] transition">🐢</button>
           </div>
-          <span class="text-slate-700 leading-snug">${escapeHtml(raw)}</span>
+          <span class="text-slate-600">${escapeHtml(text)}</span>
         </div>
       `;
     }
 
     function renderVocabTable() {
-      const query = normalizeKey(document.getElementById('searchInput').value);
-      const hideLearned = document.getElementById('hideLearnedCheckbox').checked;
+      const query = normalizeKey(document.getElementById('searchInput')?.value || '');
+      const hideLearned = Boolean(document.getElementById('hideLearnedCheckbox')?.checked);
 
-      let filtered = vocabList.filter(item => {
+      const filtered = vocabList.filter(item => {
         if (currentCategory !== 'all' && item.category !== currentCategory) return false;
-        if (currentLevel !== 'all' && item.level !== currentLevel) return false;
-        if (hideLearned && item.learned) return false;
-        if (currentStatus === 'pending' && item.learned) return false;
+        if (currentLevel !== 'all' && (item.level || 'Básico') !== currentLevel) return false;
         if (currentStatus === 'learned' && !item.learned) return false;
+        if (currentStatus === 'pending' && item.learned) return false;
+        if (hideLearned && item.learned) return false;
         if (query) {
-          const hay = normalizeKey(`${item.english} ${item.spanish} ${item.notes} ${item.category} ${item.level}`);
+          const hay = normalizeKey(`${item.english} ${item.spanish} ${item.category} ${item.notes || ''}`);
           if (!hay.includes(query)) return false;
         }
         return true;
@@ -2129,13 +2126,13 @@
 
       updateSortIndicators();
 
-      // Ordenar según la columna y dirección seleccionadas
+      // Ordenar según la columna y dirección seleccionadas (por defecto: categoría A-Z y luego inglés A-Z)
       filtered.sort((a, b) => {
         let primary = 0;
-        if (sortColumn === 'english') {
-          primary = a.english.localeCompare(b.english, 'en', { sensitivity: 'base' });
-        } else if (sortColumn === 'category') {
+        if (!sortColumn || sortColumn === 'category') {
           primary = a.category.localeCompare(b.category, 'es', { sensitivity: 'base' });
+        } else if (sortColumn === 'english') {
+          primary = a.english.localeCompare(b.english, 'en', { sensitivity: 'base' });
         } else if (sortColumn === 'learned') {
           // 'asc' = Aprendidas primero; 'desc' = Pendientes primero
           const aVal = a.learned ? 0 : 1;
@@ -2157,10 +2154,12 @@
 
       document.getElementById('resultsCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'resultado' : 'resultados'}`;
       const tbody = document.getElementById('vocabTableBody');
+      const mobileCards = document.getElementById('vocabMobileCards');
       const emptyState = document.getElementById('emptyState');
 
       if (!filtered.length) {
         tbody.innerHTML = '';
+        if (mobileCards) mobileCards.innerHTML = '';
         emptyState.classList.remove('hidden');
         return;
       }
@@ -2173,11 +2172,6 @@
 
         return `
           <tr class="hover:bg-slate-50/80 transition ${item.learned ? 'bg-emerald-50/30' : ''}">
-            <td class="px-4 py-3 whitespace-nowrap">
-              <button type="button" onclick="toggleLearned('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-full text-xs font-semibold border transition ${item.learned ? 'bg-emerald-100 text-emerald-800 border-emerald-200 hover:bg-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100'}">
-                ${item.learned ? '✓ Aprendida' : '○ Pendiente'}
-              </button>
-            </td>
             <td class="px-4 py-3">
               <div class="flex items-center gap-2">
                 <div class="inline-flex items-center gap-1 shrink-0">
@@ -2198,6 +2192,11 @@
                 ${escapeHtml(item.level || 'Básico')}
               </button>
             </td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <button type="button" onclick="toggleLearned('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-full text-xs font-semibold border transition ${item.learned ? 'bg-emerald-100 text-emerald-800 border-emerald-200 hover:bg-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100'}">
+                ${item.learned ? '✓ Aprendida' : '○ Pendiente'}
+              </button>
+            </td>
             <td class="px-4 py-3 text-sm max-w-md">${formatNotesWithAudio(item.notes)}</td>
             <td class="px-4 py-3 whitespace-nowrap text-right">
               <div class="inline-flex items-center gap-1">
@@ -2208,11 +2207,59 @@
           </tr>
         `;
       }).join('');
+
+      if (mobileCards) {
+        mobileCards.innerHTML = filtered.map(item => {
+          const meta = CATEGORY_META[item.category] || { label: item.category, tooltip: item.category, color: 'bg-slate-100 text-slate-700 border-slate-200' };
+          const cleanSpeakWord = item.english.replace(/\([^)]*\)/g, '').trim();
+          const isAdv = item.level === 'Avanzado';
+
+          return `
+            <article class="p-4 space-y-3 ${item.learned ? 'bg-emerald-50/40' : 'bg-white'}">
+              <!-- Cabecera de tarjeta: estado, nivel y acciones -->
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button type="button" onclick="toggleLearned('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-full text-xs font-semibold border transition ${item.learned ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'}">
+                    ${item.learned ? '✓ Aprendida' : '○ Pendiente'}
+                  </button>
+                  <span class="inline-flex items-center px-2 py-1 rounded-lg text-[11px] font-semibold border ${meta.color}">
+                    ${escapeHtml(meta.label)}
+                  </span>
+                  <button type="button" onclick="toggleLevel('${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg text-[11px] font-semibold border transition ${isAdv ? 'bg-violet-50 text-violet-700 border-violet-200' : 'bg-sky-50 text-sky-700 border-sky-200'}">
+                    ${escapeHtml(item.level || 'Básico')}
+                  </button>
+                </div>
+                <div class="inline-flex items-center gap-1 shrink-0">
+                  <button type="button" onclick="openEditModal('${escapeHtml(item.id)}')" title="Editar entrada" class="w-8 h-8 rounded-lg text-slate-500 hover:text-indigo-700 hover:bg-indigo-50 inline-flex items-center justify-center transition">✏️</button>
+                  <button type="button" onclick="deleteEntry('${escapeHtml(item.id)}')" title="Eliminar entrada" class="w-8 h-8 rounded-lg text-slate-500 hover:text-rose-700 hover:bg-rose-50 inline-flex items-center justify-center transition">🗑️</button>
+                </div>
+              </div>
+
+              <!-- Palabra en inglés + audio táctil cómodo -->
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-base font-extrabold text-slate-900 leading-snug">${escapeHtml(item.english)}</h3>
+                  <p class="text-sm font-medium text-slate-700 mt-0.5">${escapeHtml(item.spanish)}</p>
+                </div>
+                <div class="inline-flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="speakText(this.dataset.speak)" data-speak="${escapeHtml(cleanSpeakWord)}" title="Pronunciar (normal)" class="w-9 h-9 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white border border-indigo-200 inline-flex items-center justify-center text-sm transition">🔊</button>
+                  <button type="button" onclick="speakText(this.dataset.speak, 0.65)" data-speak="${escapeHtml(cleanSpeakWord)}" title="Pronunciar lento (0.65x)" class="w-9 h-9 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-200 inline-flex items-center justify-center text-sm transition">🐢</button>
+                </div>
+              </div>
+
+              <!-- Notas / Ejemplo -->
+              ${item.notes ? `<div class="pt-2 border-t border-slate-100 text-sm">${formatNotesWithAudio(item.notes)}</div>` : ''}
+            </article>
+          `;
+        }).join('');
+      }
     }
 
     function resetSort() {
-      sortColumn = 'category';
+      sortColumn = null;
       sortDirection = 'asc';
+      const mobileSort = document.getElementById('mobileSortSelect');
+      if (mobileSort) mobileSort.value = 'category-asc';
     }
 
     function handleSort(column) {
@@ -2222,17 +2269,18 @@
         sortColumn = column;
         sortDirection = 'asc';
       }
+      const mobileSort = document.getElementById('mobileSortSelect');
+      if (mobileSort) mobileSort.value = `${sortColumn}-${sortDirection}`;
       renderVocabTable();
     }
 
     function updateSortIndicators() {
-      const cols = ['learned', 'english', 'category', 'level'];
-      cols.forEach(col => {
+      ['learned', 'english', 'category', 'level'].forEach(col => {
         const icon = document.getElementById(`sortIcon-${col}`);
         if (!icon) return;
-        if (col === sortColumn) {
+        if (sortColumn === col) {
           icon.textContent = sortDirection === 'asc' ? '▲' : '▼';
-          icon.className = 'text-[11px] text-indigo-600 font-bold';
+          icon.className = 'text-[11px] text-indigo-600';
         } else {
           icon.textContent = '⇅';
           icon.className = 'text-[11px] text-slate-400';
@@ -2240,12 +2288,16 @@
       });
     }
 
+    // =========================================================================
+    // ACCIONES CRUD DEL DICCIONARIO
+    // =========================================================================
     function toggleLearned(id) {
       const item = vocabList.find(i => i.id === id);
       if (!item) return;
       item.learned = !item.learned;
       saveVocab();
       renderVocabTable();
+      showToast(item.learned ? `Marcada como aprendida: ${item.english}` : `Marcada como pendiente: ${item.english}`);
     }
 
     function toggleLevel(id) {
@@ -2254,21 +2306,28 @@
       item.level = item.level === 'Avanzado' ? 'Básico' : 'Avanzado';
       saveVocab();
       renderVocabTable();
-      showToast(`Nivel cambiado a ${item.level}`);
+      showToast(`${item.english} → Nivel ${item.level}`);
     }
 
+    let pendingDeleteId = null;
     function deleteEntry(id) {
       const item = vocabList.find(i => i.id === id);
       if (!item) return;
-      if (!confirm(`¿Eliminar "${item.english}" del Diccionario?`)) return;
+      if (pendingDeleteId !== id) {
+        pendingDeleteId = id;
+        showToast(`Pulsa de nuevo 🗑️ para eliminar "${item.english}".`);
+        clearTimeout(window._deleteConfirmTimer);
+        window._deleteConfirmTimer = setTimeout(() => { pendingDeleteId = null; }, 4000);
+        return;
+      }
+      pendingDeleteId = null;
       vocabList = vocabList.filter(i => i.id !== id);
       saveVocab();
       renderCategoryFilters();
       renderVocabTable();
-      showToast('Entrada eliminada.');
+      showToast(`Entrada eliminada: ${item.english}`);
     }
 
-    // Modal de edición
     function openEditModal(id) {
       const item = vocabList.find(i => i.id === id);
       if (!item) return;
@@ -2286,15 +2345,15 @@
     }
 
     // =========================================================================
-    // CONNECTING WORDS
+    // CONNECTING WORDS (EDITOR CON AUTOGUARDADO Y AUDIO)
     // =========================================================================
-    function initConnectingWords() {
+    function loadConnectingWords() {
       const editor = document.getElementById('connectingEditor');
       let saved = localStorage.getItem(STORAGE_KEY_CW);
       if (saved) {
-        // Migración automática de títulos anteriores al nuevo título
+        // Actualizar automáticamente títulos antiguos si existían en localStorage
         const updated = saved
-          .replace(/Parte 1:\s*Conexiones de v[ií]deo\s*\(Charlie['’]?s Way\)/gi, 'Parte 1: Conexiones básicas')
+          .replace(/Parte 1:\s*Conexiones de v[ií]deo\s*\(Charlie'?s Way\)/gi, 'Parte 1: Conexiones básicas')
           .replace(/Parte 1:\s*Conexiones de v[ií]deo/gi, 'Parte 1: Conexiones básicas');
         if (updated !== saved) {
           saved = updated;
@@ -2304,59 +2363,37 @@
       } else {
         editor.innerHTML = DEFAULT_CONNECTING_HTML;
       }
-
-      editor.addEventListener('click', e => {
-        const btn = e.target.closest('.cw-speak-btn');
-        if (btn) {
-          e.preventDefault();
-          e.stopPropagation();
-          speakText(btn.dataset.speak || '');
-        }
-      });
-
-      let saveTimer;
-      editor.addEventListener('input', () => {
-        const status = document.getElementById('cwSaveStatus');
-        status.textContent = 'Guardando...';
-        clearTimeout(saveTimer);
-        saveTimer = setTimeout(() => {
-          localStorage.setItem(STORAGE_KEY_CW, editor.innerHTML);
-          status.textContent = 'Guardado';
-        }, 500);
-      });
-
-      document.getElementById('cwSpeakSelectionBtn').addEventListener('click', () => {
-        const sel = window.getSelection().toString().trim();
-        if (!sel) {
-          showToast('Subraya primero una frase en inglés para escucharla.');
-          return;
-        }
-        speakText(sel);
-      });
-
-      document.getElementById('cwResetBtn').addEventListener('click', () => {
-        if (!confirm('¿Restaurar el contenido original de Connecting Words?')) return;
-        editor.innerHTML = DEFAULT_CONNECTING_HTML;
-        localStorage.setItem(STORAGE_KEY_CW, DEFAULT_CONNECTING_HTML);
-        showToast('Connecting Words restaurado.');
-      });
     }
 
-    function formatCW(cmd, value) {
+    function formatCW(command, value = null) {
       document.getElementById('connectingEditor').focus();
-      document.execCommand(cmd, false, value || null);
+      document.execCommand(command, false, value);
+      saveConnectingWords();
+    }
+
+    function saveConnectingWords() {
+      const editor = document.getElementById('connectingEditor');
+      localStorage.setItem(STORAGE_KEY_CW, editor.innerHTML);
+      const status = document.getElementById('cwSaveStatus');
+      if (status) {
+        status.textContent = 'Guardado ✓';
+        clearTimeout(window._cwSaveTimer);
+        window._cwSaveTimer = setTimeout(() => { status.textContent = 'Guardado'; }, 1500);
+      }
     }
 
     // =========================================================================
     // LOS 44 SONIDOS DEL INGLÉS
     // =========================================================================
-    function highlightSentence(text, highlights) {
-      let html = escapeHtml(text);
-      (highlights || []).forEach(word => {
-        const regex = new RegExp(`\\b(${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})\\b`, 'i');
-        html = html.replace(regex, '<span class="sound-highlight">$1</span>');
+    function highlightSoundWords(sentence, words) {
+      let result = escapeHtml(sentence);
+      if (!Array.isArray(words) || !words.length) return result;
+      words.forEach(w => {
+        const safeW = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`\\b(${safeW})\\b`, 'i');
+        result = result.replace(regex, '<span class="sound-highlight">$1</span>');
       });
-      return html;
+      return result;
     }
 
     function renderSounds() {
@@ -2365,7 +2402,7 @@
         if (currentSoundGroup !== 'all' && s.group !== currentSoundGroup) return false;
         if (currentSoundLevel !== 'all' && s.level !== currentSoundLevel) return false;
         if (query) {
-          const hay = normalizeKey(`sonido ${s.num} bloque ${s.num} ${s.title} ${s.symbol} ${s.group} ${s.level} ${s.example} ${s.tip} ${s.sentences.map(x => x.text).join(' ')}`);
+          const hay = normalizeKey(`sonido ${s.num} ${s.title} ${s.symbol} ${s.group} ${s.level} ${s.example} ${s.tip} ${s.sentences.map(x => x.text).join(' ')}`);
           if (!hay.includes(query)) return false;
         }
         return true;
@@ -2375,144 +2412,114 @@
       const grid = document.getElementById('soundsGrid');
 
       if (!filtered.length) {
-        grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">No se encontraron sonidos con ese filtro.</div>';
+        grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">No se encontraron sonidos con esos filtros.</div>';
         return;
       }
 
       grid.innerHTML = filtered.map(s => {
         const isAdv = s.level === 'Avanzado';
+        const groupColor = s.group === 'Consonantes'
+          ? 'bg-blue-50 text-blue-700 border-blue-200'
+          : s.group === 'Vocales'
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : 'bg-amber-50 text-amber-800 border-amber-200';
+
+        const sentencesHtml = s.sentences.map((st, idx) => `
+          <li class="flex items-start justify-between gap-2 py-1.5 border-t border-slate-100 first:border-t-0">
+            <span class="text-sm text-slate-700 leading-relaxed"><strong class="text-slate-400 font-semibold mr-1">${idx + 1}.</strong>${highlightSoundWords(st.text, st.highlights)}</span>
+            <div class="inline-flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="speakText(this.dataset.speak)" data-speak="${escapeHtml(st.text)}" title="Escuchar frase (normal)" class="w-8 h-8 md:w-7 md:h-7 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white border border-indigo-200 inline-flex items-center justify-center text-xs transition">🔊</button>
+              <button type="button" onclick="speakText(this.dataset.speak, 0.65)" data-speak="${escapeHtml(st.text)}" title="Escuchar frase (lento)" class="w-8 h-8 md:w-7 md:h-7 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-200 inline-flex items-center justify-center text-xs transition">🐢</button>
+            </div>
+          </li>
+        `).join('');
+
         return `
           <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col gap-3">
             <div class="flex items-start justify-between gap-2">
-              <div class="flex items-start gap-3">
-                <span class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-extrabold text-lg tracking-wide shadow-sm shrink-0">${escapeHtml(s.symbol)}</span>
+              <div class="flex items-center gap-3">
+                <span class="px-3 py-1.5 rounded-xl bg-slate-900 text-white font-mono text-base font-bold shrink-0">${escapeHtml(s.symbol)}</span>
                 <div>
                   <h3 class="text-base font-extrabold text-slate-900 leading-tight">Sonido ${s.num}: ${escapeHtml(s.title)}</h3>
-                  <div class="flex items-center gap-1.5 flex-wrap mt-1">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">${escapeHtml(s.group)}</span>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${groupColor}">${escapeHtml(s.group)}</span>
                     <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${isAdv ? 'bg-violet-50 text-violet-700 border-violet-200' : 'bg-sky-50 text-sky-700 border-sky-200'}">${escapeHtml(s.level)}</span>
-                  </div>
-                  <div class="flex items-center gap-2 mt-1.5 flex-wrap">
-                    <span class="text-sm font-bold text-slate-800">Ejemplo: <em>"${escapeHtml(s.example)}"</em> ${s.exampleHint ? `<span class="text-xs font-normal text-slate-500">${escapeHtml(s.exampleHint)}</span>` : ''}</span>
-                    <button type="button" onclick="speakText('${escapeHtml(s.example)}')" class="w-6 h-6 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white border border-indigo-200 inline-flex items-center justify-center text-[11px] transition" title="Escuchar palabra ejemplo">🔊</button>
                   </div>
                 </div>
               </div>
             </div>
 
-            <p class="text-xs sm:text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 leading-relaxed">${escapeHtml(s.tip)}</p>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(s.tip)}</p>
 
-            <div class="space-y-2">
-              ${s.sentences.map((sent, idx) => `
-                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-200">
-                  <span class="text-sm text-slate-800"><span class="text-xs font-bold text-slate-400 mr-1.5">${idx + 1}.</span>${highlightSentence(sent.text, sent.highlights)}</span>
-                  <div class="inline-flex items-center gap-1 shrink-0">
-                    <button type="button" onclick="speakText(this.dataset.speak)" data-speak="${escapeHtml(sent.text)}" title="Escuchar frase (normal)" class="w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white border border-blue-200 inline-flex items-center justify-center text-xs transition">🔊</button>
-                    <button type="button" onclick="speakText(this.dataset.speak, 0.68)" data-speak="${escapeHtml(sent.text)}" title="Escuchar frase (lento)" class="w-7 h-7 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-200 inline-flex items-center justify-center text-xs transition">🐢</button>
-                  </div>
-                </div>
-              `).join('')}
+            <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2">
+              <div class="text-xs sm:text-sm text-slate-700">
+                <span class="font-semibold text-slate-500">Ejemplo:</span>
+                <strong class="text-slate-900">"${escapeHtml(s.example)}"</strong>
+                <span class="text-xs text-slate-500">${escapeHtml(s.exampleHint || '')}</span>
+              </div>
+              <button type="button" onclick="speakText(this.dataset.speak)" data-speak="${escapeHtml(s.example)}" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition shrink-0">🔊 Oír</button>
             </div>
+
+            <ul class="space-y-0.5 pt-1">${sentencesHtml}</ul>
           </article>
         `;
       }).join('');
     }
 
     // =========================================================================
-    // TRADUCTOR DE VOZ + TRADUCCIONES DE VOZ GUARDADAS
+    // TRADUCTOR DE VOZ (ESCUCHA CONTINUA + TRADUCCIÓN AUTOMÁTICA)
     // =========================================================================
-    function updateTranslatorLabels() {
-      const isEsEn = trDirection === 'es-en';
-      document.getElementById('trSourceLabel').textContent = isEsEn ? '🇪🇸 Español' : '🇬🇧 Inglés';
-      document.getElementById('trTargetLabel').textContent = isEsEn ? '🇬🇧 Inglés' : '🇪🇸 Español';
-      document.getElementById('trInputHeading').textContent = isEsEn ? 'Texto en Español' : 'Texto en Inglés';
-      document.getElementById('trOutputHeading').textContent = isEsEn ? 'Traducción en Inglés' : 'Traducción en Español';
+    function updateTranslatorDirectionUI() {
+      const esToEn = trDirection === 'es-en';
+      document.getElementById('trSourceLabel').textContent = esToEn ? '🇪🇸 Español' : '🇬🇧 Inglés';
+      document.getElementById('trTargetLabel').textContent = esToEn ? '🇬🇧 Inglés' : '🇪🇸 Español';
+      document.getElementById('trInputHeading').textContent = esToEn ? 'Texto en Español' : 'Texto en Inglés';
+      document.getElementById('trOutputHeading').textContent = esToEn ? 'Traducción en Inglés' : 'Traducción en Español';
     }
 
-    function setMicUIListening(active) {
-      const btn = document.getElementById('trMicBtn');
-      const status = document.getElementById('trMicStatus');
-      if (active) {
-        btn.textContent = '⏹️';
-        btn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
-        btn.classList.add('bg-rose-600', 'hover:bg-rose-700', 'mic-listening');
-        status.textContent = 'Escuchando de forma continua... Habla con calma y pulsa ⏹️ cuando termines.';
-      } else {
-        btn.textContent = '🎙️';
-        btn.classList.remove('bg-rose-600', 'hover:bg-rose-700', 'mic-listening');
-        btn.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
-        status.textContent = 'Pulsa el micrófono para hablar (escucha continua hasta que pulses detener)';
-      }
-    }
-
-    async function translateText(text, direction) {
-      const clean = String(text || '').trim();
-      if (!clean) return '';
-      const sl = direction === 'es-en' ? 'es' : 'en';
-      const tl = direction === 'es-en' ? 'en' : 'es';
-
-      // Motor principal: Google Translate endpoint público
-      try {
-        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(clean)}`;
-        const res = await fetch(url);
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && Array.isArray(data[0])) {
-            const out = data[0].map(part => part[0]).join('').trim();
-            if (out) return out;
-          }
-        }
-      } catch (_) {}
-
-      // Respaldo: MyMemory API
-      try {
-        const url2 = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=${sl}|${tl}`;
-        const res2 = await fetch(url2);
-        if (res2.ok) {
-          const data2 = await res2.json();
-          const out2 = data2?.responseData?.translatedText;
-          if (out2) return out2.trim();
-        }
-      } catch (_) {}
-
-      throw new Error('No se pudo conectar con el servicio de traducción.');
-    }
-
-    async function runTranslation(triggerAutoSpeak) {
+    async function translateCurrentText(autoSpeakAfter = false) {
       const inputEl = document.getElementById('trInputText');
       const outputEl = document.getElementById('trOutputText');
-      const statusMsg = document.getElementById('trStatusMsg');
+      const statusEl = document.getElementById('trStatusMsg');
       const text = inputEl.value.trim();
 
       if (!text) {
-        showToast('Escribe o dicta una frase antes de traducir.');
+        outputEl.value = '';
+        statusEl.textContent = '';
         return;
       }
 
-      statusMsg.textContent = 'Traduciendo...';
-      try {
-        const translated = await translateText(text, trDirection);
-        outputEl.value = translated;
-        statusMsg.textContent = 'Listo';
+      const [src, tgt] = trDirection === 'es-en' ? ['es', 'en'] : ['en', 'es'];
+      statusEl.textContent = 'Traduciendo...';
 
-        // Añadir al historial de sesión
+      try {
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${src}|${tgt}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Error de red');
+        const data = await res.json();
+        const translated = (data?.responseData?.translatedText || '').trim();
+
+        if (!translated) throw new Error('Sin traducción');
+        outputEl.value = translated;
+        statusEl.textContent = 'Listo ✓';
+
+        // Guardar en historial de sesión
         translatorHistory.unshift({
           source: text,
           target: translated,
           direction: trDirection,
-          time: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         });
         if (translatorHistory.length > 15) translatorHistory.pop();
         renderTranslatorHistory();
 
-        const autoSpeak = document.getElementById('trAutoSpeakCheckbox').checked;
-        if (triggerAutoSpeak && autoSpeak) {
-          if (trDirection === 'es-en') speakText(translated);
+        if (autoSpeakAfter && document.getElementById('trAutoSpeakCheckbox').checked) {
+          if (tgt === 'en') speakText(translated);
           else speakSpanishText(translated);
         }
       } catch (err) {
-        statusMsg.textContent = 'Error de conexión';
-        showToast('Error al traducir. Comprueba tu conexión a internet.');
+        statusEl.textContent = 'Error al traducir';
+        showToast('No se pudo conectar con el servicio de traducción. Revisa tu conexión.');
       }
     }
 
@@ -2522,137 +2529,155 @@
         container.innerHTML = 'Todavía no has realizado ninguna traducción en esta sesión.';
         return;
       }
+
       container.innerHTML = translatorHistory.map(h => {
         const enText = h.direction === 'es-en' ? h.target : h.source;
         const esText = h.direction === 'es-en' ? h.source : h.target;
         return `
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div class="text-xs sm:text-sm space-y-0.5">
-              <div class="font-bold text-slate-900">🇬🇧 ${escapeHtml(enText)}</div>
-              <div class="text-slate-600">🇪🇸 ${escapeHtml(esText)} <span class="text-[11px] text-slate-400 ml-1">(${h.time})</span></div>
+            <div class="space-y-0.5">
+              <p class="text-sm font-bold text-slate-900">${escapeHtml(enText)}</p>
+              <p class="text-xs text-slate-600">${escapeHtml(esText)} <span class="text-slate-400">· ${escapeHtml(h.time)}</span></p>
             </div>
             <div class="inline-flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="speakText(this.dataset.speak)" data-speak="${escapeHtml(enText)}" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold hover:bg-blue-100">🔊 EN</button>
-              <button type="button" onclick="speakSpanishText(this.dataset.speak)" data-speak="${escapeHtml(esText)}" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold hover:bg-slate-200">🔊 ES</button>
+              <button type="button" onclick="speakText(this.dataset.speak)" data-speak="${escapeHtml(enText)}" class="w-8 h-8 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white border border-indigo-200 inline-flex items-center justify-center text-xs transition" title="Escuchar en inglés">🔊</button>
+              <button type="button" onclick="speakText(this.dataset.speak, 0.65)" data-speak="${escapeHtml(enText)}" class="w-8 h-8 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-200 inline-flex items-center justify-center text-xs transition" title="Escuchar lento">🐢</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function startOrStopRecognition() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        showToast('Tu navegador no soporta reconocimiento de voz. Prueba con Microsoft Edge o Chrome.');
+    function toggleVoiceRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('Tu navegador no soporta dictado por voz. Prueba con Chrome o Edge.');
         return;
       }
+
+      const micBtn = document.getElementById('trMicBtn');
+      const statusEl = document.getElementById('trMicStatus');
 
       if (isListening) {
         manualStopRequested = true;
-        try { recognition.stop(); } catch (_) {}
+        if (recognition) {
+          try { recognition.stop(); } catch (e) {}
+        }
+        isListening = false;
+        micBtn.classList.remove('bg-rose-600', 'hover:bg-rose-700', 'mic-listening');
+        micBtn.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+        micBtn.textContent = '🎙️';
+        statusEl.textContent = 'Escucha detenida. Traduciendo...';
+        const fullText = `${accumulatedFinalTranscript} ${latestInterimTranscript}`.trim();
+        if (fullText) {
+          document.getElementById('trInputText').value = fullText;
+          translateCurrentText(true);
+        } else {
+          statusEl.textContent = 'Pulsa el micrófono para hablar (escucha continua hasta que pulses detener)';
+        }
         return;
       }
 
+      // Iniciar escucha continua
       manualStopRequested = false;
       accumulatedFinalTranscript = '';
       latestInterimTranscript = '';
       document.getElementById('trInputText').value = '';
+      document.getElementById('trOutputText').value = '';
 
-      const rec = new SpeechRecognition();
-      rec.lang = trDirection === 'es-en' ? 'es-ES' : 'en-US';
-      rec.continuous = true;
-      rec.interimResults = true;
-      recognition = rec;
+      recognition = new SpeechRec();
+      recognition.lang = trDirection === 'es-en' ? 'es-ES' : 'en-US';
+      recognition.continuous = true;
+      recognition.interimResults = true;
 
-      rec.onstart = () => {
+      recognition.onstart = () => {
         isListening = true;
-        setMicUIListening(true);
+        micBtn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+        micBtn.classList.add('bg-rose-600', 'hover:bg-rose-700', 'mic-listening');
+        micBtn.textContent = '⏹️';
+        statusEl.textContent = 'Escuchando... Habla con calma y pulsa ⏹️ cuando termines.';
       };
 
-      rec.onresult = (event) => {
+      recognition.onresult = (event) => {
         let interim = '';
         for (let i = event.resultIndex; i < event.results.length; i++) {
           const transcript = event.results[i][0].transcript;
           if (event.results[i].isFinal) {
-            accumulatedFinalTranscript += (accumulatedFinalTranscript ? ' ' : '') + transcript.trim();
+            accumulatedFinalTranscript = `${accumulatedFinalTranscript} ${transcript}`.trim();
           } else {
             interim += transcript;
           }
         }
         latestInterimTranscript = interim.trim();
-        const combined = [accumulatedFinalTranscript, latestInterimTranscript].filter(Boolean).join(' ').trim();
-        document.getElementById('trInputText').value = combined;
+        document.getElementById('trInputText').value = `${accumulatedFinalTranscript} ${latestInterimTranscript}`.trim();
       };
 
-      rec.onerror = (event) => {
+      recognition.onerror = (event) => {
         if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
           manualStopRequested = true;
           isListening = false;
-          setMicUIListening(false);
-          showToast('Permiso de micrófono denegado. Actívalo en el candado de la barra de direcciones.');
-        } else if (event.error !== 'no-speech' && event.error !== 'aborted') {
-          showToast(`Error de micrófono: ${event.error}`);
+          micBtn.classList.remove('bg-rose-600', 'hover:bg-rose-700', 'mic-listening');
+          micBtn.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+          micBtn.textContent = '🎙️';
+          statusEl.textContent = 'Permiso de micrófono denegado.';
+          showToast('Permite el acceso al micrófono en tu navegador para usar el dictado.');
         }
       };
 
-      rec.onend = () => {
-        // Si el navegador cortó por silencio pero el usuario NO pulsó detener, reanudar automáticamente
-        if (!manualStopRequested) {
-          try {
-            rec.start();
-            return;
-          } catch (_) {}
-        }
-
-        isListening = false;
-        setMicUIListening(false);
-        const finalText = document.getElementById('trInputText').value.trim();
-        if (finalText) {
-          runTranslation(true);
+      recognition.onend = () => {
+        if (!manualStopRequested && isListening) {
+          // Reiniciar automáticamente si el navegador corta tras una pausa larga
+          try { recognition.start(); } catch (e) {}
+        } else {
+          isListening = false;
+          micBtn.classList.remove('bg-rose-600', 'hover:bg-rose-700', 'mic-listening');
+          micBtn.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+          micBtn.textContent = '🎙️';
+          statusEl.textContent = 'Pulsa el micrófono para hablar (escucha continua hasta que pulses detener)';
         }
       };
 
       try {
-        rec.start();
-      } catch (err) {
+        recognition.start();
+      } catch (e) {
         showToast('No se pudo iniciar el micrófono.');
       }
     }
 
-    // Almacenamiento independiente de Traducciones de voz
-    function loadSavedVoice() {
+    // =========================================================================
+    // TRADUCCIONES DE VOZ GUARDADAS (INDEPENDIENTES DEL DICCIONARIO)
+    // =========================================================================
+    function loadSavedVoiceTranslations() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_SAVED_VOICE);
-        savedVoiceList = raw ? JSON.parse(raw) : [];
-        if (!Array.isArray(savedVoiceList)) savedVoiceList = [];
-      } catch (_) {
+        const parsed = raw ? JSON.parse(raw) : [];
+        savedVoiceList = Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
         savedVoiceList = [];
       }
       updateSavedVoiceBadge();
     }
 
-    function saveSavedVoice() {
+    function saveSavedVoiceTranslations() {
       localStorage.setItem(STORAGE_KEY_SAVED_VOICE, JSON.stringify(savedVoiceList));
       updateSavedVoiceBadge();
-      renderSavedVoiceList();
     }
 
     function updateSavedVoiceBadge() {
       const badge = document.getElementById('savedVoiceCountBadge');
       const totalText = document.getElementById('savedVoiceTotalText');
-      const count = savedVoiceList.length;
-      if (count > 0) {
-        badge.textContent = count;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
+      if (badge) {
+        badge.textContent = savedVoiceList.length;
+        badge.classList.toggle('hidden', savedVoiceList.length === 0);
       }
-      if (totalText) totalText.textContent = `${count} ${count === 1 ? 'guardada' : 'guardadas'}`;
+      if (totalText) {
+        totalText.textContent = `${savedVoiceList.length} ${savedVoiceList.length === 1 ? 'guardada' : 'guardadas'}`;
+      }
     }
 
-    function renderSavedVoiceList() {
+    function renderSavedVoiceTranslations() {
       const query = normalizeKey(document.getElementById('savedVoiceSearchInput').value);
-      const container = document.getElementById('savedVoiceList');
+      const listEl = document.getElementById('savedVoiceList');
       const emptyEl = document.getElementById('savedVoiceEmpty');
 
       const filtered = savedVoiceList.filter(item => {
@@ -2661,33 +2686,28 @@
       });
 
       if (!filtered.length) {
-        container.innerHTML = '';
+        listEl.innerHTML = '';
         emptyEl.classList.remove('hidden');
         return;
       }
       emptyEl.classList.add('hidden');
 
-      container.innerHTML = filtered.map(item => `
-        <article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-3">
-          <div class="space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-start gap-2">
-                <div class="inline-flex items-center gap-1 shrink-0 mt-0.5">
-                  <button type="button" onclick="speakText(this.dataset.speak)" data-speak="${escapeHtml(item.english)}" title="Escuchar en inglés (normal)" class="w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white border border-blue-200 inline-flex items-center justify-center text-xs transition">🔊</button>
-                  <button type="button" onclick="speakText(this.dataset.speak, 0.65)" data-speak="${escapeHtml(item.english)}" title="Escuchar en inglés (lento)" class="w-7 h-7 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-200 inline-flex items-center justify-center text-xs transition">🐢</button>
-                </div>
-                <p class="font-bold text-slate-900 text-sm sm:text-base leading-snug">${escapeHtml(item.english)}</p>
-              </div>
-              <button type="button" onclick="deleteSavedVoice('${escapeHtml(item.id)}')" title="Eliminar" class="text-slate-400 hover:text-rose-600 text-sm shrink-0">🗑️</button>
+      listEl.innerHTML = filtered.map(item => `
+        <article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <p class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(item.english)}</p>
+              <p class="text-sm text-slate-600">${escapeHtml(item.spanish)}</p>
             </div>
-            <div class="flex items-start gap-2 pl-0.5">
-              <button type="button" onclick="speakSpanishText(this.dataset.speak)" data-speak="${escapeHtml(item.spanish)}" title="Escuchar en español" class="w-7 h-7 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-700 hover:text-white border border-slate-200 inline-flex items-center justify-center text-xs transition shrink-0">🔊</button>
-              <p class="text-sm text-slate-600 leading-snug">${escapeHtml(item.spanish)}</p>
-            </div>
+            <button type="button" onclick="deleteSavedVoice('${escapeHtml(item.id)}')" title="Eliminar" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0">🗑️</button>
           </div>
-          <div class="text-[11px] text-slate-400 flex items-center justify-between border-t border-slate-100 pt-2">
-            <span>${item.direction === 'es-en' ? '🇪🇸 → 🇬🇧' : '🇬🇧 → 🇪🇸'}</span>
-            <span>${escapeHtml(item.date || '')}</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <div class="inline-flex items-center gap-1.5">
+              <button type="button" onclick="speakText(this.dataset.speak)" data-speak="${escapeHtml(item.english)}" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold hover:bg-indigo-600 hover:text-white transition">🔊 EN</button>
+              <button type="button" onclick="speakText(this.dataset.speak, 0.65)" data-speak="${escapeHtml(item.english)}" class="px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold hover:bg-amber-500 hover:text-white transition">🐢 Lento</button>
+              <button type="button" onclick="speakSpanishText(this.dataset.speak)" data-speak="${escapeHtml(item.spanish)}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold hover:bg-slate-200 transition">🔊 ES</button>
+            </div>
+            <span class="text-[11px] text-slate-400">${escapeHtml(item.date || '')}</span>
           </div>
         </article>
       `).join('');
@@ -2695,78 +2715,95 @@
 
     function deleteSavedVoice(id) {
       savedVoiceList = savedVoiceList.filter(i => i.id !== id);
-      saveSavedVoice();
+      saveSavedVoiceTranslations();
+      renderSavedVoiceTranslations();
       showToast('Traducción eliminada.');
     }
 
     // =========================================================================
-    // IMPORTAR EXCEL / JSON Y EXPORTACIÓN
+    // IMPORTACIÓN / EXPORTACIÓN (EXCEL Y JSON)
     // =========================================================================
-    function handleExcelUpload(file) {
+    function handleExcelFileSelect(file) {
+      if (!file || typeof XLSX === 'undefined') {
+        showToast('No se pudo leer el archivo Excel.');
+        return;
+      }
       const reader = new FileReader();
       reader.onload = (e) => {
         try {
           const data = new Uint8Array(e.target.result);
           const workbook = XLSX.read(data, { type: 'array' });
-          const parsed = [];
+          const parsedRows = [];
 
           workbook.SheetNames.forEach(sheetName => {
-            const rows = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], { defval: '' });
-            rows.forEach(row => {
-              const keys = Object.keys(row);
-              const findCol = (patterns) => {
-                const k = keys.find(key => patterns.some(p => key.toLowerCase().includes(p)));
-                return k ? String(row[k]).trim() : '';
-              };
-              const english = capitalizeFirst(findCol(['ingl', 'english', 'word', 'term', 'expres']));
-              const spanish = capitalizeFirst(findCol(['espa', 'spanish', 'traduc', 'meaning', 'signif']));
-              const notes = findCol(['nota', 'ejem', 'note', 'example']);
-              const levelRaw = findCol(['nivel', 'level']);
-              const level = /avanz|adv/i.test(levelRaw) ? 'Avanzado' : 'Básico';
+            const sheet = workbook.Sheets[sheetName];
+            const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+            const matchedCategory = CATEGORY_ORDER.find(c => c.toLowerCase() === sheetName.trim().toLowerCase()) || sheetName.trim() || 'Vocabulary';
 
-              if (english && spanish) {
-                parsed.push({
-                  id: 'imp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-                  english,
-                  spanish,
-                  category: CATEGORY_META[sheetName] ? sheetName : (findCol(['categ']) || sheetName || 'Vocabulary'),
-                  level,
-                  notes,
-                  learned: false
-                });
-              }
+            rows.forEach((row, idx) => {
+              const en = String(row[0] || '').trim();
+              const es = String(row[1] || '').trim();
+              const notes = String(row[2] || '').trim();
+              const rawLevel = String(row[3] || '').trim();
+
+              if (!en || !es) return;
+              if (idx === 0 && /^(ingl[eé]s|english|word|term)$/i.test(en)) return;
+
+              parsedRows.push({
+                english: capitalizeFirst(en),
+                spanish: capitalizeFirst(es),
+                category: matchedCategory,
+                level: /^avanzado$/i.test(rawLevel) ? 'Avanzado' : 'Básico',
+                notes,
+                learned: false
+              });
             });
           });
 
-          pendingExcelRows = parsed;
+          pendingExcelRows = parsedRows;
           const previewBox = document.getElementById('excelPreviewBox');
           const summary = document.getElementById('excelPreviewSummary');
-          if (!parsed.length) {
+          if (!parsedRows.length) {
             previewBox.classList.add('hidden');
-            showToast('No se encontraron columnas válidas de Inglés y Español.');
+            showToast('No se encontraron filas válidas en el archivo.');
             return;
           }
-          summary.textContent = `Se detectaron ${parsed.length} entradas en ${workbook.SheetNames.length} hoja(s).`;
+          summary.textContent = `Detectadas ${parsedRows.length} entradas en ${workbook.SheetNames.length} pestaña(s).`;
           previewBox.classList.remove('hidden');
         } catch (err) {
-          showToast('Error al leer el archivo Excel.');
+          showToast('Error al procesar el archivo Excel.');
         }
       };
       reader.readAsArrayBuffer(file);
     }
 
+    function exportToJson() {
+      const blob = new Blob([JSON.stringify(vocabList, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const today = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `curso-ingles-respaldo-${today}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Respaldo JSON descargado.');
+    }
+
     function exportToExcel() {
+      if (typeof XLSX === 'undefined') {
+        showToast('Librería de Excel no disponible.');
+        return;
+      }
       const wb = XLSX.utils.book_new();
       const grouped = {};
       vocabList.forEach(item => {
-        const cat = item.category || 'Vocabulary';
-        if (!grouped[cat]) grouped[cat] = [];
-        grouped[cat].push({
-          Inglés: item.english,
-          Español: item.spanish,
-          Nivel: item.level || 'Básico',
+        if (!grouped[item.category]) grouped[item.category] = [];
+        grouped[item.category].push({
+          'Inglés': item.english,
+          'Español': item.spanish,
           'Notas / Ejemplo': item.notes || '',
-          Estado: item.learned ? 'Aprendida' : 'Pendiente'
+          'Nivel': item.level || 'Básico',
+          'Aprendida': item.learned ? 'Sí' : 'No'
         });
       });
 
@@ -2775,71 +2812,81 @@
         XLSX.utils.book_append_sheet(wb, ws, cat.slice(0, 31));
       });
 
-      const dateStr = new Date().toISOString().slice(0, 10);
-      XLSX.writeFile(wb, `curso-ingles-${dateStr}.xlsx`);
-      showToast('Archivo Excel descargado.');
+      const today = new Date().toISOString().slice(0, 10);
+      XLSX.writeFile(wb, `curso-ingles-diccionario-${today}.xlsx`);
+      showToast('Archivo Excel exportado.');
     }
 
     // =========================================================================
-    // INICIALIZACIÓN Y EVENTOS
+    // INICIALIZACIÓN DE EVENTOS
     // =========================================================================
-    document.addEventListener('DOMContentLoaded', () => {
+    function initApp() {
+      // Botón flotante "Volver arriba"
+      const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+      if (scrollToTopBtn) {
+        const toggleScrollTopBtn = () => {
+          const scrolled = window.scrollY || document.documentElement.scrollTop || 0;
+          if (scrolled > 280) {
+            scrollToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+            scrollToTopBtn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+          } else {
+            scrollToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+            scrollToTopBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+          }
+        };
+        window.addEventListener('scroll', toggleScrollTopBtn, { passive: true });
+        scrollToTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        toggleScrollTopBtn();
+      }
+
       // Voces
       loadVoices();
       if ('speechSynthesis' in window) {
         window.speechSynthesis.onvoiceschanged = loadVoices;
       }
-      document.getElementById('voiceSelect').addEventListener('change', (e) => {
-        localStorage.setItem(STORAGE_KEY_VOICE, e.target.value);
-      });
+      const voiceSelect = document.getElementById('voiceSelect');
+      if (voiceSelect) {
+        voiceSelect.addEventListener('change', (e) => {
+          localStorage.setItem(STORAGE_KEY_VOICE, e.target.value);
+        });
+      }
 
       // Velocidad global
       const speedNormalBtn = document.getElementById('speedNormalBtn');
       const speedSlowBtn = document.getElementById('speedSlowBtn');
-      speedNormalBtn.addEventListener('click', () => {
-        globalRate = 1.0;
-        speedNormalBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg bg-white text-indigo-700 shadow-sm transition';
-        speedSlowBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
-      });
-      speedSlowBtn.addEventListener('click', () => {
-        globalRate = 0.75;
-        speedSlowBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg bg-white text-indigo-700 shadow-sm transition';
-        speedNormalBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
-      });
+      if (speedNormalBtn && speedSlowBtn) {
+        speedNormalBtn.addEventListener('click', () => {
+          globalRate = 1.0;
+          speedNormalBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg bg-white text-indigo-700 shadow-sm transition';
+          speedSlowBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
+        });
+        speedSlowBtn.addEventListener('click', () => {
+          globalRate = 0.75;
+          speedSlowBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg bg-white text-indigo-700 shadow-sm transition';
+          speedNormalBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
+        });
+      }
 
-      // Pestañas
+      // Navegación entre pestañas
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      // Diccionario
-      loadVocab();
-      updateProgressUI();
-      renderCategoryFilters();
-      renderVocabTable();
-
-      document.getElementById('searchInput').addEventListener('input', renderVocabTable);
+      // Diccionario: búsqueda y borrado rápido
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', renderVocabTable);
+      }
       setupSearchClear('searchInput', 'clearSearchBtn', renderVocabTable);
-      document.getElementById('hideLearnedCheckbox').addEventListener('change', renderVocabTable);
 
-      document.querySelectorAll('.status-filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentStatus = btn.dataset.status;
-          document.querySelectorAll('.status-filter-btn').forEach(b => {
-            const active = b === btn;
-            b.className = active
-              ? 'status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition'
-              : 'status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
-          });
-          renderVocabTable();
-        });
-      });
-
+      // Diccionario: filtro de nivel
       document.querySelectorAll('.level-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           currentLevel = btn.dataset.level;
           document.querySelectorAll('.level-filter-btn').forEach(b => {
-            const active = b === btn;
+            const active = b.dataset.level === currentLevel;
             b.className = active
               ? 'level-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition'
               : 'level-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
@@ -2848,10 +2895,332 @@
         });
       });
 
+      // Diccionario: filtro de estado
+      document.querySelectorAll('.status-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentStatus = btn.dataset.status;
+          document.querySelectorAll('.status-filter-btn').forEach(b => {
+            const active = b.dataset.status === currentStatus;
+            b.className = active
+              ? 'status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition'
+              : 'status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+          });
+          renderVocabTable();
+        });
+      });
+
+      // Diccionario: ocultar aprendidas (escritorio y móvil sincronizados)
+      const hideDesktop = document.getElementById('hideLearnedCheckbox');
+      const hideMobile = document.getElementById('hideLearnedCheckboxMobile');
+      if (hideDesktop) {
+        hideDesktop.addEventListener('change', () => {
+          if (hideMobile) hideMobile.checked = hideDesktop.checked;
+          renderVocabTable();
+        });
+      }
+      if (hideMobile) {
+        hideMobile.addEventListener('change', () => {
+          if (hideDesktop) hideDesktop.checked = hideMobile.checked;
+          renderVocabTable();
+        });
+      }
+
+      // Diccionario: selector de orden móvil
+      const mobileSortSelect = document.getElementById('mobileSortSelect');
+      if (mobileSortSelect) {
+        mobileSortSelect.addEventListener('change', (e) => {
+          const [col, dir] = e.target.value.split('-');
+          sortColumn = col === 'category' && dir === 'asc' ? null : col;
+          sortDirection = dir || 'asc';
+          renderVocabTable();
+        });
+      }
+
+      // Connecting Words
+      const cwEditor = document.getElementById('connectingEditor');
+      if (cwEditor) {
+        cwEditor.addEventListener('input', saveConnectingWords);
+        cwEditor.addEventListener('click', (e) => {
+          const btn = e.target.closest('.cw-speak-btn');
+          if (btn && btn.dataset.speak) {
+            e.preventDefault();
+            speakText(btn.dataset.speak);
+          }
+        });
+      }
+      const cwSpeakSelBtn = document.getElementById('cwSpeakSelectionBtn');
+      if (cwSpeakSelBtn) {
+        cwSpeakSelBtn.addEventListener('click', () => {
+          const selectedText = window.getSelection()?.toString().trim();
+          if (!selectedText) {
+            showToast('Subraya primero con el ratón una frase en inglés para escucharla.');
+            return;
+          }
+          speakText(selectedText);
+        });
+      }
+      let pendingCwReset = false;
+      const cwResetBtn = document.getElementById('cwResetBtn');
+      if (cwResetBtn) {
+        cwResetBtn.addEventListener('click', () => {
+          if (!pendingCwReset) {
+            pendingCwReset = true;
+            showToast('Pulsa de nuevo "Restaurar original" para confirmar.');
+            setTimeout(() => { pendingCwReset = false; }, 4000);
+            return;
+          }
+          pendingCwReset = false;
+          localStorage.removeItem(STORAGE_KEY_CW);
+          cwEditor.innerHTML = DEFAULT_CONNECTING_HTML;
+          showToast('Connecting Words restaurado al contenido original.');
+        });
+      }
+
+      // Los 44 sonidos del inglés
+      const soundSearchInput = document.getElementById('soundSearchInput');
+      if (soundSearchInput) {
+        soundSearchInput.addEventListener('input', renderSounds);
+      }
+      setupSearchClear('soundSearchInput', 'clearSoundSearchBtn', renderSounds);
+
+      document.querySelectorAll('.sound-group-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentSoundGroup = btn.dataset.group;
+          document.querySelectorAll('.sound-group-btn').forEach(b => {
+            const active = b.dataset.group === currentSoundGroup;
+            b.className = active
+              ? 'sound-group-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition'
+              : 'sound-group-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+          });
+          renderSounds();
+        });
+      });
+
+      document.querySelectorAll('.sound-level-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentSoundLevel = btn.dataset.soundLevel;
+          document.querySelectorAll('.sound-level-btn').forEach(b => {
+            const active = b.dataset.soundLevel === currentSoundLevel;
+            b.className = active
+              ? 'sound-level-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition'
+              : 'sound-level-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+          });
+          renderSounds();
+        });
+      });
+
+      // Traductor de voz
+      const trSwapBtn = document.getElementById('trSwapBtn');
+      if (trSwapBtn) {
+        trSwapBtn.addEventListener('click', () => {
+          trDirection = trDirection === 'es-en' ? 'en-es' : 'es-en';
+          updateTranslatorDirectionUI();
+          const inEl = document.getElementById('trInputText');
+          const outEl = document.getElementById('trOutputText');
+          const prevOut = outEl.value;
+          outEl.value = inEl.value;
+          inEl.value = prevOut;
+        });
+      }
+      document.getElementById('trMicBtn')?.addEventListener('click', toggleVoiceRecognition);
+      document.getElementById('trTranslateBtn')?.addEventListener('click', () => translateCurrentText(false));
+      document.getElementById('trInputText')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          translateCurrentText(false);
+        }
+      });
+      document.getElementById('trClearBtn')?.addEventListener('click', () => {
+        document.getElementById('trInputText').value = '';
+        document.getElementById('trOutputText').value = '';
+        document.getElementById('trStatusMsg').textContent = '';
+      });
+      document.getElementById('trSpeakSourceBtn')?.addEventListener('click', () => {
+        const txt = document.getElementById('trInputText').value;
+        if (trDirection === 'es-en') speakSpanishText(txt);
+        else speakText(txt);
+      });
+      document.getElementById('trSpeakTargetBtn')?.addEventListener('click', () => {
+        const txt = document.getElementById('trOutputText').value;
+        if (trDirection === 'es-en') speakText(txt);
+        else speakSpanishText(txt);
+      });
+      document.getElementById('trSpeakTargetSlowBtn')?.addEventListener('click', () => {
+        const txt = document.getElementById('trOutputText').value;
+        if (trDirection === 'es-en') speakText(txt, 0.65);
+        else speakSpanishText(txt, 0.75);
+      });
+      document.getElementById('trCopyBtn')?.addEventListener('click', () => {
+        const outEl = document.getElementById('trOutputText');
+        if (!outEl.value.trim()) return;
+        outEl.select();
+        try {
+          document.execCommand('copy');
+          showToast('Traducción copiada al portapapeles.');
+        } catch (e) {
+          showToast('No se pudo copiar automáticamente.');
+        }
+      });
+      document.getElementById('trSaveVoiceBtn')?.addEventListener('click', () => {
+        const src = document.getElementById('trInputText').value.trim();
+        const tgt = document.getElementById('trOutputText').value.trim();
+        if (!src || !tgt) {
+          showToast('Realiza primero una traducción para guardarla.');
+          return;
+        }
+        const english = trDirection === 'es-en' ? tgt : src;
+        const spanish = trDirection === 'es-en' ? src : tgt;
+        savedVoiceList.unshift({
+          id: 'sv_' + Date.now(),
+          english: capitalizeFirst(english),
+          spanish: capitalizeFirst(spanish),
+          date: new Date().toLocaleDateString()
+        });
+        saveSavedVoiceTranslations();
+        renderSavedVoiceTranslations();
+        showToast('Guardada en "Traducciones de voz".');
+      });
+      document.getElementById('trClearHistoryBtn')?.addEventListener('click', () => {
+        translatorHistory = [];
+        renderTranslatorHistory();
+      });
+
+      // Traducciones de voz guardadas
+      document.getElementById('savedVoiceSearchInput')?.addEventListener('input', renderSavedVoiceTranslations);
+      setupSearchClear('savedVoiceSearchInput', 'clearSavedVoiceSearchBtn', renderSavedVoiceTranslations);
+
+      let pendingClearSavedVoice = false;
+      document.getElementById('clearSavedVoiceBtn')?.addEventListener('click', () => {
+        if (!savedVoiceList.length) return;
+        if (!pendingClearSavedVoice) {
+          pendingClearSavedVoice = true;
+          showToast('Pulsa de nuevo "Vaciar lista" para confirmar.');
+          setTimeout(() => { pendingClearSavedVoice = false; }, 4000);
+          return;
+        }
+        pendingClearSavedVoice = false;
+        savedVoiceList = [];
+        saveSavedVoiceTranslations();
+        renderSavedVoiceTranslations();
+        showToast('Lista de traducciones de voz vaciada.');
+      });
+
+      // Alta manual
+      document.getElementById('addEntryForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const english = capitalizeFirst(document.getElementById('addEnglish').value);
+        const spanish = capitalizeFirst(document.getElementById('addSpanish').value);
+        const category = document.getElementById('addCategory').value;
+        const level = document.getElementById('addLevel').value;
+        const notes = document.getElementById('addNotes').value.trim();
+        if (!english || !spanish) return;
+
+        vocabList.unshift({
+          id: 'man_' + Date.now(),
+          english,
+          spanish,
+          category,
+          level,
+          notes,
+          learned: false
+        });
+        saveVocab();
+        renderCategoryFilters();
+        renderVocabTable();
+        e.target.reset();
+        showToast(`Añadida: ${english}`);
+      });
+
+      // Importar Excel
+      document.getElementById('excelFileInput')?.addEventListener('change', (e) => {
+        if (e.target.files?.[0]) handleExcelFileSelect(e.target.files[0]);
+      });
+      document.getElementById('confirmExcelImportBtn')?.addEventListener('click', () => {
+        if (!pendingExcelRows.length) return;
+        const skipDupes = document.getElementById('skipDuplicatesCheckbox')?.checked;
+        const existingKeys = new Set(vocabList.map(i => normalizeKey(i.english)));
+        let added = 0;
+
+        pendingExcelRows.forEach((row, idx) => {
+          const key = normalizeKey(row.english);
+          if (skipDupes && existingKeys.has(key)) return;
+          vocabList.push({
+            ...row,
+            id: `xls_${Date.now()}_${idx}`
+          });
+          existingKeys.add(key);
+          added++;
+        });
+
+        saveVocab();
+        renderCategoryFilters();
+        renderVocabTable();
+        pendingExcelRows = [];
+        document.getElementById('excelPreviewBox').classList.add('hidden');
+        document.getElementById('excelFileInput').value = '';
+        showToast(`Se importaron ${added} entradas nuevas al Diccionario.`);
+      });
+
+      // Exportar / Importar JSON y Excel
+      document.getElementById('exportJsonBtn')?.addEventListener('click', exportToJson);
+      document.getElementById('exportExcelBtn')?.addEventListener('click', exportToExcel);
+      document.getElementById('importJsonInput')?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (!Array.isArray(imported)) throw new Error('Formato inválido');
+            const normalized = imported.map((item, idx) => ({
+              id: item.id || `imp_${Date.now()}_${idx}`,
+              english: capitalizeFirst(item.english),
+              spanish: capitalizeFirst(item.spanish),
+              category: item.category || 'Vocabulary',
+              level: item.level === 'Avanzado' || item.level === 'Básico'
+                ? item.level
+                : (ADVANCED_IDS.has(item.id) ? 'Avanzado' : 'Básico'),
+              notes: item.notes || '',
+              learned: Boolean(item.learned)
+            })).filter(i => i.english && i.spanish);
+
+            const dedup = removeKnownDuplicates(normalized);
+            vocabList = dedup.list;
+            saveVocab();
+            renderCategoryFilters();
+            renderVocabTable();
+            showToast(`Respaldo restaurado (${vocabList.length} entradas).`);
+          } catch (err) {
+            showToast('El archivo JSON no tiene un formato válido.');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      let pendingResetData = false;
+      document.getElementById('resetDataBtn')?.addEventListener('click', () => {
+        if (!pendingResetData) {
+          pendingResetData = true;
+          showToast('Pulsa de nuevo "Restablecer diccionario inicial" para confirmar.');
+          setTimeout(() => { pendingResetData = false; }, 4000);
+          return;
+        }
+        pendingResetData = false;
+        vocabList = INITIAL_DATA.map(i => ({ ...i }));
+        saveVocab();
+        renderCategoryFilters();
+        renderVocabTable();
+        showToast('Diccionario restablecido a los valores iniciales.');
+      });
+
       // Modal de edición
-      document.getElementById('closeEditModalBtn').addEventListener('click', closeEditModal);
-      document.getElementById('cancelEditModalBtn').addEventListener('click', closeEditModal);
-      document.getElementById('editEntryForm').addEventListener('submit', (e) => {
+      document.getElementById('closeEditModalBtn')?.addEventListener('click', closeEditModal);
+      document.getElementById('cancelEditModalBtn')?.addEventListener('click', closeEditModal);
+      document.getElementById('editModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'editModal') closeEditModal();
+      });
+      document.getElementById('editEntryForm')?.addEventListener('submit', (e) => {
         e.preventDefault();
         const id = document.getElementById('editId').value;
         const item = vocabList.find(i => i.id === id);
@@ -2865,250 +3234,21 @@
         renderCategoryFilters();
         renderVocabTable();
         closeEditModal();
-        showToast('Cambios guardados.');
+        showToast(`Entrada actualizada: ${item.english}`);
       });
 
-      // Connecting Words
-      initConnectingWords();
-
-      // Los 44 sonidos del inglés
+      // Carga inicial de datos y renderizado
+      loadVocab();
+      renderCategoryFilters();
+      renderVocabTable();
+      loadConnectingWords();
       renderSounds();
-      document.getElementById('soundSearchInput').addEventListener('input', renderSounds);
-      setupSearchClear('soundSearchInput', 'clearSoundSearchBtn', renderSounds);
-      document.querySelectorAll('.sound-group-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentSoundGroup = btn.dataset.group;
-          document.querySelectorAll('.sound-group-btn').forEach(b => {
-            const active = b === btn;
-            b.className = active
-              ? 'sound-group-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition'
-              : 'sound-group-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
-          });
-          renderSounds();
-        });
-      });
-      document.querySelectorAll('.sound-level-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentSoundLevel = btn.dataset.soundLevel;
-          document.querySelectorAll('.sound-level-btn').forEach(b => {
-            const active = b === btn;
-            b.className = active
-              ? 'sound-level-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition'
-              : 'sound-level-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
-          });
-          renderSounds();
-        });
-      });
+      loadSavedVoiceTranslations();
+      renderSavedVoiceTranslations();
+      updateTranslatorDirectionUI();
+    }
 
-      // Traductor de voz
-      updateTranslatorLabels();
-      document.getElementById('trSwapBtn').addEventListener('click', () => {
-        trDirection = trDirection === 'es-en' ? 'en-es' : 'es-en';
-        updateTranslatorLabels();
-        const prevIn = document.getElementById('trInputText').value;
-        const prevOut = document.getElementById('trOutputText').value;
-        if (prevOut) {
-          document.getElementById('trInputText').value = prevOut;
-          document.getElementById('trOutputText').value = prevIn;
-        }
-      });
-      document.getElementById('trMicBtn').addEventListener('click', startOrStopRecognition);
-      document.getElementById('trTranslateBtn').addEventListener('click', () => runTranslation(true));
-      document.getElementById('trInputText').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-          e.preventDefault();
-          runTranslation(true);
-        }
-      });
-      document.getElementById('trClearBtn').addEventListener('click', () => {
-        document.getElementById('trInputText').value = '';
-        document.getElementById('trOutputText').value = '';
-        document.getElementById('trStatusMsg').textContent = '';
-      });
-      document.getElementById('trSpeakSourceBtn').addEventListener('click', () => {
-        const text = document.getElementById('trInputText').value.trim();
-        if (!text) return showToast('No hay texto original para reproducir.');
-        if (trDirection === 'es-en') speakSpanishText(text);
-        else speakText(text);
-      });
-      document.getElementById('trSpeakTargetBtn').addEventListener('click', () => {
-        const text = document.getElementById('trOutputText').value.trim();
-        if (!text) return showToast('Traduce primero una frase para escucharla.');
-        if (trDirection === 'es-en') speakText(text);
-        else speakSpanishText(text);
-      });
-      document.getElementById('trSpeakTargetSlowBtn').addEventListener('click', () => {
-        const text = document.getElementById('trOutputText').value.trim();
-        if (!text) return showToast('Traduce primero una frase para escucharla.');
-        if (trDirection === 'es-en') speakText(text, 0.65);
-        else speakSpanishText(text, 0.7);
-      });
-      document.getElementById('trCopyBtn').addEventListener('click', async () => {
-        const text = document.getElementById('trOutputText').value.trim();
-        if (!text) return showToast('No hay traducción para copiar.');
-        try {
-          await navigator.clipboard.writeText(text);
-          showToast('Traducción copiada al portapapeles.');
-        } catch (_) {
-          showToast('No se pudo copiar automáticamente.');
-        }
-      });
-      document.getElementById('trClearHistoryBtn').addEventListener('click', () => {
-        translatorHistory = [];
-        renderTranslatorHistory();
-      });
-
-      // Guardar en Traducciones de voz
-      loadSavedVoice();
-      renderSavedVoiceList();
-      document.getElementById('trSaveVoiceBtn').addEventListener('click', () => {
-        const src = document.getElementById('trInputText').value.trim();
-        const dst = document.getElementById('trOutputText').value.trim();
-        if (!src || !dst) {
-          showToast('Necesitas una traducción lista antes de guardarla.');
-          return;
-        }
-        const english = trDirection === 'es-en' ? dst : src;
-        const spanish = trDirection === 'es-en' ? src : dst;
-
-        const exists = savedVoiceList.some(
-          item => normalizeKey(item.english) === normalizeKey(english) && normalizeKey(item.spanish) === normalizeKey(spanish)
-        );
-        if (exists) {
-          showToast('Esta traducción ya está guardada en Traducciones de voz.');
-          return;
-        }
-
-        savedVoiceList.unshift({
-          id: 'sv_' + Date.now(),
-          english,
-          spanish,
-          direction: trDirection,
-          date: new Date().toLocaleDateString('es-ES')
-        });
-        saveSavedVoice();
-        showToast('Guardado en la pestaña Traducciones de voz.');
-      });
-
-      document.getElementById('savedVoiceSearchInput').addEventListener('input', renderSavedVoiceList);
-      setupSearchClear('savedVoiceSearchInput', 'clearSavedVoiceSearchBtn', renderSavedVoiceList);
-      document.getElementById('clearSavedVoiceBtn').addEventListener('click', () => {
-        if (!savedVoiceList.length) return;
-        if (!confirm('¿Vaciar todas las traducciones guardadas?')) return;
-        savedVoiceList = [];
-        saveSavedVoice();
-        showToast('Lista de traducciones vaciada.');
-      });
-
-      // Alta manual
-      document.getElementById('addEntryForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const english = capitalizeFirst(document.getElementById('addEnglish').value);
-        const spanish = capitalizeFirst(document.getElementById('addSpanish').value);
-        const category = document.getElementById('addCategory').value;
-        const level = document.getElementById('addLevel').value;
-        const notes = document.getElementById('addNotes').value.trim();
-        if (!english || !spanish) return;
-
-        vocabList.push({
-          id: 'usr_' + Date.now(),
-          english,
-          spanish,
-          category,
-          level,
-          notes,
-          learned: false
-        });
-        saveVocab();
-        renderCategoryFilters();
-        renderVocabTable();
-        e.target.reset();
-        showToast(`"${english}" añadida al Diccionario.`);
-      });
-
-      // Excel y JSON
-      document.getElementById('excelFileInput').addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (file) handleExcelUpload(file);
-      });
-
-      document.getElementById('confirmExcelImportBtn').addEventListener('click', () => {
-        if (!pendingExcelRows.length) return;
-        const skipDup = document.getElementById('skipDuplicatesCheckbox').checked;
-        const existingKeys = new Set(vocabList.map(i => normalizeKey(i.english)));
-        let added = 0;
-
-        pendingExcelRows.forEach(row => {
-          const key = normalizeKey(row.english);
-          if (skipDup && existingKeys.has(key)) return;
-          vocabList.push(row);
-          existingKeys.add(key);
-          added++;
-        });
-
-        pendingExcelRows = [];
-        document.getElementById('excelPreviewBox').classList.add('hidden');
-        document.getElementById('excelFileInput').value = '';
-        saveVocab();
-        renderCategoryFilters();
-        renderVocabTable();
-        showToast(`Importación completada: ${added} entradas añadidas.`);
-      });
-
-      document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(vocabList, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `curso-ingles-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('Respaldo JSON descargado.');
-      });
-
-      document.getElementById('importJsonInput').addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          try {
-            const parsed = JSON.parse(ev.target.result);
-            if (!Array.isArray(parsed)) throw new Error();
-            vocabList = parsed.map(item => ({
-              id: item.id || ('json_' + Math.random().toString(36).slice(2, 9)),
-              english: capitalizeFirst(item.english),
-              spanish: capitalizeFirst(item.spanish),
-              category: item.category || 'Vocabulary',
-              level: item.level === 'Avanzado' ? 'Avanzado' : (ADVANCED_IDS.has(item.id) ? 'Avanzado' : 'Básico'),
-              notes: String(item.notes || '').trim(),
-              learned: Boolean(item.learned)
-            })).filter(i => i.english && i.spanish);
-
-            const dedup = removeKnownDuplicates(vocabList);
-            vocabList = dedup.list;
-            saveVocab();
-            renderCategoryFilters();
-            renderVocabTable();
-            showToast(`Respaldo importado (${vocabList.length} entradas).`);
-          } catch (_) {
-            showToast('El archivo JSON no tiene un formato válido.');
-          }
-          e.target.value = '';
-        };
-        reader.readAsText(file);
-      });
-
-      document.getElementById('exportExcelBtn').addEventListener('click', exportToExcel);
-
-      document.getElementById('resetDataBtn').addEventListener('click', () => {
-        if (!confirm('¿Restablecer el Diccionario a las 284 entradas iniciales? Se perderán los cambios no exportados.')) return;
-        vocabList = INITIAL_DATA.map(i => ({ ...i }));
-        saveVocab();
-        renderCategoryFilters();
-        renderVocabTable();
-        showToast('Diccionario restablecido a los valores iniciales.');
-      });
-    });
+    window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>
