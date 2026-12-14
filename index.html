@@ -509,7 +509,8 @@
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
             </svg>
-            <input id="searchInput" type="text" placeholder="Buscar en inglés, español o notas..." class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+            <input id="searchInput" type="text" placeholder="Buscar en inglés, español o notas..." class="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+            <button id="clearSearchBtn" type="button" title="Borrar búsqueda" aria-label="Borrar búsqueda" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200 inline-flex items-center justify-center text-xs font-bold transition">✕</button>
           </div>
 
           <!-- Filtro de nivel -->
@@ -631,7 +632,8 @@
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
             </svg>
-            <input id="soundSearchInput" type="text" placeholder="Buscar por símbolo, palabra o explicación..." class="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+            <input id="soundSearchInput" type="text" placeholder="Buscar por símbolo, palabra o explicación..." class="w-full pl-10 pr-10 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+            <button id="clearSoundSearchBtn" type="button" title="Borrar búsqueda" aria-label="Borrar búsqueda" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200 inline-flex items-center justify-center text-xs font-bold transition">✕</button>
           </div>
 
           <div class="inline-flex flex-wrap items-center bg-slate-100 rounded-xl p-1 border border-slate-200 gap-1" role="group" aria-label="Grupo de sonidos">
@@ -769,7 +771,8 @@
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
           </svg>
-          <input id="savedVoiceSearchInput" type="text" placeholder="Buscar en tus traducciones guardadas..." class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+          <input id="savedVoiceSearchInput" type="text" placeholder="Buscar en tus traducciones guardadas..." class="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+          <button id="clearSavedVoiceSearchBtn" type="button" title="Borrar búsqueda" aria-label="Borrar búsqueda" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200 inline-flex items-center justify-center text-xs font-bold transition">✕</button>
         </div>
       </div>
 
@@ -957,12 +960,14 @@
       'id_mxkukomd_nke8s','f_ext_4','f_ext_11','f_ext_15','l_ext_4','l_ext_6','l_ext_7','l_ext_8','l_ext_10',
       'l_ext_11','l_ext_12','l_ext_15','i_ext_2','i_ext_3','i_ext_5','i_ext_6','i_ext_8','i_ext_9','i_ext_10',
       'i_ext_11','i_ext_12','i_ext_13','c_ext_9','c_ext_10','e_ext_8','e_ext_9','e_ext_10','e_ext_13',
-      'cur_c1','cur_c2','cur_c3','cur_e2','cur_e3','cur_e5','cur_e6','cur_f2','cur_f4','cur_i1','cur_i2',
-      'cur_i3','cur_i4','cur_i5','cur_l5','cur_p3','cur_p4','cur_p5','cur_v2','cur_v6','cur_v7','cur_v8'
+      'cur_i3','cur_i4','cur_i5','cur_l5','cur_p3','cur_p4','cur_p5','cur_v2','cur_v6','cur_v7','cur_v8',
+      'upd_3','upd_4',
+      'exp_c3','exp_c4','exp_c5','exp_e4','exp_e5','exp_f4','exp_f5','exp_i3','exp_i4','exp_i5',
+      'exp_l4','exp_l5','exp_p3','exp_p4','exp_p5','exp_v3','exp_v4','exp_v5'
     ]);
 
     // =========================================================================
-    // DICCIONARIO BASE: 245 ENTRADAS ÚNICAS SIN DUPLICADOS
+    // DICCIONARIO BASE: 284 ENTRADAS ÚNICAS SIN DUPLICADOS
     // =========================================================================
     const INITIAL_DATA = [
       { id: "v1", english: "Reliable", spanish: "Fiable / De confianza", category: "Vocabulary", notes: "She is a very reliable colleague.", learned: false },
@@ -1209,7 +1214,46 @@
       { id: "cur_v5", english: "Improve", spanish: "Mejorar", category: "Vocabulary", notes: "Practicing a little every day will quickly improve your fluency.", learned: false },
       { id: "cur_v6", english: "Noticeable", spanish: "Notable / Perceptible", category: "Vocabulary", notes: "There has been a noticeable improvement in his pronunciation.", learned: false },
       { id: "cur_v7", english: "Postpone", spanish: "Posponer / Aplazar", category: "Vocabulary", notes: "We had to postpone the trip until next month.", learned: false },
-      { id: "cur_v8", english: "Willing", spanish: "Dispuesto a", category: "Vocabulary", notes: "She is always willing to help new team members.", learned: false }
+      { id: "cur_v8", english: "Willing", spanish: "Dispuesto a", category: "Vocabulary", notes: "She is always willing to help new team members.", learned: false },
+      { id: "upd_1", english: "Straight on", spanish: "Todo recto / Derecho", category: "Expressions", notes: "Go straight on until you reach the traffic lights.", learned: false },
+      { id: "upd_2", english: "Through", spanish: "A través de / Por", category: "Vocabulary", notes: "The train went through a long tunnel.", learned: false },
+      { id: "upd_3", english: "Scrub", spanish: "Restregar / Frotar / Fregar (con fuerza)", category: "Vocabulary", notes: "Lucy scrubbed the floor.", learned: false },
+      { id: "upd_4", english: "Mindset", spanish: "Mentalidad / Actitud", category: "Vocabulary", notes: "You need a positive mindset to achieve your goals.", learned: false },
+      { id: "exp_c1", english: "Break a habit", spanish: "Romper un hábito / Dejar una costumbre", category: "Collocations", notes: "It takes time and patience to break a bad habit.", learned: false },
+      { id: "exp_c2", english: "Miss an opportunity", spanish: "Perder una oportunidad", category: "Collocations", notes: "No se dice \"lose an opportunity\". Ej.: Don't miss the opportunity to practice every day.", learned: false },
+      { id: "exp_c3", english: "Reach an agreement", spanish: "Llegar a un acuerdo", category: "Collocations", notes: "After hours of discussion, both sides finally reached an agreement.", learned: false },
+      { id: "exp_c4", english: "Meet a deadline", spanish: "Cumplir un plazo de entrega", category: "Collocations", notes: "We worked extra hours to meet the project deadline.", learned: false },
+      { id: "exp_c5", english: "Draw a conclusion", spanish: "Sacar una conclusión", category: "Collocations", notes: "En inglés se usa \"draw\", no \"take\". Ej.: We need more data before we draw a conclusion.", learned: false },
+      { id: "exp_e1", english: "So far", spanish: "Hasta ahora / Por ahora", category: "Expressions", notes: "So far, everything is going according to plan.", learned: false },
+      { id: "exp_e2", english: "Never better", spanish: "Mejor que nunca", category: "Expressions", notes: "How have you been lately? — Never better, thanks!", learned: false },
+      { id: "exp_e3", english: "Better safe than sorry", spanish: "Más vale prevenir que curar", category: "Expressions", notes: "Let's take an umbrella, better safe than sorry.", learned: false },
+      { id: "exp_e4", english: "Take it for granted", spanish: "Dar algo por sentado", category: "Expressions", notes: "We often take good health for granted until we get sick.", learned: false },
+      { id: "exp_e5", english: "For the time being", spanish: "Por el momento / De momento", category: "Expressions", notes: "We are staying at a hotel for the time being.", learned: false },
+      { id: "exp_f1", english: "College", spanish: "Universidad / Facultad", category: "False Friends", notes: "No significa \"colegio\" (que es \"school\"). Ej.: She went to college in Madrid to study architecture.", learned: false },
+      { id: "exp_f2", english: "Parents", spanish: "Padres (padre y madre)", category: "False Friends", notes: "No significa \"parientes\" (que es \"relatives\"). Ej.: My parents are visiting us next weekend.", learned: false },
+      { id: "exp_f3", english: "Soap", spanish: "Jabón", category: "False Friends", notes: "No significa \"sopa\" (que es \"soup\"). Ej.: Please wash your hands with warm water and soap.", learned: false },
+      { id: "exp_f4", english: "Sane", spanish: "Cuerdo / En su sano juicio", category: "False Friends", notes: "No significa \"sano / saludable\" (que es \"healthy\"). Ej.: Listening to music helps me stay sane during traffic jams.", learned: false },
+      { id: "exp_f5", english: "Suburb", spanish: "Zona residencial a las afueras", category: "False Friends", notes: "No significa \"suburbio marginal\" (que es \"slum\"). Ej.: They bought a quiet house in a green suburb.", learned: false },
+      { id: "exp_i1", english: "Sleep on it", spanish: "Consultarlo con la almohada", category: "Idioms", notes: "Don't decide right now—sleep on it and tell me tomorrow.", learned: false },
+      { id: "exp_i2", english: "Easy come, easy go", spanish: "Lo que fácil viene, fácil se va", category: "Idioms", notes: "He spent his bonus in a single weekend—easy come, easy go.", learned: false },
+      { id: "exp_i3", english: "Go the extra mile", spanish: "Hacer un esfuerzo adicional / Dar la milla extra", category: "Idioms", notes: "She always goes the extra mile to help her clients.", learned: false },
+      { id: "exp_i4", english: "Read between the lines", spanish: "Leer entre líneas", category: "Idioms", notes: "He said he was fine, but reading between the lines, I think he was upset.", learned: false },
+      { id: "exp_i5", english: "Beat around the bush", spanish: "Andarse por las ramas / Dar rodeos", category: "Idioms", notes: "Stop beating around the bush and tell me what happened.", learned: false },
+      { id: "exp_l1", english: "Even if", spanish: "Incluso si / Aunque", category: "Linking Words", notes: "Introduce una condición hipotética. Ej.: We will go for a walk even if it rains.", learned: false },
+      { id: "exp_l2", english: "Above all", spanish: "Sobre todo / Ante todo", category: "Linking Words", notes: "Sirve para destacar lo más importante. Ej.: Above all, remember to enjoy the learning process.", learned: false },
+      { id: "exp_l3", english: "In other words", spanish: "En otras palabras / Es decir", category: "Linking Words", notes: "Útil para reformular una idea con mayor claridad. Ej.: He didn't pass; in other words, he has to retake the exam.", learned: false },
+      { id: "exp_l4", english: "Regardless of", spanish: "Independientemente de / Sin importar", category: "Linking Words", notes: "Seguido de sustantivo o gerundio. Ej.: Everyone is welcome, regardless of their level.", learned: false },
+      { id: "exp_l5", english: "On the contrary", spanish: "Al contrario / Por el contrario", category: "Linking Words", notes: "Se usa para negar lo anterior y afirmar lo opuesto. Ej.: It wasn't boring; on the contrary, it was fascinating.", learned: false },
+      { id: "exp_p1", english: "Look for", spanish: "Buscar", category: "Phrasal Verbs", notes: "I am looking for my keys; have you seen them?", learned: false },
+      { id: "exp_p2", english: "Turn up", spanish: "Subir el volumen / Aparecer", category: "Phrasal Verbs", notes: "Could you turn up the music a little bit?", learned: false },
+      { id: "exp_p3", english: "Carry out", spanish: "Llevar a cabo / Realizar", category: "Phrasal Verbs", notes: "The team will carry out a full review next week.", learned: false },
+      { id: "exp_p4", english: "Point out", spanish: "Señalar / Hacer notar", category: "Phrasal Verbs", notes: "She pointed out an important mistake in the draft.", learned: false },
+      { id: "exp_p5", english: "Sort out", spanish: "Solucionar / Organizar / Arreglar", category: "Phrasal Verbs", notes: "Don't worry, we will sort out the problem together.", learned: false },
+      { id: "exp_v1", english: "Achieve", spanish: "Lograr / Alcanzar", category: "Vocabulary", notes: "With daily practice, you can achieve fluency.", learned: false },
+      { id: "exp_v2", english: "Schedule", spanish: "Horario / Agenda / Programar", category: "Vocabulary", notes: "Let me check my schedule before confirming the meeting.", learned: false },
+      { id: "exp_v3", english: "Thorough", spanish: "Minucioso / Exhaustivo / Completo", category: "Vocabulary", notes: "They did a very thorough check of the system.", learned: false },
+      { id: "exp_v4", english: "Insight", spanish: "Perspectiva / Visión profunda / Comprensión", category: "Vocabulary", notes: "The book offers great insight into how habits work.", learned: false },
+      { id: "exp_v5", english: "Resilient", spanish: "Resiliente / Capaz de adaptarse y recuperarse", category: "Vocabulary", notes: "Children are often much more resilient than we think.", learned: false }
     ].map(item => ({ ...item, level: ADVANCED_IDS.has(item.id) ? 'Avanzado' : 'Básico' }));
 
     // =========================================================================
@@ -1706,6 +1750,30 @@
 
     function normalizeKey(str) {
       return String(str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    /**
+     * Vincula un botón "✕" de borrado rápido a un cuadro de búsqueda.
+     * Solo se muestra cuando el campo tiene texto y al pulsarlo limpia y refresca resultados.
+     */
+    function setupSearchClear(inputId, clearBtnId, onClearCallback) {
+      const input = document.getElementById(inputId);
+      const clearBtn = document.getElementById(clearBtnId);
+      if (!input || !clearBtn) return;
+
+      const syncVisibility = () => {
+        clearBtn.classList.toggle('hidden', input.value.length === 0);
+      };
+
+      input.addEventListener('input', syncVisibility);
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        syncVisibility();
+        input.focus();
+        if (typeof onClearCallback === 'function') onClearCallback();
+      });
+
+      syncVisibility();
     }
 
     // =========================================================================
@@ -2649,6 +2717,7 @@
       renderVocabTable();
 
       document.getElementById('searchInput').addEventListener('input', renderVocabTable);
+      setupSearchClear('searchInput', 'clearSearchBtn', renderVocabTable);
       document.getElementById('hideLearnedCheckbox').addEventListener('change', renderVocabTable);
 
       document.querySelectorAll('.status-filter-btn').forEach(btn => {
@@ -2703,6 +2772,7 @@
       // Los 44 sonidos del inglés
       renderSounds();
       document.getElementById('soundSearchInput').addEventListener('input', renderSounds);
+      setupSearchClear('soundSearchInput', 'clearSoundSearchBtn', renderSounds);
       document.querySelectorAll('.sound-group-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           currentSoundGroup = btn.dataset.group;
@@ -2819,6 +2889,7 @@
       });
 
       document.getElementById('savedVoiceSearchInput').addEventListener('input', renderSavedVoiceList);
+      setupSearchClear('savedVoiceSearchInput', 'clearSavedVoiceSearchBtn', renderSavedVoiceList);
       document.getElementById('clearSavedVoiceBtn').addEventListener('click', () => {
         if (!savedVoiceList.length) return;
         if (!confirm('¿Vaciar todas las traducciones guardadas?')) return;
@@ -2928,7 +2999,7 @@
       document.getElementById('exportExcelBtn').addEventListener('click', exportToExcel);
 
       document.getElementById('resetDataBtn').addEventListener('click', () => {
-        if (!confirm('¿Restablecer el Diccionario a las 245 entradas iniciales? Se perderán los cambios no exportados.')) return;
+        if (!confirm('¿Restablecer el Diccionario a las 284 entradas iniciales? Se perderán los cambios no exportados.')) return;
         vocabList = INITIAL_DATA.map(i => ({ ...i }));
         saveVocab();
         renderCategoryFilters();
