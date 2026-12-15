@@ -252,6 +252,9 @@
         <button data-tab="table" type="button" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
           <span>📖</span> Diccionario
         </button>
+        <button data-tab="themes" type="button" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
+          <span>🧭</span> Contenidos temáticos
+        </button>
         <button data-tab="connecting" type="button" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
           <span>🗣️</span> Connecting Words
         </button>
@@ -262,7 +265,7 @@
           <span>🎙️</span> Traductor de voz
         </button>
         <button data-tab="saved-translations" type="button" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
-          <span>🗂️</span> Traducciones de voz
+          <span>🗂️</span> Mis traducciones de voz
           <span id="savedVoiceCountBadge" class="hidden ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700">0</span>
         </button>
         <button data-tab="manage" type="button" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200">
@@ -300,6 +303,9 @@
           <button type="button" onclick="switchTab('table')" class="px-4 py-2 rounded-xl bg-white text-indigo-700 font-semibold text-sm shadow-sm hover:bg-blue-50 transition">
             Ir a Diccionario →
           </button>
+          <button type="button" onclick="switchTab('themes')" class="px-4 py-2 rounded-xl bg-white/15 text-white border border-white/25 font-semibold text-sm hover:bg-white/25 transition">
+            Ir a Contenidos temáticos
+          </button>
           <button type="button" onclick="switchTab('connecting')" class="px-4 py-2 rounded-xl bg-white/15 text-white border border-white/25 font-semibold text-sm hover:bg-white/25 transition">
             Ir a Connecting Words
           </button>
@@ -310,7 +316,7 @@
             Ir a Traductor de voz
           </button>
           <button type="button" onclick="switchTab('saved-translations')" class="px-4 py-2 rounded-xl bg-white/15 text-white border border-white/25 font-semibold text-sm hover:bg-white/25 transition">
-            Ir a Traducciones de voz
+            Ir a Mis traducciones de voz
           </button>
           <button type="button" onclick="switchTab('manage')" class="px-4 py-2 rounded-xl bg-white/15 text-white border border-white/25 font-semibold text-sm hover:bg-white/25 transition">
             Ir a Importar Excel y Gestión
@@ -481,7 +487,7 @@
         </div>
       </div>
 
-      <!-- 4. Traductor de voz, 5. Traducciones de voz, 6. Gestión -->
+      <!-- 4. Traductor de voz, 5. Mis traducciones de voz, 6. Gestión -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
           <div class="flex items-center justify-between gap-2">
@@ -503,7 +509,7 @@
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
               <span class="w-7 h-7 rounded-lg bg-teal-100 text-teal-700 inline-flex items-center justify-center text-sm">5</span>
-              Traducciones de voz
+              Mis traducciones de voz
             </h3>
             <button type="button" onclick="switchTab('saved-translations')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">Abrir →</button>
           </div>
@@ -651,6 +657,58 @@
           No se encontraron entradas con los filtros seleccionados.
         </div>
       </div>
+    </section>
+
+    <!-- =========================================================
+         PESTAÑA 2B: CONTENIDOS TEMÁTICOS
+         ========================================================= -->
+    <section id="tab-themes" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Contenidos temáticos</h2>
+            <p class="text-xs sm:text-sm text-slate-500">11 temas prácticos agrupados en 3 bloques reales, con vocabulario esencial y frases útiles listas para escuchar y repetir.</p>
+          </div>
+          <span id="themesResultsBadge" class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200/80 px-3 py-1.5 rounded-xl self-start md:self-auto whitespace-nowrap">11 temas</span>
+        </div>
+
+        <!-- Buscador y filtros de nivel / tipo -->
+        <div class="flex flex-col lg:flex-row gap-3">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input id="themeSearchInput" type="text" placeholder="Buscar palabra o frase en inglés o español..." class="w-full pl-10 pr-10 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+            <button id="clearThemeSearchBtn" type="button" title="Borrar búsqueda" aria-label="Borrar búsqueda" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200 inline-flex items-center justify-center text-xs font-bold transition">✕</button>
+          </div>
+
+          <div class="inline-flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200 self-start lg:self-auto" role="group" aria-label="Tipo de contenido temático">
+            <button data-theme-type="all" type="button" class="theme-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition">Todo</button>
+            <button data-theme-type="vocab" type="button" class="theme-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Vocabulario</button>
+            <button data-theme-type="phrases" type="button" class="theme-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Frases útiles</button>
+          </div>
+
+          <div class="inline-flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200 self-start lg:self-auto" role="group" aria-label="Nivel de contenido temático">
+            <button data-theme-level="all" type="button" class="theme-level-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition">Todos</button>
+            <button data-theme-level="Básico" type="button" class="theme-level-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Básico</button>
+            <button data-theme-level="Avanzado" type="button" class="theme-level-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Avanzado</button>
+          </div>
+        </div>
+
+        <!-- Cuadro de Bloques y Temas -->
+        <div class="rounded-xl bg-slate-50/90 border border-slate-200 p-3 sm:p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-600">🧭 Bloques y temas disponibles</span>
+              <span class="text-[11px] text-slate-400 hidden sm:inline">(filtra por bloque completo o por un tema concreto)</span>
+            </div>
+          </div>
+          <div id="themeFilterContainer" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Contenedor de bloques temáticos -->
+      <div id="themesContentContainer" class="space-y-8"></div>
     </section>
 
     <!-- =========================================================
@@ -811,7 +869,7 @@
                 📋 Copiar
               </button>
               <button id="trSaveVoiceBtn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition shadow-sm">
-                + Guardar en Traducciones de voz
+                + Guardar en Mis traducciones de voz
               </button>
             </div>
           </div>
@@ -831,13 +889,13 @@
     </section>
 
     <!-- =========================================================
-         PESTAÑA 6: TRADUCCIONES DE VOZ (INDEPENDIENTE)
+         PESTAÑA 6: MIS TRADUCCIONES DE VOZ (INDEPENDIENTE)
          ========================================================= -->
     <section id="tab-saved-translations" class="tab-panel hidden space-y-4">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 class="text-xl font-extrabold text-slate-900">Traducciones de voz</h2>
+            <h2 class="text-xl font-extrabold text-slate-900">Mis traducciones de voz</h2>
             <p class="text-xs sm:text-sm text-slate-500">Archivo independiente con las frases guardadas desde el Traductor de voz (no se mezclan con el Diccionario principal).</p>
           </div>
           <div class="flex items-center gap-2">
@@ -859,7 +917,7 @@
 
       <div id="savedVoiceList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       <div id="savedVoiceEmpty" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-sm">
-        Todavía no tienes frases guardadas aquí. Usa el botón <strong>«+ Guardar en Traducciones de voz»</strong> en la pestaña <strong>Traductor de voz</strong>.
+        Todavía no tienes frases guardadas aquí. Usa el botón <strong>«+ Guardar en Mis traducciones de voz»</strong> en la pestaña <strong>Traductor de voz</strong>.
       </div>
     </section>
 
@@ -1005,7 +1063,7 @@
     </div>
   </div>
 
-  <!-- MODAL DE CONFIRMACIÓN PERSONALIZADO (sustituye confirm() nativo) -->
+  <!-- MODAL DE CONFIRMACIÓN PERSONALIZADO -->
   <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
       <h3 id="confirmModalTitle" class="text-lg font-bold text-slate-900">Confirmar acción</h3>
@@ -1423,7 +1481,7 @@
     `;
 
     // =========================================================================
-    // LOS 44 SONIDOS DEL INGLÉS (RESTAURADOS EXACTAMENTE DE prueba 44 sonidos.txt)
+    // LOS 44 SONIDOS DEL INGLÉS
     // =========================================================================
     const SOUNDS_DATA = [
       {
@@ -2007,6 +2065,371 @@
     ];
 
     // =========================================================================
+    // CONTENIDOS TEMÁTICOS (3 BLOQUES · 11 TEMAS COMPLETOS)
+    // =========================================================================
+    const THEMATIC_GROUPS = [
+      {
+        id: "practical",
+        number: "1",
+        icon: "🧭",
+        title: "1. Situaciones prácticas y día a día",
+        description: "Viajes, restaurantes, compras, salud y rutinas domésticas para resolver situaciones reales."
+      },
+      {
+        id: "social",
+        number: "2",
+        icon: "💬",
+        title: "2. Conversación y vida social",
+        description: "Charla informal, opiniones, debates, ocio, cultura y deporte para comunicarte con naturalidad."
+      },
+      {
+        id: "professional",
+        number: "3",
+        icon: "💼",
+        title: "3. Entorno profesional y actual",
+        description: "Reuniones de trabajo, tecnología, internet, clima y vida urbana."
+      }
+    ];
+
+    const THEMATIC_DATA = [
+      // --- BLOQUE 1: SITUACIONES PRÁCTICAS Y DÍA A DÍA ---
+      {
+        id: "travel",
+        groupId: "practical",
+        icon: "✈️",
+        title: "Viajes y Transporte",
+        subtitle: "Travel & Getting Around",
+        description: "Aeropuerto, facturación, controles, hoteles (check-in / check-out), alquiler de coche, transporte público y pedir direcciones.",
+        vocab: [
+          { english: "Boarding pass", spanish: "Tarjeta de embarque", level: "Básico" },
+          { english: "Luggage / Baggage", spanish: "Equipaje", level: "Básico" },
+          { english: "Gate", spanish: "Puerta de embarque", level: "Básico" },
+          { english: "Round-trip ticket", spanish: "Billete de ida y vuelta", level: "Básico" },
+          { english: "Delay", spanish: "Retraso", level: "Básico" },
+          { english: "Carry-on bag", spanish: "Equipaje de mano", level: "Básico" },
+          { english: "Accommodation", spanish: "Alojamiento", level: "Avanzado" },
+          { english: "Layover / Stopover", spanish: "Escala (de vuelo)", level: "Avanzado" },
+          { english: "Customs", spanish: "Aduana", level: "Avanzado" },
+          { english: "Itinerary", spanish: "Itinerario / Plan de viaje", level: "Avanzado" }
+        ],
+        phrases: [
+          { english: "Where is the boarding gate for flight 204?", spanish: "¿Dónde está la puerta de embarque del vuelo 204?", level: "Básico" },
+          { english: "I have a reservation under the name García.", spanish: "Tengo una reserva a nombre de García.", level: "Básico" },
+          { english: "Could you tell me how to get to the train station?", spanish: "¿Podría decirme cómo llegar a la estación de tren?", level: "Básico" },
+          { english: "Is breakfast included in the room rate?", spanish: "¿El desayuno está incluido en el precio de la habitación?", level: "Básico" },
+          { english: "What time is check-out tomorrow?", spanish: "¿A qué hora es la salida del hotel mañana?", level: "Básico" },
+          { english: "My suitcase hasn't arrived on the baggage belt.", spanish: "Mi maleta no ha salido por la cinta de equipajes.", level: "Avanzado" },
+          { english: "Could we request a late check-out if available?", spanish: "¿Podríamos solicitar salir más tarde si hay disponibilidad?", level: "Avanzado" },
+          { english: "Is this a direct train or do I need to change?", spanish: "¿Es un tren directo o tengo que hacer transbordo?", level: "Avanzado" }
+        ]
+      },
+      {
+        id: "food",
+        groupId: "practical",
+        icon: "🍽️",
+        title: "Comida y Restaurantes",
+        subtitle: "Food & Dining",
+        description: "Reservar mesa, pedir platos, intolerancias o alergias, métodos de cocción, cafeterías y pedir la cuenta.",
+        vocab: [
+          { english: "Starter / Appetizer", spanish: "Entrante", level: "Básico" },
+          { english: "Main course", spanish: "Plato principal", level: "Básico" },
+          { english: "Dessert", spanish: "Postre", level: "Básico" },
+          { english: "The bill / The check", spanish: "La cuenta", level: "Básico" },
+          { english: "Still / Sparkling water", spanish: "Agua sin gas / con gas", level: "Básico" },
+          { english: "Side dish", spanish: "Guarnición / Acompañamiento", level: "Básico" },
+          { english: "Dairy-free", spanish: "Sin lácteos", level: "Avanzado" },
+          { english: "Medium-rare", spanish: "Al punto / Poco hecho (carne)", level: "Avanzado" },
+          { english: "Leftovers", spanish: "Sobras (de comida)", level: "Avanzado" },
+          { english: "Tip / Gratuity", spanish: "Propina", level: "Avanzado" }
+        ],
+        phrases: [
+          { english: "A table for two, please.", spanish: "Una mesa para dos, por favor.", level: "Básico" },
+          { english: "Could we see the menu, please?", spanish: "¿Podríamos ver la carta, por favor?", level: "Básico" },
+          { english: "I'll have the grilled salmon with vegetables.", spanish: "Tomaré el salmón a la plancha con verduras.", level: "Básico" },
+          { english: "Could I have the bill, please?", spanish: "¿Me puede traer la cuenta, por favor?", level: "Básico" },
+          { english: "Can we pay by card?", spanish: "¿Podemos pagar con tarjeta?", level: "Básico" },
+          { english: "I'm allergic to nuts. Does this dish contain any?", spanish: "Soy alérgico a los frutos secos. ¿Lleva este plato?", level: "Avanzado" },
+          { english: "What would you recommend from today's specials?", spanish: "¿Qué me recomendaría de las sugerencias de hoy?", level: "Avanzado" },
+          { english: "Could I get the rest wrapped to go?", spanish: "¿Me podría poner lo que queda para llevar?", level: "Avanzado" }
+        ]
+      },
+      {
+        id: "shopping",
+        groupId: "practical",
+        icon: "🛍️",
+        title: "Compras y Servicios",
+        subtitle: "Shopping & Services",
+        description: "Tiendas de ropa (tallas, probadores), supermercado, devoluciones, reclamaciones, bancos y envíos.",
+        vocab: [
+          { english: "Fitting room / Changing room", spanish: "Probador", level: "Básico" },
+          { english: "Receipt", spanish: "Tique / Recibo de compra", level: "Básico" },
+          { english: "Discount / Sale", spanish: "Descuento / Rebajas", level: "Básico" },
+          { english: "Size", spanish: "Talla / Tamaño", level: "Básico" },
+          { english: "Cash / Credit card", spanish: "Efectivo / Tarjeta de crédito", level: "Básico" },
+          { english: "Refund", spanish: "Reembolso / Devolución del dinero", level: "Avanzado" },
+          { english: "Exchange", spanish: "Cambiar (un artículo por otro)", level: "Avanzado" },
+          { english: "Warranty / Guarantee", spanish: "Garantía", level: "Avanzado" },
+          { english: "Parcel / Package", spanish: "Paquete / Envío", level: "Avanzado" },
+          { english: "Out of stock", spanish: "Agotado / Sin existencias", level: "Avanzado" }
+        ],
+        phrases: [
+          { english: "Where are the fitting rooms, please?", spanish: "¿Dónde están los probadores, por favor?", level: "Básico" },
+          { english: "Do you have this shirt in a medium size?", spanish: "¿Tiene esta camisa en talla mediana?", level: "Básico" },
+          { english: "How much does this cost?", spanish: "¿Cuánto cuesta esto?", level: "Básico" },
+          { english: "I'm just looking, thank you.", spanish: "Solo estoy mirando, gracias.", level: "Básico" },
+          { english: "Could I have a bag, please?", spanish: "¿Me puede dar una bolsa, por favor?", level: "Básico" },
+          { english: "I would like to return this jacket and get a refund.", spanish: "Me gustaría devolver esta chaqueta y que me reembolsen el dinero.", level: "Avanzado" },
+          { english: "This item is faulty; I'd like to exchange it.", spanish: "Este artículo está defectuoso; me gustaría cambiarlo.", level: "Avanzado" },
+          { english: "Do you offer free shipping for online orders?", spanish: "¿Ofrecen envío gratuito para pedidos por internet?", level: "Avanzado" }
+        ]
+      },
+      {
+        id: "health",
+        groupId: "practical",
+        icon: "🏥",
+        title: "Salud y Emergencias",
+        subtitle: "Health & Emergencies",
+        description: "Describir síntomas en el médico, ir a la farmacia, pedir cita, accidentes leves y frases de emergencia.",
+        vocab: [
+          { english: "Appointment", spanish: "Cita (médica)", level: "Básico" },
+          { english: "Pharmacy / Chemist", spanish: "Farmacia", level: "Básico" },
+          { english: "Headache", spanish: "Dolor de cabeza", level: "Básico" },
+          { english: "Sore throat", spanish: "Dolor de garganta", level: "Básico" },
+          { english: "Fever / Temperature", spanish: "Fiebre", level: "Básico" },
+          { english: "Prescription", spanish: "Receta médica", level: "Avanzado" },
+          { english: "Painkiller", spanish: "Analgésico / Calmante", level: "Avanzado" },
+          { english: "Dizzy", spanish: "Mareado", level: "Avanzado" },
+          { english: "Sprained ankle", spanish: "Esguince de tobillo", level: "Avanzado" },
+          { english: "Over-the-counter", spanish: "Sin receta médica", level: "Avanzado" }
+        ],
+        phrases: [
+          { english: "I'm not feeling well today.", spanish: "Hoy no me encuentro bien.", level: "Básico" },
+          { english: "Where is the nearest pharmacy?", spanish: "¿Dónde está la farmacia más cercana?", level: "Básico" },
+          { english: "I have a bad headache and a fever.", spanish: "Tengo un fuerte dolor de cabeza y fiebre.", level: "Básico" },
+          { english: "I need to see a doctor as soon as possible.", spanish: "Necesito ver a un médico lo antes posible.", level: "Básico" },
+          { english: "Please call an ambulance!", spanish: "¡Por favor, llame a una ambulancia!", level: "Básico" },
+          { english: "Do you have anything over-the-counter for a cough?", spanish: "¿Tiene algo sin receta para la tos?", level: "Avanzado" },
+          { english: "I've been feeling dizzy since this morning.", spanish: "Llevo sintiéndome mareado desde esta mañana.", level: "Avanzado" },
+          { english: "How often should I take this medication?", spanish: "¿Cada cuánto tiempo debo tomar este medicamento?", level: "Avanzado" }
+        ]
+      },
+      {
+        id: "home",
+        groupId: "practical",
+        icon: "🏠",
+        title: "Casa y Rutina Diaria",
+        subtitle: "Home & Daily Life",
+        description: "Estancias y objetos del hogar, tareas domésticas, averías comunes (fontanería, electricidad) y hábitos diarios.",
+        vocab: [
+          { english: "Living room", spanish: "Salón / Sala de estar", level: "Básico" },
+          { english: "Kitchen", spanish: "Cocina", level: "Básico" },
+          { english: "Household chores", spanish: "Tareas domésticas", level: "Básico" },
+          { english: "Do the laundry", spanish: "Hacer la colada / Lavar la ropa", level: "Básico" },
+          { english: "Vacuum cleaner", spanish: "Aspiradora", level: "Básico" },
+          { english: "Landlord / Landlady", spanish: "Casero / Propietario", level: "Avanzado" },
+          { english: "Plumber", spanish: "Fontanero", level: "Avanzado" },
+          { english: "Power outage / Blackout", spanish: "Apagón / Corte de luz", level: "Avanzado" },
+          { english: "Leaking tap / faucet", spanish: "Grifo que gotea", level: "Avanzado" },
+          { english: "Appliances", spanish: "Electrodomésticos", level: "Avanzado" }
+        ],
+        phrases: [
+          { english: "I usually wake up at seven and make coffee.", spanish: "Normalmente me despierto a las siete y preparo café.", level: "Básico" },
+          { english: "Could you take out the rubbish, please?", spanish: "¿Podrías sacar la basura, por favor?", level: "Básico" },
+          { english: "I need to tidy up the living room before guests arrive.", spanish: "Tengo que recoger el salón antes de que lleguen los invitados.", level: "Básico" },
+          { english: "Where do you keep the clean towels?", spanish: "¿Dónde guardas las toallas limpias?", level: "Básico" },
+          { english: "The washing machine has just finished.", spanish: "La lavadora acaba de terminar.", level: "Básico" },
+          { english: "The kitchen sink is blocked and won't drain.", spanish: "El fregadero de la cocina está atascado y no traga.", level: "Avanzado" },
+          { english: "We need to call a plumber to fix the leaking pipe.", spanish: "Tenemos que llamar a un fontanero para arreglar la tubería que gotea.", level: "Avanzado" },
+          { english: "The heating isn't working properly this winter.", spanish: "La calefacción no funciona bien este invierno.", level: "Avanzado" }
+        ]
+      },
+
+      // --- BLOQUE 2: CONVERSACIÓN Y VIDA SOCIAL ---
+      {
+        id: "smalltalk",
+        groupId: "social",
+        icon: "💬",
+        title: "Charla informal y Socializar",
+        subtitle: "Small Talk & Socializing",
+        description: "Romper el hielo, presentaciones, hablar del clima, hacer planes y aceptar o rechazar invitaciones con educación.",
+        vocab: [
+          { english: "Small talk", spanish: "Charla informal / Conversación ligera", level: "Básico" },
+          { english: "Introduce oneself", spanish: "Presentarse", level: "Básico" },
+          { english: "Catch up", spanish: "Ponerse al día", level: "Básico" },
+          { english: "Hang out", spanish: "Pasar el rato / Quedar", level: "Básico" },
+          { english: "Guest / Host", spanish: "Invitado / Anfitrión", level: "Básico" },
+          { english: "Make small talk", spanish: "Sacar tema de conversación", level: "Avanzado" },
+          { english: "Bump into someone", spanish: "Encontrarse con alguien por casualidad", level: "Avanzado" },
+          { english: "Turn down an invitation", spanish: "Rechazar una invitación con educación", level: "Avanzado" },
+          { english: "Hit it off", spanish: "Congeniar desde el principio", level: "Avanzado" },
+          { english: "Keep someone company", spanish: "Hacer compañía a alguien", level: "Avanzado" }
+        ],
+        phrases: [
+          { english: "Hi, I don't think we've met. I'm Carlos.", spanish: "Hola, creo que no nos conocemos. Soy Carlos.", level: "Básico" },
+          { english: "How do you know Sarah?", spanish: "¿De qué conoces a Sarah?", level: "Básico" },
+          { english: "Are you free this weekend to grab a coffee?", spanish: "¿Estás libre este fin de semana para tomar un café?", level: "Básico" },
+          { english: "Lovely weather today, isn't it?", spanish: "Hace un tiempo estupendo hoy, ¿verdad?", level: "Básico" },
+          { english: "Thank you so much for inviting me!", spanish: "¡Muchas gracias por invitarme!", level: "Básico" },
+          { english: "I'd love to come, but I already have plans that evening.", spanish: "Me encantaría ir, pero ya tengo planes esa noche.", level: "Avanzado" },
+          { english: "It was great catching up with you after so long.", spanish: "Ha sido genial ponerse al día contigo después de tanto tiempo.", level: "Avanzado" },
+          { english: "Let's definitely stay in touch and do this again soon.", spanish: "Sigamos en contacto sin falta y repitamos pronto.", level: "Avanzado" }
+        ]
+      },
+      {
+        id: "opinions",
+        groupId: "social",
+        icon: "🎭",
+        title: "Emociones, Opiniones y Debates",
+        subtitle: "Feelings & Opinions",
+        description: "Expresar acuerdo y desacuerdo, matizar ideas, mostrar empatía, dar consejos y hablar de estados de ánimo.",
+        vocab: [
+          { english: "Point of view", spanish: "Punto de vista", level: "Básico" },
+          { english: "Agree / Disagree", spanish: "Estar de acuerdo / En desacuerdo", level: "Básico" },
+          { english: "Advice", spanish: "Consejo (incontable en inglés)", level: "Básico" },
+          { english: "Relieved", spanish: "Aliviado", level: "Básico" },
+          { english: "Frustrated", spanish: "Frustrado", level: "Básico" },
+          { english: "Overwhelmed", spanish: "Abrumado / Superado", level: "Avanzado" },
+          { english: "Mixed feelings", spanish: "Sentimientos encontrados", level: "Avanzado" },
+          { english: "On the fence", spanish: "Indeciso / Sin tomar partido", level: "Avanzado" },
+          { english: "Compromise", spanish: "Llegar a un acuerdo intermedio", level: "Avanzado" },
+          { english: "Empathy", spanish: "Empatía", level: "Avanzado" }
+        ],
+        phrases: [
+          { english: "In my opinion, that's the best option.", spanish: "En mi opinión, esa es la mejor opción.", level: "Básico" },
+          { english: "I completely agree with you.", spanish: "Estoy totalmente de acuerdo contigo.", level: "Básico" },
+          { english: "I'm not sure I agree with that.", spanish: "No estoy seguro de estar de acuerdo con eso.", level: "Básico" },
+          { english: "If I were you, I would talk to him.", spanish: "Si yo fuera tú, hablaría con él.", level: "Básico" },
+          { english: "I'm really happy for you!", spanish: "¡Me alegro muchísimo por ti!", level: "Básico" },
+          { english: "I see where you're coming from, but I see it differently.", spanish: "Entiendo tu postura, pero yo lo veo de otra manera.", level: "Avanzado" },
+          { english: "That must have been really tough for you.", spanish: "Eso debió de ser muy duro para ti.", level: "Avanzado" },
+          { english: "There are pros and cons on both sides.", spanish: "Hay ventajas e inconvenientes por ambas partes.", level: "Avanzado" }
+        ]
+      },
+      {
+        id: "leisure",
+        groupId: "social",
+        icon: "🎬",
+        title: "Ocio, Cultura y Deporte",
+        subtitle: "Leisure, Entertainment & Sports",
+        description: "Cine, series, música, libros, viajes de fin de semana, gimnasio y deportes.",
+        vocab: [
+          { english: "Plot / Storyline", spanish: "Trama / Argumento (de película o libro)", level: "Básico" },
+          { english: "Subtitles", spanish: "Subtítulos", level: "Básico" },
+          { english: "Work out", spanish: "Entrenar / Hacer ejercicio", level: "Básico" },
+          { english: "Match / Game", spanish: "Partido", level: "Básico" },
+          { english: "Exhibition", spanish: "Exposición", level: "Básico" },
+          { english: "Binge-watch", spanish: "Ver varios capítulos seguidos (maratón)", level: "Avanzado" },
+          { english: "Soundtrack", spanish: "Banda sonora", level: "Avanzado" },
+          { english: "Page-turner", spanish: "Libro que engancha muchísimo", level: "Avanzado" },
+          { english: "Stamina", spanish: "Resistencia física / Fondo", level: "Avanzado" },
+          { english: "Venue", spanish: "Recinto / Lugar de un evento o concierto", level: "Avanzado" }
+        ],
+        phrases: [
+          { english: "What kind of movies do you enjoy watching?", spanish: "¿Qué tipo de películas te gusta ver?", level: "Básico" },
+          { english: "I prefer watching series in English with subtitles.", spanish: "Prefiero ver series en inglés con subtítulos.", level: "Básico" },
+          { english: "I go to the gym three times a week.", spanish: "Voy al gimnasio tres veces por semana.", level: "Básico" },
+          { english: "Have you read any good books lately?", spanish: "¿Has leído algún buen libro últimamente?", level: "Básico" },
+          { english: "Who won the match last night?", spanish: "¿Quién ganó el partido anoche?", level: "Básico" },
+          { english: "The movie had a great cast, though the plot was predictable.", spanish: "La película tenía un gran reparto, aunque la trama era predecible.", level: "Avanzado" },
+          { english: "I'm thinking of signing up for a half-marathon this year.", spanish: "Estoy pensando en apuntarme a una media maratón este año.", level: "Avanzado" },
+          { english: "Tickets for the concert sold out in less than an hour.", spanish: "Las entradas para el concierto se agotaron en menos de una hora.", level: "Avanzado" }
+        ]
+      },
+
+      // --- BLOQUE 3: ENTORNO PROFESIONAL Y ACTUAL ---
+      {
+        id: "work",
+        groupId: "professional",
+        icon: "💼",
+        title: "Trabajo y Reuniones",
+        subtitle: "Work & Business",
+        description: "Entrevistas de trabajo, videollamadas, presentaciones, negociar plazos y expresiones para correos formales.",
+        vocab: [
+          { english: "Deadline", spanish: "Fecha límite / Plazo", level: "Básico" },
+          { english: "Colleague / Coworker", spanish: "Compañero de trabajo", level: "Básico" },
+          { english: "Meeting", spanish: "Reunión", level: "Básico" },
+          { english: "Schedule", spanish: "Horario / Agenda", level: "Básico" },
+          { english: "Feedback", spanish: "Comentarios / Retroalimentación", level: "Básico" },
+          { english: "Workload", spanish: "Carga de trabajo", level: "Avanzado" },
+          { english: "Stakeholder", spanish: "Parte interesada / Interlocutor clave", level: "Avanzado" },
+          { english: "Follow-up", spanish: "Seguimiento", level: "Avanzado" },
+          { english: "Deliverable", spanish: "Entregable", level: "Avanzado" },
+          { english: "Reschedule", spanish: "Reprogramar / Cambiar de fecha", level: "Avanzado" }
+        ],
+        phrases: [
+          { english: "Can everyone hear me clearly?", spanish: "¿Me oís todos con claridad?", level: "Básico" },
+          { english: "Let's get started with today's agenda.", spanish: "Empecemos con los temas del día.", level: "Básico" },
+          { english: "Could you please send me the file by Friday?", spanish: "¿Podrías enviarme el archivo antes del viernes?", level: "Básico" },
+          { english: "Sorry, you're on mute.", spanish: "Disculpa, tienes el micrófono silenciado.", level: "Básico" },
+          { english: "Thank you all for joining the call.", spanish: "Gracias a todos por uniros a la llamada.", level: "Básico" },
+          { english: "Could we reschedule our meeting for tomorrow afternoon?", spanish: "¿Podríamos reprogramar nuestra reunión para mañana por la tarde?", level: "Avanzado" },
+          { english: "I'll send a quick follow-up email summarizing the key points.", spanish: "Enviaré un correo breve de seguimiento resumiendo los puntos clave.", level: "Avanzado" },
+          { english: "Let's circle back to this topic once we have more data.", spanish: "Volvamos a este tema en cuanto tengamos más datos.", level: "Avanzado" }
+        ]
+      },
+      {
+        id: "tech",
+        groupId: "professional",
+        icon: "💻",
+        title: "Tecnología e Internet",
+        subtitle: "Technology & Digital Life",
+        description: "Dispositivos, problemas técnicos cotidianos (Wi-Fi, contraseñas, actualizaciones), aplicaciones y trabajo remoto.",
+        vocab: [
+          { english: "Password", spanish: "Contraseña", level: "Básico" },
+          { english: "Attachment", spanish: "Archivo adjunto", level: "Básico" },
+          { english: "Update", spanish: "Actualización / Actualizar", level: "Básico" },
+          { english: "Charger / Battery", spanish: "Cargador / Batería", level: "Básico" },
+          { english: "Download / Upload", spanish: "Descargar / Subir (archivos)", level: "Básico" },
+          { english: "Backup", spanish: "Copia de seguridad", level: "Avanzado" },
+          { english: "Bandwidth", spanish: "Ancho de banda / Velocidad de red", level: "Avanzado" },
+          { english: "Glitch / Bug", spanish: "Fallo técnico / Error de software", level: "Avanzado" },
+          { english: "Two-factor authentication", spanish: "Autenticación en dos pasos", level: "Avanzado" },
+          { english: "Cloud storage", spanish: "Almacenamiento en la nube", level: "Avanzado" }
+        ],
+        phrases: [
+          { english: "What's the Wi-Fi password here?", spanish: "¿Cuál es la contraseña del Wi-Fi aquí?", level: "Básico" },
+          { english: "My phone battery is about to die.", spanish: "La batería de mi móvil está a punto de agotarse.", level: "Básico" },
+          { english: "Please find the document attached to this email.", spanish: "Adjunto encontrará el documento en este correo.", level: "Básico" },
+          { english: "Have you tried restarting your computer?", spanish: "¿Has probado a reiniciar el ordenador?", level: "Básico" },
+          { english: "The internet connection is very slow today.", spanish: "La conexión a internet va muy lenta hoy.", level: "Básico" },
+          { english: "Your screen is frozen; we can't see the presentation.", spanish: "Se ha congelado tu pantalla; no podemos ver la presentación.", level: "Avanzado" },
+          { english: "Make sure you back up your files before installing the update.", spanish: "Asegúrate de hacer copia de seguridad antes de instalar la actualización.", level: "Avanzado" },
+          { english: "I forgot my password and had to reset my account.", spanish: "Olvidé mi contraseña y tuve que restablecer mi cuenta.", level: "Avanzado" }
+        ]
+      },
+      {
+        id: "nature",
+        groupId: "professional",
+        icon: "🌍",
+        title: "Naturaleza, Clima y Ciudad",
+        subtitle: "Nature, Weather & City",
+        description: "Fenómenos meteorológicos, lugares urbanos, turismo de naturaleza y sostenibilidad.",
+        vocab: [
+          { english: "Weather forecast", spanish: "Pronóstico del tiempo", level: "Básico" },
+          { english: "Chilly", spanish: "Fresquito / Frío ligero", level: "Básico" },
+          { english: "Pedestrian", spanish: "Peatón", level: "Básico" },
+          { english: "Crosswalk / Zebra crossing", spanish: "Paso de peatones", level: "Básico" },
+          { english: "Recycling", spanish: "Reciclaje", level: "Básico" },
+          { english: "Heatwave", spanish: "Ola de calor", level: "Avanzado" },
+          { english: "Drizzle", spanish: "Llovizna / Chispear", level: "Avanzado" },
+          { english: "Carbon footprint", spanish: "Huella de carbono", level: "Avanzado" },
+          { english: "Sustainable", spanish: "Sostenible", level: "Avanzado" },
+          { english: "Outskirts", spanish: "Afueras (de una ciudad)", level: "Avanzado" }
+        ],
+        phrases: [
+          { english: "What's the weather forecast for this weekend?", spanish: "¿Qué tiempo dan para este fin de semana?", level: "Básico" },
+          { english: "Take a coat; it's getting quite chilly outside.", spanish: "Coge un abrigo; está refrescando bastante fuera.", level: "Básico" },
+          { english: "Is there a park within walking distance?", spanish: "¿Hay algún parque al que se pueda ir andando?", level: "Básico" },
+          { english: "The city center is closed to traffic on Sundays.", spanish: "El centro de la ciudad está cerrado al tráfico los domingos.", level: "Básico" },
+          { english: "We love going hiking in the mountains.", spanish: "Nos encanta ir de senderismo a la montaña.", level: "Básico" },
+          { english: "The flight was delayed due to thick fog at the airport.", spanish: "El vuelo se retrasó debido a la espesa niebla en el aeropuerto.", level: "Avanzado" },
+          { english: "More cities are investing in public transport to reduce emissions.", spanish: "Cada vez más ciudades invierten en transporte público para reducir emisiones.", level: "Avanzado" },
+          { english: "We live on the outskirts, so it's much quieter than downtown.", spanish: "Vivimos en las afueras, así que es mucho más tranquilo que el centro.", level: "Avanzado" }
+        ]
+      }
+    ];
+
+    // =========================================================================
     // ESTADO DE LA APLICACIÓN
     // =========================================================================
     let vocabList = [];
@@ -2027,6 +2450,12 @@
     let soundLevelFilter = "all";
     let soundSearchQuery = "";
 
+    let currentThemeGroupId = "all";
+    let currentThemeId = "all";
+    let themeTypeFilter = "all";
+    let themeLevelFilter = "all";
+    let themeSearchQuery = "";
+
     let savedVoiceSearchQuery = "";
 
     let trDirection = "es-en";
@@ -2043,41 +2472,8 @@
     // =========================================================================
     // UTILIDADES GENERALES
     // =========================================================================
-    function applyWebViewMode(enabled, notify = false) {
-      forceWebView = Boolean(enabled);
-      const viewportMeta = document.getElementById("viewportMeta");
-      const btnText = document.getElementById("toggleWebViewText");
-      const btnIcon = document.getElementById("toggleWebViewIcon");
-
-      if (forceWebView) {
-        document.body.classList.add("force-web-view");
-        if (viewportMeta) viewportMeta.setAttribute("content", "width=1024");
-        if (btnText) btnText.textContent = "Versión móvil";
-        if (btnIcon) btnIcon.textContent = "📱";
-        if (notify) showToast("Cambiado a versión web completa.");
-      } else {
-        document.body.classList.remove("force-web-view");
-        if (viewportMeta) viewportMeta.setAttribute("content", "width=device-width, initial-scale=1.0");
-        if (btnText) btnText.textContent = "Versión web";
-        if (btnIcon) btnIcon.textContent = "🖥️";
-        if (notify) showToast("Cambiado a versión móvil.");
-      }
-
-      if (window.screen && window.screen.width <= 520) {
-        localStorage.setItem(STORAGE_KEY_WEB_VIEW, forceWebView ? "1" : "0");
-      }
-    }
-
-    function capitalizeFirst(str) {
-      const s = String(str || "").trim();
-      if (!s) return "";
-      const match = s.match(/^([¡¿"'(\s]*)([a-zA-Z\u00C0-\u017F])(.*)$/);
-      if (!match) return s;
-      return match[1] + match[2].toUpperCase() + match[3];
-    }
-
     function escapeHtml(str) {
-      return String(str || "")
+      return String(str ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -2085,61 +2481,61 @@
         .replace(/'/g, "&#39;");
     }
 
+    function capitalizeFirst(str) {
+      const s = String(str ?? "").trim();
+      if (!s) return "";
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+
     function normalizeKey(str) {
-      return String(str || "").trim().toLowerCase().replace(/\s+/g, " ");
+      return String(str ?? "").trim().toLowerCase();
     }
 
     function generateId(prefix = "id") {
       return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
     }
 
+    function inferLevel(item) {
+      if (item && (item.level === "Básico" || item.level === "Avanzado")) return item.level;
+      return "Básico";
+    }
+
     let toastTimer = null;
     function showToast(message) {
-      const toast = document.getElementById("toast");
-      if (!toast) return;
-      toast.textContent = message;
-      toast.classList.remove("hidden");
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove("hidden");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
+        el.classList.add("hidden");
       }, 3200);
     }
 
-    function openConfirmModal(title, message, onAccept) {
-      const modal = document.getElementById("confirmModal");
-      const titleEl = document.getElementById("confirmModalTitle");
-      const msgEl = document.getElementById("confirmModalMessage");
-      if (!modal) return;
-      if (titleEl) titleEl.textContent = title || "Confirmar acción";
-      if (msgEl) msgEl.textContent = message || "";
-      confirmCallback = typeof onAccept === "function" ? onAccept : null;
-      modal.classList.remove("hidden");
-    }
-
-    function closeConfirmModal() {
-      const modal = document.getElementById("confirmModal");
-      if (modal) modal.classList.add("hidden");
-      confirmCallback = null;
-    }
-
     function copyTextSafely(text) {
-      const value = String(text || "");
-      if (!value) return;
-      const temp = document.createElement("textarea");
-      temp.value = value;
-      temp.style.position = "fixed";
-      temp.style.opacity = "0";
-      document.body.appendChild(temp);
-      temp.select();
-      try {
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Copiado al portapapeles.")).catch(() => {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
         document.execCommand("copy");
+        document.body.removeChild(ta);
         showToast("Copiado al portapapeles.");
-      } catch (e) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(value).then(() => showToast("Copiado al portapapeles.")).catch(() => {});
-        }
-      } finally {
-        document.body.removeChild(temp);
+      }
+    }
+
+    function applyWebViewMode(enable, savePref = true) {
+      forceWebView = Boolean(enable);
+      document.body.classList.toggle("force-web-view", forceWebView);
+      const iconEl = document.getElementById("toggleWebViewIcon");
+      const textEl = document.getElementById("toggleWebViewText");
+      if (iconEl) iconEl.textContent = forceWebView ? "📱" : "🖥️";
+      if (textEl) textEl.textContent = forceWebView ? "Versión móvil" : "Versión web";
+      if (savePref) {
+        localStorage.setItem(STORAGE_KEY_WEB_VIEW, forceWebView ? "1" : "0");
       }
     }
 
@@ -2147,153 +2543,128 @@
     // NAVEGACIÓN ENTRE PESTAÑAS
     // =========================================================================
     function switchTab(tabName) {
-      resetSort();
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
+      });
 
       document.querySelectorAll(".tab-btn").forEach(btn => {
-        const isTarget = btn.getAttribute("data-tab") === tabName;
-        btn.className = isTarget
+        const isActive = btn.getAttribute("data-tab") === tabName;
+        btn.className = isActive
           ? "tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm"
           : "tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200";
       });
 
-      document.querySelectorAll(".tab-panel").forEach(panel => {
-        panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
-      });
+      if (tabName === "table") {
+        resetSort();
+        renderVocabTable();
+      }
     }
 
     // =========================================================================
-    // SÍNTESIS DE VOZ (TTS)
+    // SÍNTESIS DE VOZ (INGLÉS Y ESPAÑOL)
     // =========================================================================
     function loadVoices() {
       if (!("speechSynthesis" in window)) return;
       const all = window.speechSynthesis.getVoices();
-      if (!all || !all.length) return;
-
-      const enVoices = all.filter(v => /^en(-|_)/i.test(v.lang));
-      availableVoices = enVoices.length ? enVoices : all;
-
+      availableVoices = all.filter(v => /^en(-|_)/i.test(v.lang));
       const select = document.getElementById("voiceSelect");
       if (!select) return;
 
-      select.innerHTML = availableVoices.map(v => {
-        const cleanName = v.name.replace(/Microsoft |Google /g, "");
-        return `<option value="${escapeHtml(v.voiceURI)}">${escapeHtml(cleanName)} (${escapeHtml(v.lang)})</option>`;
-      }).join("");
-
-      const exists = availableVoices.some(v => v.voiceURI === selectedVoiceURI);
-      if (!exists) {
-        const preferred =
-          availableVoices.find(v => /Natural|Online/i.test(v.name) && /en-GB|en-US/i.test(v.lang)) ||
-          availableVoices.find(v => /en-GB/i.test(v.lang)) ||
-          availableVoices.find(v => /en-US/i.test(v.lang)) ||
-          availableVoices[0];
-        selectedVoiceURI = preferred ? preferred.voiceURI : "";
-      }
-      select.value = selectedVoiceURI;
-    }
-
-    function speakText(text, customRate = null) {
-      const clean = String(text || "").trim();
-      if (!clean) return;
-      if (!("speechSynthesis" in window)) {
-        showToast("Tu navegador no soporta síntesis de voz.");
+      if (availableVoices.length === 0) {
+        select.innerHTML = `<option value="">Voz en inglés por defecto</option>`;
         return;
       }
 
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(clean);
-      const voice = availableVoices.find(v => v.voiceURI === selectedVoiceURI);
-      if (voice) {
-        utterance.voice = voice;
-        utterance.lang = voice.lang || "en-US";
-      } else {
-        utterance.lang = "en-US";
+      select.innerHTML = availableVoices.map(v => {
+        const selected = v.voiceURI === selectedVoiceURI ? "selected" : "";
+        return `<option value="${escapeHtml(v.voiceURI)}" ${selected}>${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`;
+      }).join("");
+
+      if (!selectedVoiceURI || !availableVoices.some(v => v.voiceURI === selectedVoiceURI)) {
+        const preferred = availableVoices.find(v => /en-GB|en-US/i.test(v.lang)) || availableVoices[0];
+        if (preferred) {
+          selectedVoiceURI = preferred.voiceURI;
+          select.value = selectedVoiceURI;
+        }
       }
-      utterance.rate = customRate !== null ? customRate : globalRate;
-      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakText(text, customRate = null) {
+      if (!text || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = customRate !== null ? customRate : globalRate;
+      const chosen = availableVoices.find(v => v.voiceURI === selectedVoiceURI);
+      if (chosen) {
+        utter.voice = chosen;
+        utter.lang = chosen.lang;
+      }
+      window.speechSynthesis.speak(utter);
     }
 
     function speakSpanishText(text) {
-      const clean = String(text || "").trim();
-      if (!clean || !("speechSynthesis" in window)) return;
+      if (!text || !("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(clean);
-      const all = window.speechSynthesis.getVoices();
-      const esVoice = all.find(v => /^es(-|_)/i.test(v.lang));
-      if (esVoice) {
-        utterance.voice = esVoice;
-        utterance.lang = esVoice.lang;
-      } else {
-        utterance.lang = "es-ES";
-      }
-      utterance.rate = globalRate;
-      window.speechSynthesis.speak(utterance);
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "es-ES";
+      utter.rate = 1.0;
+      const esVoice = window.speechSynthesis.getVoices().find(v => /^es(-|_)/i.test(v.lang));
+      if (esVoice) utter.voice = esVoice;
+      window.speechSynthesis.speak(utter);
     }
 
     // =========================================================================
-    // PERSISTENCIA Y FUSIÓN DEL DICCIONARIO
+    // GESTIÓN DEL DICCIONARIO Y FILTROS
     // =========================================================================
-    function inferLevel(entry) {
-      if (entry.level === "Básico" || entry.level === "Avanzado") return entry.level;
-      const base = INITIAL_VOCAB.find(item => normalizeKey(item.english) === normalizeKey(entry.english));
-      return base ? base.level : "Básico";
-    }
+    function mergeNewEntries(savedArray) {
+      const map = new Map();
+      savedArray.forEach(item => {
+        if (!item || !item.english) return;
+        const cleanItem = {
+          ...item,
+          english: capitalizeFirst(item.english),
+          spanish: capitalizeFirst(item.spanish),
+          category: CATEGORY_META[item.category] ? item.category : "Vocabulary",
+          level: inferLevel(item),
+          learned: Boolean(item.learned)
+        };
+        map.set(normalizeKey(cleanItem.english), cleanItem);
+      });
 
-    function mergeNewEntries(existingList) {
-      const seen = new Set(existingList.map(item => normalizeKey(item.english)));
-      let addedCount = 0;
-      const merged = existingList.map(item => ({
-        ...item,
-        english: capitalizeFirst(item.english),
-        spanish: capitalizeFirst(item.spanish),
-        level: inferLevel(item)
-      }));
-
-      INITIAL_VOCAB.forEach(item => {
-        const key = normalizeKey(item.english);
-        if (!seen.has(key)) {
-          seen.add(key);
-          merged.push({
-            ...item,
-            english: capitalizeFirst(item.english),
-            spanish: capitalizeFirst(item.spanish)
+      INITIAL_VOCAB.forEach(base => {
+        const key = normalizeKey(base.english);
+        if (!map.has(key)) {
+          map.set(key, {
+            ...base,
+            english: capitalizeFirst(base.english),
+            spanish: capitalizeFirst(base.spanish)
           });
-          addedCount++;
         }
       });
 
-      if (addedCount > 0) {
-        localStorage.setItem(STORAGE_KEY_VOCAB, JSON.stringify(merged));
-      }
-      return merged;
+      return Array.from(map.values());
     }
 
     function loadVocab() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_VOCAB);
-        if (!raw) {
-          vocabList = INITIAL_VOCAB.map(item => ({
-            ...item,
-            english: capitalizeFirst(item.english),
-            spanish: capitalizeFirst(item.spanish)
-          }));
-          saveVocab();
-          return;
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            vocabList = mergeNewEntries(parsed);
+            saveVocab();
+            return;
+          }
         }
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          vocabList = mergeNewEntries(parsed);
-        } else {
-          vocabList = INITIAL_VOCAB.map(item => ({
-            ...item,
-            english: capitalizeFirst(item.english),
-            spanish: capitalizeFirst(item.spanish)
-          }));
-          saveVocab();
-        }
-      } catch (err) {
-        vocabList = INITIAL_VOCAB.map(item => ({ ...item }));
-      }
+      } catch (e) {}
+
+      vocabList = INITIAL_VOCAB.map(item => ({
+        ...item,
+        english: capitalizeFirst(item.english),
+        spanish: capitalizeFirst(item.spanish)
+      }));
+      saveVocab();
     }
 
     function saveVocab() {
@@ -2311,34 +2682,30 @@
       if (barEl) barEl.style.width = `${pct}%`;
     }
 
-    // =========================================================================
-    // RENDERIZADO Y ORDENACIÓN DEL DICCIONARIO
-    // =========================================================================
     function renderCategoryFilters() {
       const container = document.getElementById("categoryFilterContainer");
       if (!container) return;
 
       const counts = {};
+      CATEGORY_ORDER.forEach(c => { counts[c] = 0; });
       vocabList.forEach(item => {
-        const cat = item.category || "Vocabulary";
-        counts[cat] = (counts[cat] || 0) + 1;
+        const c = CATEGORY_META[item.category] ? item.category : "Vocabulary";
+        counts[c] = (counts[c] || 0) + 1;
       });
 
-      const categories = Array.from(new Set([...CATEGORY_ORDER, ...Object.keys(counts)])).filter(cat => counts[cat] > 0);
       const allActive = currentCategory === "all";
-
       let html = `
         <button type="button" data-cat="all" class="cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition ${allActive ? "bg-indigo-600 text-white shadow-sm" : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"}">
           Todas (${vocabList.length})
         </button>
       `;
 
-      html += categories.map(cat => {
-        const meta = CATEGORY_META[cat] || { label: cat, tooltip: cat };
+      html += CATEGORY_ORDER.map(cat => {
+        const meta = CATEGORY_META[cat];
         const isActive = currentCategory === cat;
         return `
-          <button type="button" data-cat="${escapeHtml(cat)}" data-tooltip="${escapeHtml(meta.tooltip)}" class="cat-tooltip cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition ${isActive ? "bg-indigo-600 text-white shadow-sm" : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"}">
-            ${escapeHtml(meta.label)} (${counts[cat]})
+          <button type="button" data-cat="${escapeHtml(cat)}" data-tooltip="${escapeHtml(meta.tooltip)}" class="cat-filter-btn cat-tooltip px-3 py-1.5 rounded-xl text-xs font-semibold transition ${isActive ? "bg-indigo-600 text-white shadow-sm" : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"}">
+            ${escapeHtml(meta.label)} (${counts[cat] || 0})
           </button>
         `;
       }).join("");
@@ -2355,33 +2722,57 @@
       });
     }
 
+    function formatNotesWithAudio(notes) {
+      const raw = String(notes || "").trim();
+      if (!raw) return `<span class="text-slate-400 italic text-xs">Sin notas</span>`;
+
+      const ejMatch = raw.match(/^(.*?)(?:Ej\.:\s*)(.+)$/i);
+      if (ejMatch) {
+        const explanation = ejMatch[1].trim();
+        const example = ejMatch[2].trim();
+        const safeEx = escapeHtml(example);
+        return `
+          <div class="space-y-1 text-xs sm:text-sm">
+            ${explanation ? `<p class="text-slate-500">${escapeHtml(explanation)}</p>` : ""}
+            <div class="flex items-center gap-1.5 text-slate-800 font-medium">
+              <button type="button" data-speak="${safeEx}" data-rate="normal" class="vocab-speak-btn w-6 h-6 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-[11px] shrink-0 transition" title="Escuchar ejemplo">🔊</button>
+              <button type="button" data-speak="${safeEx}" data-rate="slow" class="vocab-speak-btn w-6 h-6 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white inline-flex items-center justify-center text-[11px] shrink-0 transition" title="Escuchar ejemplo lento">🐢</button>
+              <span>${safeEx}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const safeNote = escapeHtml(raw);
+      return `
+        <div class="flex items-center gap-1.5 text-xs sm:text-sm text-slate-700">
+          <button type="button" data-speak="${safeNote}" data-rate="normal" class="vocab-speak-btn w-6 h-6 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-[11px] shrink-0 transition" title="Escuchar ejemplo">🔊</button>
+          <button type="button" data-speak="${safeNote}" data-rate="slow" class="vocab-speak-btn w-6 h-6 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white inline-flex items-center justify-center text-[11px] shrink-0 transition" title="Escuchar ejemplo lento">🐢</button>
+          <span>${safeNote}</span>
+        </div>
+      `;
+    }
+
     function updateSortIcons() {
-      const cols = ["english", "category", "level", "learned"];
-      cols.forEach(col => {
-        const iconEl = document.getElementById(`sortIcon-${col}`);
-        if (!iconEl) return;
+      ["english", "category", "level", "learned"].forEach(col => {
+        const icon = document.getElementById(`sortIcon-${col}`);
+        if (!icon) return;
         if (sortColumn === col) {
-          iconEl.textContent = sortDirection === "asc" ? "▲" : "▼";
-          iconEl.className = "text-[11px] text-indigo-600 font-bold";
+          icon.textContent = sortDirection === "asc" ? "▲" : "▼";
+          icon.className = "text-[11px] text-indigo-600 font-bold";
         } else {
-          iconEl.textContent = "⇅";
-          iconEl.className = "text-[11px] text-slate-400";
+          icon.textContent = "⇅";
+          icon.className = "text-[11px] text-slate-400";
         }
       });
-
-      const mobileSelect = document.getElementById("mobileSortSelect");
-      if (mobileSelect) {
-        const key = sortColumn === "default" ? "category-asc" : `${sortColumn}-${sortDirection}`;
-        if ([...mobileSelect.options].some(o => o.value === key)) {
-          mobileSelect.value = key;
-        }
-      }
     }
 
     function resetSort() {
       sortColumn = "default";
       sortDirection = "asc";
       updateSortIcons();
+      const mobileSelect = document.getElementById("mobileSortSelect");
+      if (mobileSelect) mobileSelect.value = "category-asc";
     }
 
     function handleSort(column) {
@@ -2395,51 +2786,19 @@
       renderVocabTable();
     }
 
-    function extractEnglishExample(notes) {
-      const raw = String(notes || "").trim();
-      if (!raw) return "";
-      const ejMatch = raw.match(/Ej\.:\s*(.+)$/i);
-      if (ejMatch && ejMatch[1]) {
-        return ejMatch[1].trim();
-      }
-      // Si no contiene explicaciones típicas en español, tratar toda la nota como frase en inglés
-      if (!/^(No significa|En inglés|Seguido de|Va seguido|Formal\.|Más formal|Sinónimo|Marca una|Conecta|Expresa|Equivale|Sirve para|Ideal para|Indica dos|Refuerza|Introduce|Para meter|Se pronuncia|No confundir)/i.test(raw)) {
-        return raw;
-      }
-      return "";
-    }
-
-    function formatNotesHtml(notes) {
-      const raw = String(notes || "").trim();
-      if (!raw) return `<span class="text-slate-400 italic text-xs">Sin notas</span>`;
-      const example = extractEnglishExample(raw);
-      if (!example) {
-        return `<span class="text-xs text-slate-600 leading-relaxed">${escapeHtml(raw)}</span>`;
-      }
-      const safeExample = escapeHtml(example);
-      return `
-        <div class="flex items-start gap-2">
-          <div class="inline-flex items-center gap-1 shrink-0 mt-0.5">
-            <button type="button" data-speak="${safeExample}" data-rate="normal" class="vocab-speak-btn w-6 h-6 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white inline-flex items-center justify-center text-xs transition" title="Oír ejemplo">🔊</button>
-            <button type="button" data-speak="${safeExample}" data-rate="slow" class="vocab-speak-btn w-6 h-6 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white inline-flex items-center justify-center text-xs transition" title="Oír ejemplo lento">🐢</button>
-          </div>
-          <span class="text-xs text-slate-700 leading-relaxed">${escapeHtml(raw)}</span>
-        </div>
-      `;
-    }
-
     function renderVocabTable() {
       const tbody = document.getElementById("vocabTableBody");
       const mobileCards = document.getElementById("vocabMobileCards");
-      const emptyState = document.getElementById("emptyState");
-      const countBadge = document.getElementById("resultsCount");
-      if (!tbody || !mobileCards) return;
+      const emptyEl = document.getElementById("emptyState");
+      const countEl = document.getElementById("resultsCount");
+      if (!tbody) return;
 
       const q = normalizeKey(searchQuery);
 
       let filtered = vocabList.filter(item => {
         if (currentCategory !== "all" && item.category !== currentCategory) return false;
-        if (currentLevel !== "all" && inferLevel(item) !== currentLevel) return false;
+        const lvl = inferLevel(item);
+        if (currentLevel !== "all" && lvl !== currentLevel) return false;
         if (currentStatus === "pending" && item.learned) return false;
         if (currentStatus === "learned" && !item.learned) return false;
         if (hideLearned && item.learned) return false;
@@ -2450,126 +2809,123 @@
         return true;
       });
 
-      const dir = sortDirection === "asc" ? 1 : -1;
       filtered.sort((a, b) => {
         if (sortColumn === "english") {
-          return a.english.localeCompare(b.english, "en", { sensitivity: "base" }) * dir;
+          const cmp = a.english.localeCompare(b.english, "en", { sensitivity: "base" });
+          return sortDirection === "asc" ? cmp : -cmp;
         }
         if (sortColumn === "category") {
-          const c = (a.category || "").localeCompare(b.category || "", "en", { sensitivity: "base" });
-          return c !== 0 ? c * dir : a.english.localeCompare(b.english, "en", { sensitivity: "base" });
+          const cmp = a.category.localeCompare(b.category, "en", { sensitivity: "base" });
+          return sortDirection === "asc" ? cmp : -cmp;
         }
         if (sortColumn === "level") {
           const la = inferLevel(a) === "Básico" ? 0 : 1;
           const lb = inferLevel(b) === "Básico" ? 0 : 1;
-          return la !== lb ? (la - lb) * dir : a.english.localeCompare(b.english, "en", { sensitivity: "base" });
+          if (la !== lb) return sortDirection === "asc" ? la - lb : lb - la;
+          return a.english.localeCompare(b.english, "en", { sensitivity: "base" });
         }
         if (sortColumn === "learned") {
-          const sa = a.learned ? 0 : 1; // asc = aprendidas primero
+          const sa = a.learned ? 0 : 1;
           const sb = b.learned ? 0 : 1;
-          return sa !== sb ? (sa - sb) * dir : a.english.localeCompare(b.english, "en", { sensitivity: "base" });
+          if (sa !== sb) return sortDirection === "asc" ? sa - sb : sb - sa;
+          return a.english.localeCompare(b.english, "en", { sensitivity: "base" });
         }
-        // Orden inicial por defecto: categoría y alfabéticamente A-Z
-        const catCmp = (a.category || "").localeCompare(b.category || "", "en", { sensitivity: "base" });
+
+        const catCmp = a.category.localeCompare(b.category, "en", { sensitivity: "base" });
         if (catCmp !== 0) return catCmp;
         return a.english.localeCompare(b.english, "en", { sensitivity: "base" });
       });
 
-      if (countBadge) {
-        countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? "resultado" : "resultados"}`;
+      if (countEl) {
+        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "resultado" : "resultados"}`;
       }
 
       if (filtered.length === 0) {
         tbody.innerHTML = "";
-        mobileCards.innerHTML = "";
-        if (emptyState) emptyState.classList.remove("hidden");
+        if (mobileCards) mobileCards.innerHTML = "";
+        if (emptyEl) emptyEl.classList.remove("hidden");
         return;
       }
-      if (emptyState) emptyState.classList.add("hidden");
+      if (emptyEl) emptyEl.classList.add("hidden");
 
-      // Render tabla escritorio
       tbody.innerHTML = filtered.map(item => {
-        const level = inferLevel(item);
-        const meta = CATEGORY_META[item.category] || { label: item.category, tooltip: item.category };
+        const safeId = escapeHtml(item.id);
         const safeEn = escapeHtml(item.english);
         const safeEs = escapeHtml(item.spanish);
-        const safeId = escapeHtml(item.id);
-        const rowBg = item.learned ? "bg-emerald-50/35 hover:bg-emerald-50/70" : "hover:bg-slate-50";
-
-        const levelBadge = level === "Básico"
-          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">Básico</span>`
-          : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">Avanzado</span>`;
-
-        const stateBtn = item.learned
-          ? `<button type="button" onclick="toggleLearned('${safeId}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition">✓ Aprendida</button>`
-          : `<button type="button" onclick="toggleLearned('${safeId}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-amber-100 hover:text-amber-800 transition">○ Pendiente</button>`;
+        const catMeta = CATEGORY_META[item.category] || { label: item.category, tooltip: "" };
+        const lvl = inferLevel(item);
+        const levelBadge = lvl === "Básico"
+          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">Básico</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-200">Avanzado</span>`;
+        const statusBtn = item.learned
+          ? `<button type="button" onclick="toggleLearned('${safeId}')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition">✓ Aprendida</button>`
+          : `<button type="button" onclick="toggleLearned('${safeId}')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Pendiente</button>`;
 
         return `
-          <tr class="${rowBg} transition">
+          <tr class="hover:bg-slate-50/80 transition ${item.learned ? "bg-emerald-50/20" : ""}">
             <td class="px-4 py-3 font-bold text-slate-900">
-              <div class="flex items-center gap-2">
-                <div class="inline-flex items-center gap-1 shrink-0">
-                  <button type="button" data-speak="${safeEn}" data-rate="normal" class="vocab-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs transition" title="Pronunciar">🔊</button>
-                  <button type="button" data-speak="${safeEn}" data-rate="slow" class="vocab-speak-btn w-7 h-7 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white inline-flex items-center justify-center text-xs transition" title="Pronunciar lento">🐢</button>
-                </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-speak="${safeEn}" data-rate="normal" class="vocab-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar">🔊</button>
+                <button type="button" data-speak="${safeEn}" data-rate="slow" class="vocab-speak-btn w-7 h-7 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar lento">🐢</button>
                 <span>${safeEn}</span>
               </div>
             </td>
             <td class="px-4 py-3 text-slate-700 font-medium">${safeEs}</td>
             <td class="px-4 py-3 whitespace-nowrap">
-              <span data-tooltip="${escapeHtml(meta.tooltip)}" class="cat-tooltip inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
-                ${escapeHtml(meta.label)}
+              <span data-tooltip="${escapeHtml(catMeta.tooltip)}" class="cat-tooltip inline-block px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                ${escapeHtml(catMeta.label)}
               </span>
             </td>
             <td class="px-4 py-3 whitespace-nowrap">${levelBadge}</td>
-            <td class="px-4 py-3 whitespace-nowrap">${stateBtn}</td>
-            <td class="px-4 py-3 max-w-md">${formatNotesHtml(item.notes)}</td>
-            <td class="px-4 py-3 whitespace-nowrap text-right">
-              <div class="inline-flex items-center gap-1">
-                <button type="button" onclick="openEditModal('${safeId}')" class="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition" title="Editar">✏️</button>
-                <button type="button" onclick="deleteEntry('${safeId}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition" title="Eliminar">🗑️</button>
-              </div>
+            <td class="px-4 py-3 whitespace-nowrap">${statusBtn}</td>
+            <td class="px-4 py-3">${formatNotesWithAudio(item.notes)}</td>
+            <td class="px-4 py-3 text-right whitespace-nowrap">
+              <button type="button" onclick="openEditModal('${safeId}')" class="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition" title="Editar">✏️</button>
+              <button type="button" onclick="deleteEntry('${safeId}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition" title="Eliminar">🗑️</button>
             </td>
           </tr>
         `;
       }).join("");
 
-      // Render tarjetas móvil
-      mobileCards.innerHTML = filtered.map(item => {
-        const level = inferLevel(item);
-        const meta = CATEGORY_META[item.category] || { label: item.category };
-        const safeEn = escapeHtml(item.english);
-        const safeEs = escapeHtml(item.spanish);
-        const safeId = escapeHtml(item.id);
-        const cardBg = item.learned ? "bg-emerald-50/40" : "bg-white";
+      if (mobileCards) {
+        mobileCards.innerHTML = filtered.map(item => {
+          const safeId = escapeHtml(item.id);
+          const safeEn = escapeHtml(item.english);
+          const safeEs = escapeHtml(item.spanish);
+          const lvl = inferLevel(item);
+          const levelBadge = lvl === "Básico"
+            ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">Básico</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">Avanzado</span>`;
+          const statusBtn = item.learned
+            ? `<button type="button" onclick="toggleLearned('${safeId}')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">✓ Aprendida</button>`
+            : `<button type="button" onclick="toggleLearned('${safeId}')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Pendiente</button>`;
 
-        return `
-          <div class="p-4 ${cardBg} space-y-2.5">
-            <div class="flex items-start justify-between gap-2">
-              <div class="space-y-0.5">
-                <h4 class="text-base font-extrabold text-slate-900">${safeEn}</h4>
-                <p class="text-sm font-medium text-slate-700">${safeEs}</p>
+          return `
+            <div class="p-4 space-y-2.5 ${item.learned ? "bg-emerald-50/20" : "bg-white"}">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="font-extrabold text-base text-slate-900">${safeEn}</p>
+                  <p class="text-sm text-slate-600 font-medium">${safeEs}</p>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-speak="${safeEn}" data-rate="normal" class="vocab-speak-btn w-9 h-9 rounded-full bg-blue-50 text-blue-600 inline-flex items-center justify-center text-sm" title="Pronunciar">🔊</button>
+                  <button type="button" data-speak="${safeEn}" data-rate="slow" class="vocab-speak-btn w-9 h-9 rounded-full bg-amber-50 text-amber-700 inline-flex items-center justify-center text-sm" title="Pronunciar lento">🐢</button>
+                </div>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" data-speak="${safeEn}" data-rate="normal" class="vocab-speak-btn w-9 h-9 rounded-full bg-blue-50 text-blue-600 active:bg-blue-600 active:text-white inline-flex items-center justify-center text-sm">🔊</button>
-                <button type="button" data-speak="${safeEn}" data-rate="slow" class="vocab-speak-btn w-9 h-9 rounded-full bg-amber-50 text-amber-700 active:bg-amber-500 active:text-white inline-flex items-center justify-center text-sm">🐢</button>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">${escapeHtml(item.category)}</span>
+                ${levelBadge}
+                ${statusBtn}
+              </div>
+              <div>${formatNotesWithAudio(item.notes)}</div>
+              <div class="flex justify-end gap-2 pt-1 border-t border-slate-100">
+                <button type="button" onclick="openEditModal('${safeId}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-indigo-600 bg-indigo-50">✏️ Editar</button>
+                <button type="button" onclick="deleteEntry('${safeId}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-600 bg-rose-50">🗑️ Borrar</button>
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">${escapeHtml(meta.label)}</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${level === "Básico" ? "bg-sky-50 text-sky-700 border border-sky-200" : "bg-purple-50 text-purple-700 border border-purple-200"}">${level}</span>
-              <button type="button" onclick="toggleLearned('${safeId}')" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${item.learned ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600"}">
-                ${item.learned ? "✓ Aprendida" : "○ Pendiente"}
-              </button>
-            </div>
-            ${item.notes ? `<div class="pt-1">${formatNotesHtml(item.notes)}</div>` : ""}
-            <div class="flex justify-end gap-2 pt-1">
-              <button type="button" onclick="openEditModal('${safeId}')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">✏️ Editar</button>
-              <button type="button" onclick="deleteEntry('${safeId}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-semibold">🗑️ Borrar</button>
-            </div>
-          </div>
-        `;
-      }).join("");
+          `;
+        }).join("");
+      }
     }
 
     function toggleLearned(id) {
@@ -2586,14 +2942,14 @@
       document.getElementById("editId").value = item.id;
       document.getElementById("editEnglish").value = item.english;
       document.getElementById("editSpanish").value = item.spanish;
-      document.getElementById("editCategory").value = item.category || "Vocabulary";
+      document.getElementById("editCategory").value = item.category;
       document.getElementById("editLevel").value = inferLevel(item);
       document.getElementById("editNotes").value = item.notes || "";
-      document.getElementById("editModal").classList.remove("hidden");
+      document.getElementById("editModal")?.classList.remove("hidden");
     }
 
     function closeEditModal() {
-      document.getElementById("editModal").classList.add("hidden");
+      document.getElementById("editModal")?.classList.add("hidden");
     }
 
     function deleteEntry(id) {
@@ -2612,6 +2968,18 @@
       );
     }
 
+    function openConfirmModal(title, message, onAccept) {
+      document.getElementById("confirmModalTitle").textContent = title;
+      document.getElementById("confirmModalMessage").textContent = message;
+      confirmCallback = onAccept;
+      document.getElementById("confirmModal")?.classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModal")?.classList.add("hidden");
+      confirmCallback = null;
+    }
+
     // =========================================================================
     // CONNECTING WORDS
     // =========================================================================
@@ -2619,7 +2987,7 @@
       const editor = document.getElementById("connectingEditor");
       if (!editor) return;
       const saved = localStorage.getItem(STORAGE_KEY_CW);
-      editor.innerHTML = saved || DEFAULT_CW_HTML;
+      editor.innerHTML = saved && saved.trim() ? saved : DEFAULT_CW_HTML;
     }
 
     function formatCW(command, value = null) {
@@ -2628,6 +2996,239 @@
       if (editor) {
         localStorage.setItem(STORAGE_KEY_CW, editor.innerHTML);
       }
+    }
+
+    // =========================================================================
+    // CONTENIDOS TEMÁTICOS (3 BLOQUES · 11 TEMAS)
+    // =========================================================================
+    function renderThemeFilters() {
+      const container = document.getElementById("themeFilterContainer");
+      if (!container) return;
+
+      const allActive = currentThemeGroupId === "all" && currentThemeId === "all";
+      const totalAllItems = THEMATIC_DATA.reduce((acc, t) => acc + t.vocab.length + t.phrases.length, 0);
+
+      let html = `
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-group-id="all" class="theme-group-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition ${allActive ? "bg-indigo-600 text-white shadow-sm" : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"}">
+            Todos los bloques (${THEMATIC_DATA.length} temas · ${totalAllItems})
+          </button>
+          ${THEMATIC_GROUPS.map(grp => {
+            const grpThemes = THEMATIC_DATA.filter(t => t.groupId === grp.id);
+            const isGrpActive = currentThemeGroupId === grp.id && currentThemeId === "all";
+            return `
+              <button type="button" data-group-id="${escapeHtml(grp.id)}" class="theme-group-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition ${isGrpActive ? "bg-indigo-600 text-white shadow-sm" : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"}">
+                ${escapeHtml(grp.title)} (${grpThemes.length})
+              </button>
+            `;
+          }).join("")}
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1">
+          ${THEMATIC_GROUPS.map(grp => {
+            const grpThemes = THEMATIC_DATA.filter(t => t.groupId === grp.id);
+            return `
+              <div class="rounded-xl bg-white border border-slate-200/90 p-2.5 space-y-2">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 px-1">${escapeHtml(grp.title)}</p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${grpThemes.map(theme => {
+                    const isActive = currentThemeId === theme.id;
+                    const totalItems = theme.vocab.length + theme.phrases.length;
+                    return `
+                      <button type="button" data-theme-id="${escapeHtml(theme.id)}" data-group-id="${escapeHtml(theme.groupId)}" class="theme-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition text-left ${isActive ? "bg-indigo-600 text-white shadow-sm" : "bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700"}">
+                        ${theme.icon} ${escapeHtml(theme.title)} <span class="opacity-75">(${totalItems})</span>
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      container.innerHTML = html;
+
+      container.querySelectorAll(".theme-group-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentThemeGroupId = btn.getAttribute("data-group-id");
+          currentThemeId = "all";
+          renderThemeFilters();
+          renderThemesContent();
+        });
+      });
+
+      container.querySelectorAll(".theme-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const clickedThemeId = btn.getAttribute("data-theme-id");
+          const clickedGroupId = btn.getAttribute("data-group-id");
+          if (currentThemeId === clickedThemeId) {
+            currentThemeId = "all";
+          } else {
+            currentThemeId = clickedThemeId;
+            currentThemeGroupId = clickedGroupId;
+          }
+          renderThemeFilters();
+          renderThemesContent();
+        });
+      });
+    }
+
+    function renderSingleThemeArticle(theme, filteredVocab, filteredPhrases) {
+      const vocabHtml = filteredVocab.length > 0 ? `
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-700 flex items-center gap-1.5">
+              <span>📘</span> Vocabulario clave (${filteredVocab.length})
+            </h4>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            ${filteredVocab.map(item => {
+              const safeEn = escapeHtml(item.english);
+              const levelCls = item.level === "Básico"
+                ? "bg-sky-50 text-sky-700 border-sky-200"
+                : "bg-purple-50 text-purple-700 border-purple-200";
+              return `
+                <div class="flex items-center justify-between gap-2.5 p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 hover:border-indigo-200 hover:bg-indigo-50/20 transition">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-bold text-sm text-slate-900">${safeEn}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${levelCls}">${item.level}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(item.spanish)}</p>
+                  </div>
+                  <div class="inline-flex items-center gap-1 shrink-0">
+                    <button type="button" data-speak="${safeEn}" data-rate="normal" class="theme-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs transition" title="Pronunciar">🔊</button>
+                    <button type="button" data-speak="${safeEn}" data-rate="slow" class="theme-speak-btn w-7 h-7 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white inline-flex items-center justify-center text-xs transition" title="Pronunciar lento">🐢</button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      const phrasesHtml = filteredPhrases.length > 0 ? `
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
+              <span>💬</span> Frases útiles en contexto (${filteredPhrases.length})
+            </h4>
+          </div>
+          <div class="divide-y divide-slate-100 rounded-xl border border-slate-200/80 overflow-hidden bg-white">
+            ${filteredPhrases.map(item => {
+              const safeEn = escapeHtml(item.english);
+              const levelCls = item.level === "Básico"
+                ? "bg-sky-50 text-sky-700 border-sky-200"
+                : "bg-purple-50 text-purple-700 border-purple-200";
+              return `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 hover:bg-slate-50/80 transition">
+                  <div class="space-y-0.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <p class="text-sm font-bold text-slate-900">${safeEn}</p>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${levelCls}">${item.level}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600">${escapeHtml(item.spanish)}</p>
+                  </div>
+                  <div class="inline-flex items-center gap-1.5 shrink-0">
+                    <button type="button" data-speak="${safeEn}" data-rate="normal" class="theme-speak-btn px-2.5 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white text-xs font-semibold transition" title="Escuchar frase">🔊 Oír</button>
+                    <button type="button" data-speak="${safeEn}" data-rate="slow" class="theme-speak-btn px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white text-xs font-semibold transition" title="Escuchar lento">🐢</button>
+                    <button type="button" data-copy="${safeEn}" class="theme-copy-btn px-2 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs font-semibold transition" title="Copiar frase">📋</button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      return `
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex items-start gap-3">
+              <span class="w-11 h-11 rounded-2xl bg-indigo-50 border border-indigo-100 inline-flex items-center justify-center text-2xl shrink-0">${theme.icon}</span>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900 leading-tight">${escapeHtml(theme.title)}</h3>
+                <p class="text-xs font-semibold text-indigo-600">${escapeHtml(theme.subtitle)}</p>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">${escapeHtml(theme.description)}</p>
+              </div>
+            </div>
+            <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-xl self-start sm:self-center whitespace-nowrap">
+              ${filteredVocab.length} palabras · ${filteredPhrases.length} frases
+            </span>
+          </div>
+          ${vocabHtml}
+          ${phrasesHtml}
+        </article>
+      `;
+    }
+
+    function renderThemesContent() {
+      const container = document.getElementById("themesContentContainer");
+      const badge = document.getElementById("themesResultsBadge");
+      if (!container) return;
+
+      const q = normalizeKey(themeSearchQuery);
+      let totalMatchedItems = 0;
+      let totalMatchedThemes = 0;
+
+      const groupSections = THEMATIC_GROUPS
+        .filter(grp => currentThemeGroupId === "all" || grp.id === currentThemeGroupId)
+        .map(grp => {
+          const groupThemesHtml = THEMATIC_DATA
+            .filter(t => t.groupId === grp.id && (currentThemeId === "all" || t.id === currentThemeId))
+            .map(theme => {
+              const filteredVocab = themeTypeFilter === "phrases" ? [] : theme.vocab.filter(item => {
+                if (themeLevelFilter !== "all" && item.level !== themeLevelFilter) return false;
+                if (q && !`${item.english} ${item.spanish} ${theme.title} ${theme.subtitle} ${grp.title}`.toLowerCase().includes(q)) return false;
+                return true;
+              });
+
+              const filteredPhrases = themeTypeFilter === "vocab" ? [] : theme.phrases.filter(item => {
+                if (themeLevelFilter !== "all" && item.level !== themeLevelFilter) return false;
+                if (q && !`${item.english} ${item.spanish} ${theme.title} ${theme.subtitle} ${grp.title}`.toLowerCase().includes(q)) return false;
+                return true;
+              });
+
+              const matchedCount = filteredVocab.length + filteredPhrases.length;
+              if (matchedCount === 0) return "";
+              totalMatchedItems += matchedCount;
+              totalMatchedThemes += 1;
+
+              return renderSingleThemeArticle(theme, filteredVocab, filteredPhrases);
+            })
+            .filter(Boolean);
+
+          if (groupThemesHtml.length === 0) return "";
+
+          return `
+            <section class="space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-sm">
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold tracking-tight">${escapeHtml(grp.title)}</h3>
+                  <p class="text-xs text-blue-100">${escapeHtml(grp.description)}</p>
+                </div>
+                <span class="text-xs font-bold bg-white/15 border border-white/25 px-3 py-1 rounded-xl self-start sm:self-center whitespace-nowrap">
+                  ${groupThemesHtml.length} ${groupThemesHtml.length === 1 ? "tema" : "temas"}
+                </span>
+              </div>
+              <div class="space-y-5">
+                ${groupThemesHtml.join("")}
+              </div>
+            </section>
+          `;
+        })
+        .filter(Boolean);
+
+      if (badge) {
+        badge.textContent = `${totalMatchedThemes} ${totalMatchedThemes === 1 ? "tema" : "temas"} · ${totalMatchedItems} ${totalMatchedItems === 1 ? "elemento" : "elementos"}`;
+      }
+
+      if (groupSections.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">No se encontraron palabras ni frases con los filtros seleccionados.</div>`;
+        return;
+      }
+
+      container.innerHTML = groupSections.join("");
     }
 
     // =========================================================================
@@ -2719,7 +3320,7 @@
     }
 
     // =========================================================================
-    // TRADUCTOR DE VOZ Y TRADUCCIONES GUARDADAS
+    // TRADUCTOR DE VOZ Y MIS TRADUCCIONES DE VOZ
     // =========================================================================
     function updateTranslatorLabels() {
       const srcLabel = document.getElementById("trSourceLabel");
@@ -3066,7 +3667,6 @@
     // INICIALIZACIÓN DE EVENTOS
     // =========================================================================
     function initApp() {
-      // Modo versión web / versión móvil en dispositivos móviles
       if (window.screen && window.screen.width <= 520 && localStorage.getItem(STORAGE_KEY_WEB_VIEW) === "1") {
         applyWebViewMode(true, false);
       }
@@ -3077,7 +3677,6 @@
         applyWebViewMode(true, true);
       });
 
-      // Botón flotante "Volver arriba"
       const scrollToTopBtn = document.getElementById("scrollToTopBtn");
       const updateScrollTopVisibility = () => {
         if (!scrollToTopBtn) return;
@@ -3091,14 +3690,12 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
-      // Pestañas principales
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           switchTab(btn.getAttribute("data-tab"));
         });
       });
 
-      // Selector de voz y velocidad
       loadVoices();
       if ("speechSynthesis" in window) {
         window.speechSynthesis.onvoiceschanged = loadVoices;
@@ -3122,7 +3719,6 @@
         speedNormalBtn.className = "px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition";
       });
 
-      // Buscador del Diccionario + botón X
       const searchInput = document.getElementById("searchInput");
       const clearSearchBtn = document.getElementById("clearSearchBtn");
       searchInput?.addEventListener("input", e => {
@@ -3139,7 +3735,6 @@
         searchInput.focus();
       });
 
-      // Filtro de nivel del Diccionario
       document.querySelectorAll(".level-filter-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           currentLevel = btn.getAttribute("data-level");
@@ -3153,7 +3748,6 @@
         });
       });
 
-      // Filtro de estado del Diccionario
       document.querySelectorAll(".status-filter-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           currentStatus = btn.getAttribute("data-status");
@@ -3167,7 +3761,6 @@
         });
       });
 
-      // Ocultar aprendidas (sincronizado escritorio y móvil)
       const hideDesktop = document.getElementById("hideLearnedCheckbox");
       const hideMobile = document.getElementById("hideLearnedCheckboxMobile");
       hideDesktop?.addEventListener("change", e => {
@@ -3181,7 +3774,6 @@
         renderVocabTable();
       });
 
-      // Selector de orden en móvil
       document.getElementById("mobileSortSelect")?.addEventListener("change", e => {
         const [col, dir] = e.target.value.split("-");
         sortColumn = col || "default";
@@ -3190,7 +3782,6 @@
         renderVocabTable();
       });
 
-      // Delegación de clicks de audio en tabla/tarjetas del Diccionario
       document.getElementById("tab-table")?.addEventListener("click", e => {
         const btn = e.target.closest(".vocab-speak-btn");
         if (!btn) return;
@@ -3199,7 +3790,62 @@
         speakText(text, rate);
       });
 
-      // Modal de edición
+      const themeSearchInput = document.getElementById("themeSearchInput");
+      const clearThemeSearchBtn = document.getElementById("clearThemeSearchBtn");
+      themeSearchInput?.addEventListener("input", e => {
+        themeSearchQuery = e.target.value;
+        clearThemeSearchBtn?.classList.toggle("hidden", !themeSearchQuery);
+        renderThemesContent();
+      });
+      clearThemeSearchBtn?.addEventListener("click", () => {
+        if (!themeSearchInput) return;
+        themeSearchInput.value = "";
+        themeSearchQuery = "";
+        clearThemeSearchBtn.classList.add("hidden");
+        renderThemesContent();
+        themeSearchInput.focus();
+      });
+
+      document.querySelectorAll(".theme-type-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          themeTypeFilter = btn.getAttribute("data-theme-type");
+          document.querySelectorAll(".theme-type-btn").forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? "theme-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition"
+              : "theme-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+          });
+          renderThemesContent();
+        });
+      });
+
+      document.querySelectorAll(".theme-level-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          themeLevelFilter = btn.getAttribute("data-theme-level");
+          document.querySelectorAll(".theme-level-btn").forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? "theme-level-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition"
+              : "theme-level-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+          });
+          renderThemesContent();
+        });
+      });
+
+      document.getElementById("tab-themes")?.addEventListener("click", e => {
+        const speakBtn = e.target.closest(".theme-speak-btn");
+        if (speakBtn) {
+          const text = speakBtn.getAttribute("data-speak");
+          const rate = speakBtn.getAttribute("data-rate") === "slow" ? 0.65 : null;
+          speakText(text, rate);
+          return;
+        }
+        const copyBtn = e.target.closest(".theme-copy-btn");
+        if (copyBtn) {
+          copyTextSafely(copyBtn.getAttribute("data-copy"));
+        }
+      });
+
       document.getElementById("closeEditModalBtn")?.addEventListener("click", closeEditModal);
       document.getElementById("cancelEditModalBtn")?.addEventListener("click", closeEditModal);
       document.getElementById("editEntryForm")?.addEventListener("submit", e => {
@@ -3220,7 +3866,6 @@
         }
       });
 
-      // Modal de confirmación
       document.getElementById("confirmModalCancelBtn")?.addEventListener("click", closeConfirmModal);
       document.getElementById("confirmModalAcceptBtn")?.addEventListener("click", () => {
         const fn = confirmCallback;
@@ -3228,7 +3873,6 @@
         if (fn) fn();
       });
 
-      // Editor Connecting Words
       const cwEditor = document.getElementById("connectingEditor");
       const cwStatus = document.getElementById("cwSaveStatus");
       cwEditor?.addEventListener("input", () => {
@@ -3263,7 +3907,6 @@
         );
       });
 
-      // Los 44 sonidos del inglés
       const soundSearchInput = document.getElementById("soundSearchInput");
       const clearSoundSearchBtn = document.getElementById("clearSoundSearchBtn");
       soundSearchInput?.addEventListener("input", e => {
@@ -3314,7 +3957,6 @@
         speakText(text, rate);
       });
 
-      // Traductor de voz
       recognition = setupSpeechRecognition();
       document.getElementById("trMicBtn")?.addEventListener("click", () => {
         if (!recognition) {
@@ -3411,7 +4053,7 @@
           date: new Date().toLocaleDateString("es-ES")
         });
         saveSavedVoiceTranslations();
-        showToast("Guardada en «Traducciones de voz».");
+        showToast("Guardada en «Mis traducciones de voz».");
       });
 
       document.getElementById("trClearHistoryBtn")?.addEventListener("click", () => {
@@ -3419,7 +4061,6 @@
         renderSessionHistory();
       });
 
-      // Traducciones de voz guardadas
       const svSearchInput = document.getElementById("savedVoiceSearchInput");
       const clearSvSearchBtn = document.getElementById("clearSavedVoiceSearchBtn");
       svSearchInput?.addEventListener("input", e => {
@@ -3439,7 +4080,7 @@
       document.getElementById("clearSavedVoiceBtn")?.addEventListener("click", () => {
         if (!savedVoiceList.length) return;
         openConfirmModal(
-          "Vaciar traducciones de voz",
+          "Vaciar Mis traducciones de voz",
           "¿Seguro que quieres borrar todas las traducciones de voz guardadas?",
           () => {
             savedVoiceList = [];
@@ -3449,7 +4090,6 @@
         );
       });
 
-      // Gestión: Alta manual, Excel y Respaldos
       document.getElementById("addEntryForm")?.addEventListener("submit", e => {
         e.preventDefault();
         const en = capitalizeFirst(document.getElementById("addEnglish").value);
@@ -3536,17 +4176,17 @@
         );
       });
 
-      // Carga inicial de datos y vistas
       loadVocab();
       updateProgressUI();
       renderCategoryFilters();
       renderVocabTable();
+      renderThemeFilters();
+      renderThemesContent();
       loadConnectingWords();
       renderSounds();
       loadSavedVoiceTranslations();
     }
 
-    // Exponer funciones globales para manejadores inline
     window.switchTab = switchTab;
     window.handleSort = handleSort;
     window.toggleLearned = toggleLearned;
