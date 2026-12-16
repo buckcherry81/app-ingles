@@ -2557,6 +2557,9 @@
       if (tabName === "table") {
         resetSort();
         renderVocabTable();
+      } else if (tabName === "themes") {
+        renderThemeFilters();
+        renderThemesContent();
       }
     }
 
@@ -2711,14 +2714,23 @@
       }).join("");
 
       container.innerHTML = html;
+    }
 
-      container.querySelectorAll(".cat-filter-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          currentCategory = btn.getAttribute("data-cat");
-          resetSort();
-          renderCategoryFilters();
-          renderVocabTable();
-        });
+    function updateThemeTypeButtonsUI() {
+      document.querySelectorAll(".theme-type-btn").forEach(btn => {
+        const active = btn.getAttribute("data-theme-type") === themeTypeFilter;
+        btn.className = active
+          ? "theme-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition"
+          : "theme-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+      });
+    }
+
+    function updateThemeLevelButtonsUI() {
+      document.querySelectorAll(".theme-level-btn").forEach(btn => {
+        const active = btn.getAttribute("data-theme-level") === themeLevelFilter;
+        btn.className = active
+          ? "theme-level-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition"
+          : "theme-level-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
       });
     }
 
@@ -3797,42 +3809,60 @@
         clearThemeSearchBtn?.classList.toggle("hidden", !themeSearchQuery);
         renderThemesContent();
       });
-      clearThemeSearchBtn?.addEventListener("click", () => {
-        if (!themeSearchInput) return;
-        themeSearchInput.value = "";
-        themeSearchQuery = "";
-        clearThemeSearchBtn.classList.add("hidden");
-        renderThemesContent();
-        themeSearchInput.focus();
-      });
-
-      document.querySelectorAll(".theme-type-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          themeTypeFilter = btn.getAttribute("data-theme-type");
-          document.querySelectorAll(".theme-type-btn").forEach(b => {
-            const active = b === btn;
-            b.className = active
-              ? "theme-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition"
-              : "theme-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
-          });
-          renderThemesContent();
-        });
-      });
-
-      document.querySelectorAll(".theme-level-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          themeLevelFilter = btn.getAttribute("data-theme-level");
-          document.querySelectorAll(".theme-level-btn").forEach(b => {
-            const active = b === btn;
-            b.className = active
-              ? "theme-level-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition"
-              : "theme-level-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
-          });
-          renderThemesContent();
-        });
-      });
 
       document.getElementById("tab-themes")?.addEventListener("click", e => {
+        const clearBtn = e.target.closest("#clearThemeSearchBtn");
+        if (clearBtn) {
+          if (themeSearchInput) {
+            themeSearchInput.value = "";
+            themeSearchInput.focus();
+          }
+          themeSearchQuery = "";
+          clearThemeSearchBtn?.classList.add("hidden");
+          renderThemesContent();
+          return;
+        }
+
+        const typeBtn = e.target.closest(".theme-type-btn");
+        if (typeBtn) {
+          themeTypeFilter = typeBtn.getAttribute("data-theme-type") || "all";
+          updateThemeTypeButtonsUI();
+          renderThemesContent();
+          return;
+        }
+
+        const levelBtn = e.target.closest(".theme-level-btn");
+        if (levelBtn) {
+          themeLevelFilter = levelBtn.getAttribute("data-theme-level") || "all";
+          updateThemeLevelButtonsUI();
+          renderThemesContent();
+          return;
+        }
+
+        const groupBtn = e.target.closest(".theme-group-filter-btn");
+        if (groupBtn) {
+          currentThemeGroupId = groupBtn.getAttribute("data-group-id") || "all";
+          currentThemeId = "all";
+          renderThemeFilters();
+          renderThemesContent();
+          return;
+        }
+
+        const themeBtn = e.target.closest(".theme-filter-btn");
+        if (themeBtn) {
+          const clickedThemeId = themeBtn.getAttribute("data-theme-id") || "all";
+          const clickedGroupId = themeBtn.getAttribute("data-group-id") || "all";
+          if (currentThemeId === clickedThemeId) {
+            currentThemeId = "all";
+          } else {
+            currentThemeId = clickedThemeId;
+            currentThemeGroupId = clickedGroupId;
+          }
+          renderThemeFilters();
+          renderThemesContent();
+          return;
+        }
+
         const speakBtn = e.target.closest(".theme-speak-btn");
         if (speakBtn) {
           const text = speakBtn.getAttribute("data-speak");
@@ -3840,6 +3870,7 @@
           speakText(text, rate);
           return;
         }
+
         const copyBtn = e.target.closest(".theme-copy-btn");
         if (copyBtn) {
           copyTextSafely(copyBtn.getAttribute("data-copy"));
