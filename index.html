@@ -236,6 +236,12 @@
             </div>
           </div>
 
+          <!-- Botón independiente de Gestión / Excel (fuera del temario) -->
+          <button id="manageTabBtn" data-tab="manage" type="button" title="Importar Excel y Gestión" class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition whitespace-nowrap bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200">
+            <span>⚙️</span>
+            <span>Gestión / Excel</span>
+          </button>
+
           <!-- Cambiar entre versión móvil y versión web (solo visible en móviles) -->
           <button id="toggleWebViewBtn" type="button" class="mobile-switch-only inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-xs font-semibold shadow-sm transition">
             <span id="toggleWebViewIcon">🖥️</span>
@@ -270,9 +276,6 @@
         <button data-tab="saved-translations" type="button" class="tab-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1 bg-slate-100 text-slate-700 hover:bg-slate-200">
           <span>🗂️</span> Mis traducciones de voz
           <span id="savedVoiceCountBadge" class="hidden ml-0.5 px-1.5 py-0 rounded-full text-[9px] font-bold bg-indigo-100 text-indigo-700">0</span>
-        </button>
-        <button data-tab="manage" type="button" class="tab-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1 bg-slate-100 text-slate-700 hover:bg-slate-200">
-          <span>📊</span> Importar Excel y Gestión
         </button>
       </nav>
     </div>
@@ -1055,9 +1058,6 @@
           </label>
           <button id="exportExcelBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-700 transition">
             📊 Exportar a Excel (.xlsx)
-          </button>
-          <button id="resetDataBtn" type="button" class="px-4 py-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold hover:bg-rose-100 transition ml-auto">
-            ↺ Restablecer diccionario inicial
           </button>
         </div>
       </div>
@@ -2677,9 +2677,15 @@
 
       document.querySelectorAll(".tab-btn").forEach(btn => {
         const isActive = btn.getAttribute("data-tab") === tabName;
-        btn.className = isActive
-          ? "tab-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1 bg-indigo-600 text-white shadow-sm"
-          : "tab-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1 bg-slate-100 text-slate-700 hover:bg-slate-200";
+        if (btn.id === "manageTabBtn") {
+          btn.className = isActive
+            ? "tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition whitespace-nowrap bg-indigo-600 text-white border-indigo-600 shadow-sm"
+            : "tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition whitespace-nowrap bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+        } else {
+          btn.className = isActive
+            ? "tab-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1 bg-indigo-600 text-white shadow-sm"
+            : "tab-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1 bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
       });
 
       if (tabName === "table") {
@@ -3890,34 +3896,88 @@
       const a = document.createElement("a");
       a.href = url;
       a.download = `curso-ingles-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast("Respaldo JSON descargado.");
     }
 
     function exportExcelFile() {
-      if (typeof XLSX === "undefined") return;
-      const wb = XLSX.utils.book_new();
-      const grouped = {};
-      vocabList.forEach(item => {
-        const cat = item.category || "Vocabulary";
-        if (!grouped[cat]) grouped[cat] = [];
-        grouped[cat].push({
-          Inglés: item.english,
-          Español: item.spanish,
-          Nivel: inferLevel(item),
-          Estado: item.learned ? "Aprendida" : "Pendiente",
-          "Notas / Ejemplo": item.notes || ""
+      if (!vocabList.length) {
+        showToast("No hay entradas en el diccionario para exportar.");
+        return;
+      }
+
+      const dateStr = new Date().toISOString().slice(0, 10);
+
+      // Si SheetJS no cargó (p. ej. sin conexión o bloqueo de CDN), exportamos CSV compatible con Excel
+      if (typeof XLSX === "undefined") {
+        const headers = ["Categoría", "Inglés", "Español", "Nivel", "Estado", "Destacada", "Notas / Ejemplo"];
+        const escapeCsv = val => `"${String(val ?? "").replace(/"/g, '""')}"`;
+        const rows = vocabList.map(item => [
+          item.category || "Vocabulary",
+          item.english,
+          item.spanish,
+          inferLevel(item),
+          item.learned ? "Aprendida" : "Pendiente",
+          item.starred ? "Sí" : "No",
+          item.notes || ""
+        ].map(escapeCsv).join(";"));
+
+        const csvContent = "\uFEFF" + [headers.map(escapeCsv).join(";"), ...rows].join("\r\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `curso-ingles-diccionario-${dateStr}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Exportado como CSV compatible con Excel.");
+        return;
+      }
+
+      try {
+        const wb = XLSX.utils.book_new();
+        const grouped = {};
+        vocabList.forEach(item => {
+          const cat = item.category || "Vocabulary";
+          if (!grouped[cat]) grouped[cat] = [];
+          grouped[cat].push({
+            Inglés: item.english,
+            Español: item.spanish,
+            Nivel: inferLevel(item),
+            Estado: item.learned ? "Aprendida" : "Pendiente",
+            Destacada: item.starred ? "Sí" : "No",
+            "Notas / Ejemplo": item.notes || ""
+          });
         });
-      });
 
-      Object.keys(grouped).forEach(cat => {
-        const ws = XLSX.utils.json_to_sheet(grouped[cat]);
-        XLSX.utils.book_append_sheet(wb, ws, cat.slice(0, 31));
-      });
+        Object.keys(grouped).sort((a, b) => a.localeCompare(b, "en")).forEach(cat => {
+          const safeSheetName = cat.replace(/[\\/?*[\]:]/g, " ").trim().slice(0, 31) || "Diccionario";
+          const ws = XLSX.utils.json_to_sheet(grouped[cat]);
+          XLSX.utils.book_append_sheet(wb, ws, safeSheetName);
+        });
 
-      XLSX.writeFile(wb, `curso-ingles-diccionario-${new Date().toISOString().slice(0, 10)}.xlsx`);
-      showToast("Archivo Excel exportado.");
+        const wbout = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+        const blob = new Blob([wbout], {
+          type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `curso-ingles-diccionario-${dateStr}.xlsx`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Archivo Excel (.xlsx) exportado.");
+      } catch (err) {
+        console.error("Error al exportar a Excel:", err);
+        showToast("No se pudo generar el archivo Excel.");
+      }
     }
 
     // =========================================================================
@@ -4420,25 +4480,6 @@
           }
         };
         reader.readAsText(file);
-      });
-
-      document.getElementById("resetDataBtn")?.addEventListener("click", () => {
-        openConfirmModal(
-          "Restablecer diccionario inicial",
-          "¿Seguro que quieres restablecer el diccionario base? Se reiniciará el estado de aprendidas.",
-          () => {
-            vocabList = INITIAL_VOCAB.map(item => ({
-              ...item,
-              english: capitalizeFirst(item.english),
-              spanish: capitalizeFirst(item.spanish),
-              learned: false
-            }));
-            saveVocab();
-            renderCategoryFilters();
-            renderVocabTable();
-            showToast("Diccionario inicial restablecido.");
-          }
-        );
       });
 
       loadVocab();
