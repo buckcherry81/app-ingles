@@ -557,7 +557,7 @@
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
             </svg>
-            <input id="searchInput" type="text" placeholder="Buscar en inglés, español o notas..." class="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+            <input id="searchInput" type="text" placeholder="Buscar en inglés, español, sinónimos o notas..." class="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
             <button id="clearSearchBtn" type="button" title="Borrar búsqueda" aria-label="Borrar búsqueda" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200 inline-flex items-center justify-center text-xs font-bold transition">✕</button>
           </div>
 
@@ -639,6 +639,7 @@
                   </button>
                 </th>
                 <th class="px-4 py-3">Español</th>
+                <th class="px-4 py-3">Sinónimos</th>
                 <th class="px-4 py-3 whitespace-nowrap">
                   <button type="button" onclick="handleSort('category')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-indigo-700 transition" title="Ordenar categorías alfabéticamente (A-Z / Z-A)">
                     <span>Categoría</span>
@@ -989,6 +990,10 @@
               <label for="addSpanish" class="block text-xs font-semibold text-slate-600 mb-1">Español *</label>
               <input id="addSpanish" type="text" required placeholder="Ej.: Romper el hielo" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
+            <div>
+              <label for="addSynonyms" class="block text-xs font-semibold text-slate-600 mb-1">Sinónimos (en inglés)</label>
+              <input id="addSynonyms" type="text" placeholder="Ej.: Ease the tension / Warm up" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="addCategory" class="block text-xs font-semibold text-slate-600 mb-1">Categoría</label>
@@ -1024,7 +1029,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
           <h2 class="text-lg font-bold text-slate-900">Importar desde Excel (.xlsx / .xls / .csv)</h2>
           <p class="text-xs sm:text-sm text-slate-600">
-            Cada pestaña del Excel se asignará automáticamente como categoría. Columnas reconocidas: <strong>Inglés</strong>, <strong>Español</strong>, <strong>Notas / Ejemplo</strong> y opcionalmente <strong>Nivel</strong>.
+            Cada pestaña del Excel se asignará automáticamente como categoría. Columnas reconocidas: <strong>Inglés</strong>, <strong>Español</strong>, <strong>Sinónimos</strong>, <strong>Notas / Ejemplo</strong> y opcionalmente <strong>Nivel</strong>.
           </p>
           <div class="space-y-3">
             <input id="excelFileInput" type="file" accept=".xlsx,.xls,.csv" class="block w-full text-xs sm:text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer" />
@@ -1077,6 +1082,10 @@
         <div>
           <label for="editSpanish" class="block text-xs font-semibold text-slate-600 mb-1">Español *</label>
           <input id="editSpanish" type="text" required class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label for="editSynonyms" class="block text-xs font-semibold text-slate-600 mb-1">Sinónimos (en inglés)</label>
+          <input id="editSynonyms" type="text" placeholder="Ej.: Trustworthy / Dependable" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -1479,6 +1488,336 @@
     ];
 
     // =========================================================================
+    // SINÓNIMOS EN INGLÉS PARA TODAS LAS ENTRADAS DEL DICCIONARIO
+    // =========================================================================
+    const INITIAL_SYNONYMS = {
+      // --- COLLOCATIONS ---
+      "c1": "Decide / Choose",
+      "c2": "Downpour / Pouring rain",
+      "c3": "Come down with a cold",
+      "c_ext_1": "Focus / Concentrate",
+      "c_ext_2": "Be logical / Add up",
+      "c_ext_3": "Take a glance / Check out",
+      "c_ext_4": "Sit down",
+      "c_ext_5": "Stay in contact",
+      "c_ext_6": "Bold coffee / Rich coffee",
+      "c_ext_7": "Junk food / Takeaway",
+      "c_ext_8": "Improve / Move forward",
+      "c_ext_9": "Attract attention / Stand out",
+      "c_ext_10": "Announce / Reveal",
+      "c_ext_11": "Prepare / Gear up",
+      "id_mxkukomd_4fu6i": "Blank out / Slip one's mind",
+      "id_mxkukomd_ycdcn": "Bitterly lament / Feel awful about",
+      "id_mxkukomd_3oc3c": "Help out / Give a hand",
+      "id_mxkukomd_7biby": "Try your hardest / Give it your all",
+      "id_mxkukomd_kgqmu": "Have a snack / Eat quickly",
+      "id_mxkukomd_5ydbl": "Enjoy oneself / Have fun",
+      "id_mxkukomd_z88qq": "Strongly suggest / Endorse",
+      "id_mxkukomd_mjxqu": "Keep one's word / Follow through",
+      "id_mxkukomd_4pywu": "Slip up / Go wrong",
+      "id_mxkukomd_hcwil": "Try hard / Strive",
+      "id_mxkukomd_garfm": "Be behind schedule / Fall behind",
+      "id_mxkukomd_9o7zb": "Be efficient / Cut down time",
+      "id_mxkukomd_lz5lx": "Pass the time / Hang out",
+      "id_mxkukomd_the2k": "Have a rest / Pause",
+      "id_mxkukomd_lrzrc": "Take a chance / Gamble",
+      "id_mxkukomd_cgsin": "No rush / Go at your own pace",
+      "cur_c1": "Decide / Settle on",
+      "cur_c2": "Make the most of / Benefit from",
+      "cur_c3": "Talk briefly to / Speak with",
+      "cur_c4": "Watch over / Look after",
+      "cur_c5": "Drop by / Call on",
+      "cur_c6": "Cut costs / Put money aside",
+      "amp_c1": "Quit a habit / Kick a habit",
+      "amp_c2": "Let a chance slip by",
+      "amp_c3": "Come to terms / Strike a deal",
+      "amp_c4": "Finish on time",
+      "amp_c5": "Infer / Reach a verdict",
+
+      // --- EXPRESSIONS ---
+      "id_mxkukomd_ttpg3": "I am accustomed to",
+      "id_mxkukomd_6u0ce": "I'm not in the mood for",
+      "id_mxkukomd_kptf3": "I would prefer",
+      "id_mxkukomd_cpki2": "I'm just going to / On the verge of",
+      "id_mxkukomd_baii3": "Keep me posted / Inform me",
+      "id_mxkukomd_3kj17": "I've been too busy",
+      "id_mxkukomd_9ot6o": "No way / Out of the question",
+      "id_mxkukomd_zbmen": "Shortly afterwards",
+      "id_mxkukomd_o1qej": "Deal with it / Toughen up",
+      "id_mxkukomd_t11q0": "Despite everything / Against all expectations",
+      "id_mxkukomd_wpy0p": "What is your job?",
+      "id_mxkukomd_ysrs7": "What's wrong? / What happened?",
+      "id_mxkukomd_mkwhu": "Postpone / Reschedule",
+      "id_mxkukomd_ngluf": "That's unfair",
+      "id_mxkukomd_6e1ra": "Guide us through / Explain step by step",
+      "id_mxkukomd_s9uay": "Summarize / In short",
+      "id_mxkukomd_nke8s": "Thrilled / Delighted",
+      "e_ext_1": "Your choice / Whatever you prefer",
+      "e_ext_2": "Forget it / Don't worry about it",
+      "e_ext_3": "Doesn't matter / It's all the same",
+      "e_ext_4": "It's been ages / Been a while",
+      "e_ext_5": "No problem / Don't mention it",
+      "e_ext_6": "Works for me / Great idea",
+      "e_ext_7": "Incidentally / Speaking of which",
+      "e_ext_8": "To my knowledge",
+      "e_ext_9": "Eventually / Over time",
+      "e_ext_10": "Unexpectedly / All of a sudden",
+      "e_ext_11": "Frankly / Truthfully",
+      "e_ext_12": "Help me out / Lend a hand",
+      "e_ext_13": "Makes sense / I get it",
+      "cur_e1": "It varies / Hard to say",
+      "cur_e2": "It's no surprise / That explains it",
+      "cur_e3": "Ultimately / All things considered",
+      "cur_e4": "To be safe / As a precaution",
+      "cur_e5": "That's just your opinion",
+      "cur_e6": "Same here / Me too",
+      "xl_1": "Straight ahead",
+      "amp_e1": "Up to now / Until now",
+      "amp_e2": "Couldn't be better / Feeling great",
+      "amp_e3": "Play it safe",
+      "amp_e4": "Undervalue / Take lightly",
+      "amp_e5": "For now / Temporarily",
+
+      // --- FALSE FRIENDS ---
+      "f1": "In fact / Really",
+      "f2": "Reasonable / Practical",
+      "f3": "Finally / In the end",
+      "id_mxkukomd_hpcw5": "Blocked up / Bound up",
+      "id_mxkukomd_07hrm": "Expression / Saying",
+      "f_ext_1": "Dispute / Quarrel",
+      "f_ext_2": "Go to / Be present at",
+      "f_ext_3": "Rug / Floor covering",
+      "f_ext_4": "Trickery / Fraud",
+      "f_ext_5": "Way out / Departure",
+      "f_ext_6": "Cloth / Textile",
+      "f_ext_7": "Reading room / Book archive",
+      "f_ext_8": "Spot / Observe",
+      "f_ext_9": "Fake / Act as if",
+      "f_ext_10": "Become aware / Understand",
+      "f_ext_11": "Continue / Restart",
+      "f_ext_12": "Cord / Line",
+      "f_ext_13": "Achievement / Triumph",
+      "f_ext_14": "Back up / Assist",
+      "f_ext_15": "Understanding / Compassionate",
+      "cur_f1": "Real / Genuine",
+      "cur_f2": "Weird / Strange",
+      "cur_f3": "Profession / Occupation",
+      "cur_f4": "Middle ground / Settlement",
+      "cur_f5": "Debate / Conversation",
+      "cur_f6": "Present / Acquaint",
+      "cur_f7": "Capture / Log",
+      "cur_f8": "Subject / Theme",
+      "amp_f1": "University / Faculty",
+      "amp_f2": "Mother and father",
+      "amp_f3": "Cleanser / Bar of soap",
+      "amp_f4": "Rational / Lucid",
+      "amp_f5": "Outskirts / Residential area",
+
+      // --- IDIOMS ---
+      "i1": "Warm up / Ease the tension",
+      "i2": "Easy / A breeze",
+      "i3": "Be spot on / Be exactly right",
+      "id_mxkukomd_z7jn3": "In short / Briefly",
+      "id_mxkukomd_recbd": "Good luck / Best of luck",
+      "id_mxkukomd_butfk": "Hurry up / Get a move on",
+      "id_mxkukomd_kfntz": "Unwell / Feeling sick",
+      "id_mxkukomd_vnjes": "Be overpriced / Cost a fortune",
+      "id_mxkukomd_lhiu6": "Face the music / Endure",
+      "id_mxkukomd_o00yp": "Wrap up / Stop working",
+      "id_mxkukomd_ks8vx": "Give away a secret / Spill the beans",
+      "id_mxkukomd_4tf7r": "Rarely / Hardly ever",
+      "id_mxkukomd_kf9js": "Spiral out of control",
+      "id_mxkukomd_p7sdc": "Silver lining / Hidden benefit",
+      "id_mxkukomd_blw6x": "Grasp / Comprehend",
+      "id_mxkukomd_npvff": "Confess / Reveal the secret",
+      "i_ext_1": "Tardy is better than never",
+      "i_ext_2": "Stay up late working / Pull an all-nighter",
+      "i_ext_3": "Skimp / Take shortcuts",
+      "i_ext_4": "Go to bed / Turn in",
+      "i_ext_5": "Accomplish two things at once",
+      "i_ext_6": "Miss out / Be too late",
+      "i_ext_7": "Hard work pays off",
+      "i_ext_8": "Sharp / Alert / Quick",
+      "i_ext_9": "Tease / Joke with someone",
+      "i_ext_10": "Agree completely / Be on the same page",
+      "i_ext_11": "Right on cue",
+      "i_ext_12": "Have it all / Win-win",
+      "i_ext_13": "Breaking point / Final blow",
+      "i_ext_14": "Time goes by fast",
+      "cur_i1": "Start over / Back to the drawing board",
+      "cur_i2": "Be in charge / Run the show",
+      "cur_i3": "Master it / Pick it up",
+      "cur_i4": "In the same situation",
+      "cur_i5": "Improvise / Go with the flow",
+      "cur_i6": "Stressed / Under strain",
+      "amp_i1": "Think it over",
+      "amp_i2": "Quickly gained, quickly lost",
+      "amp_i3": "Go above and beyond",
+      "amp_i4": "Infer / Sense the hidden meaning",
+      "amp_i5": "Avoid the point / Stall",
+
+      // --- LINKING WORDS ---
+      "l1": "However / Nonetheless",
+      "l2": "Moreover / In addition",
+      "l3": "In spite of / Regardless of",
+      "id_mxkukomd_7odji": "Nevertheless / Yet",
+      "id_mxkukomd_yaxqr": "From one perspective",
+      "id_mxkukomd_08lsp": "Conversely / In contrast",
+      "id_mxkukomd_011vx": "Though / Despite the fact that",
+      "id_mxkukomd_e3pw1": "Maybe / Possibly",
+      "id_mxkukomd_hpvqv": "Thus / Consequently",
+      "id_mxkukomd_mj692": "Besides / Furthermore",
+      "l_ext_1": "Consequently / Therefore",
+      "l_ext_2": "Provided that / On condition that",
+      "l_ext_3": "Moreover / Apart from that",
+      "l_ext_4": "As a result / Accordingly",
+      "l_ext_5": "Because of / Owing to",
+      "l_ext_6": "Still / All the same",
+      "l_ext_7": "For example / Such as",
+      "l_ext_8": "On the other hand / By comparison",
+      "l_ext_9": "So as to / To",
+      "l_ext_10": "Despite / Regardless of",
+      "l_ext_11": "In the meantime / At the same time",
+      "l_ext_12": "Furthermore / What is more",
+      "l_ext_13": "In summary / In conclusion",
+      "l_ext_14": "Except if / If not",
+      "l_ext_15": "While / In contrast to",
+      "cur_l1": "In addition to / Along with",
+      "cur_l2": "Due to / Owing to",
+      "cur_l3": "Actually / Indeed",
+      "cur_l4": "Rather than / In place of",
+      "cur_l5": "As long as / On condition that",
+      "cur_l6": "Because / As",
+      "amp_l1": "Whether or not",
+      "amp_l2": "Most importantly / Primarily",
+      "amp_l3": "That is to say / Put simply",
+      "amp_l4": "Despite / Irrespective of",
+      "amp_l5": "Quite the opposite / Conversely",
+      "xl_t3_2": "Too / As well / In addition",
+
+      // --- PHRASAL VERBS ---
+      "p1": "Quit / Surrender",
+      "p2": "Anticipate / Be excited about",
+      "p3": "Use up / Exhaust",
+      "id_mxkukomd_sl6j4": "Split up / Separate",
+      "id_mxkukomd_n5jrm": "Mention / Raise",
+      "id_mxkukomd_lwghu": "Cancel / Scrap",
+      "id_mxkukomd_r22bw": "Continue / Keep going",
+      "id_mxkukomd_xtutp": "Reconnect / Get up to date",
+      "id_mxkukomd_pwi0r": "Invent / Think of",
+      "id_mxkukomd_3ue1a": "Pop in / Stop by",
+      "id_mxkukomd_oy6hm": "Wind up / Turn out",
+      "id_mxkukomd_m7l10": "Solve / Work out",
+      "id_mxkukomd_7iqm0": "Complete / Fill in",
+      "id_mxkukomd_b7au9": "Discover / Learn",
+      "id_mxkukomd_g9djh": "Adapt to / Become accustomed to",
+      "id_mxkukomd_t4mm3": "Spend time / Chill out",
+      "id_mxkukomd_b3ecm": "Investigate / Examine",
+      "id_mxkukomd_ptfpr": "Postpone / Delay",
+      "id_mxkukomd_fwegd": "Wear / Dress in",
+      "id_mxkukomd_rqltp": "Tolerate / Endure",
+      "id_mxkukomd_g2khg": "Bump into / Come across",
+      "id_mxkukomd_idl59": "Boast / Brag",
+      "id_mxkukomd_uczr6": "Appear / Turn up",
+      "id_mxkukomd_b2bjl": "Switch off / Shut down",
+      "id_mxkukomd_tp60w": "Prove to be / End up",
+      "id_mxkukomd_cw87y": "Exercise / Succeed",
+      "p_ext_1": "Get on with / Click with",
+      "p_ext_2": "Take care of / Watch over",
+      "p_ext_3": "Collect / Learn",
+      "p_ext_4": "Depart / Remove",
+      "cur_p1": "Stop working / Malfunction",
+      "cur_p2": "Take a look at / Inspect",
+      "cur_p3": "Stumble upon / Encounter",
+      "cur_p4": "Reduce / Scale back",
+      "cur_p5": "Recover from / Overcome",
+      "cur_p6": "Return / Hand back",
+      "cur_p7": "Search for / Check",
+      "cur_p8": "Establish / Arrange",
+      "amp_p1": "Search for / Seek",
+      "amp_p2": "Increase / Show up",
+      "amp_p3": "Conduct / Perform",
+      "amp_p4": "Highlight / Indicate",
+      "amp_p5": "Resolve / Organize",
+      "xl_t2_1": "Get on one's knees / Crouch",
+
+      // --- VOCABULARY ---
+      "v1": "Trustworthy / Dependable",
+      "v2": "Intense / Crushing",
+      "v3": "Simple / Direct",
+      "id_mxkukomd_vsn5q": "Help / Aid",
+      "id_mxkukomd_lig92": "Amidst / Between",
+      "id_mxkukomd_5at90": "Annoy / Disturb",
+      "id_mxkukomd_znais": "Next to / Alongside",
+      "id_mxkukomd_9xqpg": "Hardly / Scarcely",
+      "id_mxkukomd_v5bkh": "Foundation / Groundwork",
+      "id_mxkukomd_v0e4n": "Explode / Pop",
+      "id_mxkukomd_udvkd": "Challenge / Venture",
+      "id_mxkukomd_b1tfz": "Stamina / Persistence",
+      "id_mxkukomd_2yfsx": "Ashamed / Self-conscious",
+      "id_mxkukomd_xbstg": "Avarice / Selfishness",
+      "id_mxkukomd_qdynk": "Regular spot / Haunt",
+      "id_mxkukomd_ty8cb": "Uncertain / Reluctant",
+      "id_mxkukomd_h3x8q": "Alternatively / Rather",
+      "id_mxkukomd_72qky": "Result / Consequence",
+      "id_mxkukomd_pac6y": "Miss / Ignore",
+      "id_mxkukomd_hzi7d": "Or else / Alternatively",
+      "id_mxkukomd_hqgr9": "Formula / Cooking instructions",
+      "id_mxkukomd_9tg9w": "Feel sorry / Lament",
+      "id_mxkukomd_wsh8b": "Laziness / Idleness",
+      "id_mxkukomd_dg2u4": "Hit / Smashed",
+      "id_mxkukomd_cod79": "Effort / Battle",
+      "id_mxkukomd_lnqoq": "Illegal occupants / Trespassers",
+      "id_mxkukomd_npe6n": "Gaze / Glare",
+      "id_mxkukomd_8tshs": "Delicate / Emotional",
+      "id_mxkukomd_fgq9j": "Glisten / Sparkle",
+      "id_mxkukomd_nc65i": "Ruin / Wreck",
+      "id_mxkukomd_xvrf4": "Establish / Resolve",
+      "id_mxkukomd_ukev0": "Although / However",
+      "id_mxkukomd_np724": "Hard / Difficult",
+      "id_mxkukomd_0ls5s": "In the direction of / Toward",
+      "id_mxkukomd_t2783": "Resist / Endure",
+      "cur_v1": "Reasonably priced / Budget-friendly",
+      "cur_v2": "Conscious / Informed",
+      "cur_v3": "Handy / Practical",
+      "cur_v4": "Motivate / Inspire",
+      "cur_v5": "Enhance / Get better",
+      "cur_v6": "Visible / Evident",
+      "cur_v7": "Delay / Put off",
+      "cur_v8": "Ready / Eager",
+      "xl_2": "Across / Via",
+      "xl_3": "Rub / Scour",
+      "xl_5": "Attitude / Mentality",
+      "amp_v1": "Accomplish / Reach",
+      "amp_v2": "Timetable / Agenda",
+      "amp_v3": "Detailed / Exhaustive",
+      "amp_v4": "Perspective / Understanding",
+      "amp_v5": "Tough / Adaptable",
+      "xl_t2_2": "Cash machine / Cashpoint",
+      "xl_t2_3": "Lightheaded / Woozy",
+      "xl_t2_4": "Beneath / Below",
+      "xl_t2_5": "Cover / Pack",
+      "xl_t2_6": "Remaining food / Scraps",
+      "xl_t2_7": "Starting point / Path entrance",
+      "xl_t2_8": "Comfort / Reassurance",
+      "xl_t2_9": "Hurried / Pressed for time",
+      "xl_t2_10": "Hack / Clear one's throat",
+      "xl_t2_11": "Respiratory organ",
+      "xl_t2_12": "Slide / Skid",
+      "xl_t2_13": "Insensitive / Deadened",
+      "xl_t2_14": "Flash / Ember",
+      "xl_t2_15": "Inferno / Fierce fire",
+      "xl_t3_1": "Coworkers / Teammates",
+      "xl_t3_3": "Be owned by / Fit in"
+    };
+
+    INITIAL_VOCAB.forEach(item => {
+      if (!item.synonyms) {
+        item.synonyms = INITIAL_SYNONYMS[item.id] || "";
+      }
+    });
+
+    // =========================================================================
     // CONTENIDO INICIAL DE CONNECTING WORDS
     // =========================================================================
     const DEFAULT_CW_HTML = `
@@ -1546,6 +1885,54 @@
         </li>
       </ul>
     `;
+
+    // =========================================================================
+    // VERBOS IRREGULARES MÁS COMUNES (42 VERBOS)
+    // =========================================================================
+    const IRREGULAR_VERBS = [
+      { infinitive: "Be", past: "Was / Were", participle: "Been", spanish: "Ser / Estar" },
+      { infinitive: "Become", past: "Became", participle: "Become", spanish: "Convertirse en / Llegar a ser" },
+      { infinitive: "Begin", past: "Began", participle: "Begun", spanish: "Empezar / Comenzar" },
+      { infinitive: "Break", past: "Broke", participle: "Broken", spanish: "Romper" },
+      { infinitive: "Bring", past: "Brought", participle: "Brought", spanish: "Traer" },
+      { infinitive: "Build", past: "Built", participle: "Built", spanish: "Construir" },
+      { infinitive: "Buy", past: "Bought", participle: "Bought", spanish: "Comprar" },
+      { infinitive: "Catch", past: "Caught", participle: "Caught", spanish: "Atrapar / Coger" },
+      { infinitive: "Choose", past: "Chose", participle: "Chosen", spanish: "Elegir / Escoger" },
+      { infinitive: "Come", past: "Came", participle: "Come", spanish: "Venir" },
+      { infinitive: "Cost", past: "Cost", participle: "Cost", spanish: "Costar" },
+      { infinitive: "Do", past: "Did", participle: "Done", spanish: "Hacer" },
+      { infinitive: "Drink", past: "Drank", participle: "Drunk", spanish: "Beber" },
+      { infinitive: "Drive", past: "Drove", participle: "Driven", spanish: "Conducir" },
+      { infinitive: "Eat", past: "Ate", participle: "Eaten", spanish: "Comer" },
+      { infinitive: "Fall", past: "Fell", participle: "Fallen", spanish: "Caer" },
+      { infinitive: "Feel", past: "Felt", participle: "Felt", spanish: "Sentir" },
+      { infinitive: "Find", past: "Found", participle: "Found", spanish: "Encontrar" },
+      { infinitive: "Fly", past: "Flew", participle: "Flown", spanish: "Volar" },
+      { infinitive: "Forget", past: "Forgot", participle: "Forgotten", spanish: "Olvidar" },
+      { infinitive: "Get", past: "Got", participle: "Got / Gotten", spanish: "Conseguir / Obtener / Llegar" },
+      { infinitive: "Give", past: "Gave", participle: "Given", spanish: "Dar" },
+      { infinitive: "Go", past: "Went", participle: "Gone", spanish: "Ir" },
+      { infinitive: "Have", past: "Had", participle: "Had", spanish: "Tener / Haber" },
+      { infinitive: "Hear", past: "Heard", participle: "Heard", spanish: "Oír" },
+      { infinitive: "Keep", past: "Kept", participle: "Kept", spanish: "Mantener / Guardar" },
+      { infinitive: "Know", past: "Knew", participle: "Known", spanish: "Saber / Conocer" },
+      { infinitive: "Leave", past: "Left", participle: "Left", spanish: "Salir / Dejar / Irse" },
+      { infinitive: "Lose", past: "Lost", participle: "Lost", spanish: "Perder" },
+      { infinitive: "Make", past: "Made", participle: "Made", spanish: "Hacer / Fabricar" },
+      { infinitive: "Meet", past: "Met", participle: "Met", spanish: "Conocer / Quedar / Reunirse" },
+      { infinitive: "Pay", past: "Paid", participle: "Paid", spanish: "Pagar" },
+      { infinitive: "Put", past: "Put", participle: "Put", spanish: "Poner" },
+      { infinitive: "Read", past: "Read", participle: "Read", spanish: "Leer" },
+      { infinitive: "Run", past: "Ran", participle: "Run", spanish: "Correr" },
+      { infinitive: "Say", past: "Said", participle: "Said", spanish: "Decir" },
+      { infinitive: "See", past: "Saw", participle: "Seen", spanish: "Ver" },
+      { infinitive: "Speak", past: "Spoke", participle: "Spoken", spanish: "Hablar" },
+      { infinitive: "Take", past: "Took", participle: "Taken", spanish: "Tomar / Coger / Llevar" },
+      { infinitive: "Tell", past: "Told", participle: "Told", spanish: "Decir / Contar" },
+      { infinitive: "Think", past: "Thought", participle: "Thought", spanish: "Pensar" },
+      { infinitive: "Write", past: "Wrote", participle: "Written", spanish: "Escribir" }
+    ];
 
     // =========================================================================
     // LOS 44 SONIDOS DEL INGLÉS
@@ -2502,54 +2889,6 @@
     ];
 
     // =========================================================================
-    // VERBOS IRREGULARES MÁS COMUNES (42 ENTRADAS)
-    // =========================================================================
-    const IRREGULAR_VERBS = [
-      { infinitive: "Be", past: "Was / Were", participle: "Been", spanish: "Ser / Estar" },
-      { infinitive: "Become", past: "Became", participle: "Become", spanish: "Llegar a ser / Convertirse" },
-      { infinitive: "Begin", past: "Began", participle: "Begun", spanish: "Empezar / Comenzar" },
-      { infinitive: "Break", past: "Broke", participle: "Broken", spanish: "Romper" },
-      { infinitive: "Bring", past: "Brought", participle: "Brought", spanish: "Traer" },
-      { infinitive: "Build", past: "Built", participle: "Built", spanish: "Construir" },
-      { infinitive: "Buy", past: "Bought", participle: "Bought", spanish: "Comprar" },
-      { infinitive: "Catch", past: "Caught", participle: "Caught", spanish: "Atrapar / Coger" },
-      { infinitive: "Choose", past: "Chose", participle: "Chosen", spanish: "Elegir" },
-      { infinitive: "Come", past: "Came", participle: "Come", spanish: "Venir" },
-      { infinitive: "Do", past: "Did", participle: "Done", spanish: "Hacer" },
-      { infinitive: "Drink", past: "Drank", participle: "Drunk", spanish: "Beber" },
-      { infinitive: "Drive", past: "Drove", participle: "Driven", spanish: "Conducir" },
-      { infinitive: "Eat", past: "Ate", participle: "Eaten", spanish: "Comer" },
-      { infinitive: "Fall", past: "Fell", participle: "Fallen", spanish: "Caer" },
-      { infinitive: "Feel", past: "Felt", participle: "Felt", spanish: "Sentir" },
-      { infinitive: "Find", past: "Found", participle: "Found", spanish: "Encontrar" },
-      { infinitive: "Forget", past: "Forgot", participle: "Forgotten", spanish: "Olvidar" },
-      { infinitive: "Get", past: "Got", participle: "Got / Gotten", spanish: "Obtener / Conseguir" },
-      { infinitive: "Give", past: "Gave", participle: "Given", spanish: "Dar" },
-      { infinitive: "Go", past: "Went", participle: "Gone", spanish: "Ir" },
-      { infinitive: "Have", past: "Had", participle: "Had", spanish: "Tener / Haber" },
-      { infinitive: "Hear", past: "Heard", participle: "Heard", spanish: "Oír" },
-      { infinitive: "Keep", past: "Kept", participle: "Kept", spanish: "Guardar / Mantener" },
-      { infinitive: "Know", past: "Knew", participle: "Known", spanish: "Saber / Conocer" },
-      { infinitive: "Leave", past: "Left", participle: "Left", spanish: "Salir / Dejar" },
-      { infinitive: "Lose", past: "Lost", participle: "Lost", spanish: "Perder" },
-      { infinitive: "Make", past: "Made", participle: "Made", spanish: "Hacer / Fabricar" },
-      { infinitive: "Meet", past: "Met", participle: "Met", spanish: "Conocer / Quedar con" },
-      { infinitive: "Pay", past: "Paid", participle: "Paid", spanish: "Pagar" },
-      { infinitive: "Put", past: "Put", participle: "Put", spanish: "Poner" },
-      { infinitive: "Read", past: "Read", participle: "Read", spanish: "Leer" },
-      { infinitive: "Run", past: "Ran", participle: "Run", spanish: "Correr" },
-      { infinitive: "Say", past: "Said", participle: "Said", spanish: "Decir" },
-      { infinitive: "See", past: "Saw", participle: "Seen", spanish: "Ver" },
-      { infinitive: "Send", past: "Sent", participle: "Sent", spanish: "Enviar" },
-      { infinitive: "Sleep", past: "Slept", participle: "Slept", spanish: "Dormir" },
-      { infinitive: "Speak", past: "Spoke", participle: "Spoken", spanish: "Hablar" },
-      { infinitive: "Take", past: "Took", participle: "Taken", spanish: "Tomar / Llevar" },
-      { infinitive: "Think", past: "Thought", participle: "Thought", spanish: "Pensar" },
-      { infinitive: "Understand", past: "Understood", participle: "Understood", spanish: "Entender / Comprender" },
-      { infinitive: "Write", past: "Wrote", participle: "Written", spanish: "Escribir" }
-    ];
-
-    // =========================================================================
     // ESTADO DE LA APLICACIÓN
     // =========================================================================
     let vocabList = [];
@@ -2688,6 +3027,11 @@
       if (tabName === "table") {
         resetSort();
         renderVocabTable();
+      } else if (tabName === "themes") {
+        renderThemeFilters();
+        renderThemesContent();
+      } else if (tabName === "irregular") {
+        renderIrregularVerbs();
       }
     }
 
@@ -2749,19 +3093,29 @@
     // GESTIÓN DEL DICCIONARIO Y FILTROS
     // =========================================================================
     function mergeNewEntries(savedArray) {
+      const baseByEnglish = new Map();
+      INITIAL_VOCAB.forEach(base => {
+        baseByEnglish.set(normalizeKey(base.english), base);
+      });
+
       const map = new Map();
       savedArray.forEach(item => {
         if (!item || !item.english) return;
+        const normKey = normalizeKey(item.english);
+        const baseMatch = baseByEnglish.get(normKey);
+        const existingSyn = String(item.synonyms || "").trim();
+        const fallbackSyn = (baseMatch && baseMatch.synonyms) || INITIAL_SYNONYMS[item.id] || "";
         const cleanItem = {
           ...item,
           english: capitalizeFirst(item.english),
           spanish: capitalizeFirst(item.spanish),
+          synonyms: existingSyn || fallbackSyn,
           category: CATEGORY_META[item.category] ? item.category : "Vocabulary",
           level: inferLevel(item),
           learned: Boolean(item.learned),
           starred: Boolean(item.starred)
         };
-        map.set(normalizeKey(cleanItem.english), cleanItem);
+        map.set(normKey, cleanItem);
       });
 
       INITIAL_VOCAB.forEach(base => {
@@ -2770,7 +3124,9 @@
           map.set(key, {
             ...base,
             english: capitalizeFirst(base.english),
-            spanish: capitalizeFirst(base.spanish)
+            spanish: capitalizeFirst(base.spanish),
+            synonyms: base.synonyms || INITIAL_SYNONYMS[base.id] || "",
+            starred: false
           });
         }
       });
@@ -2794,7 +3150,9 @@
       vocabList = INITIAL_VOCAB.map(item => ({
         ...item,
         english: capitalizeFirst(item.english),
-        spanish: capitalizeFirst(item.spanish)
+        spanish: capitalizeFirst(item.spanish),
+        synonyms: item.synonyms || INITIAL_SYNONYMS[item.id] || "",
+        starred: false
       }));
       saveVocab();
     }
@@ -2934,7 +3292,7 @@
         if (currentStatus === "starred" && !item.starred) return false;
         if (hideLearned && item.learned) return false;
         if (q) {
-          const hay = `${item.english} ${item.spanish} ${item.category} ${item.notes || ""}`.toLowerCase();
+          const hay = `${item.english} ${item.spanish} ${item.synonyms || ""} ${item.category} ${item.notes || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -2942,9 +3300,9 @@
 
       filtered.sort((a, b) => {
         if (sortColumn === "starred") {
-          const fa = a.starred ? 0 : 1;
-          const fb = b.starred ? 0 : 1;
-          if (fa !== fb) return sortDirection === "asc" ? fa - fb : fb - fa;
+          const sa = a.starred ? 0 : 1;
+          const sb = b.starred ? 0 : 1;
+          if (sa !== sb) return sortDirection === "asc" ? sa - sb : sb - sa;
           return a.english.localeCompare(b.english, "en", { sensitivity: "base" });
         }
         if (sortColumn === "english") {
@@ -2989,6 +3347,14 @@
         const safeId = escapeHtml(item.id);
         const safeEn = escapeHtml(item.english);
         const safeEs = escapeHtml(item.spanish);
+        const rawSyn = String(item.synonyms || "").trim();
+        const safeSyn = escapeHtml(rawSyn);
+        const synHtml = rawSyn
+          ? `<div class="flex items-center gap-1.5 text-slate-700 text-xs sm:text-sm">
+              <button type="button" data-speak="${safeSyn.replace(/\s*\/\s*/g, ", ")}" data-rate="normal" class="vocab-speak-btn w-6 h-6 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white inline-flex items-center justify-center text-[11px] shrink-0 transition" title="Pronunciar sinónimos">🔊</button>
+              <span>${safeSyn}</span>
+            </div>`
+          : `<span class="text-slate-400 italic text-xs">—</span>`;
         const catMeta = CATEGORY_META[item.category] || { label: item.category, tooltip: "" };
         const lvl = inferLevel(item);
         const levelBadge = lvl === "Básico"
@@ -2998,12 +3364,15 @@
           ? `<button type="button" onclick="toggleLearned('${safeId}')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition">✓ Aprendida</button>`
           : `<button type="button" onclick="toggleLearned('${safeId}')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Pendiente</button>`;
         const starBtn = item.starred
-          ? `<button type="button" onclick="toggleStarred('${safeId}')" class="w-8 h-8 rounded-full bg-amber-100 text-amber-500 hover:bg-amber-200 inline-flex items-center justify-center text-base transition" title="Quitar de destacadas">⭐</button>`
-          : `<button type="button" onclick="toggleStarred('${safeId}')" class="w-8 h-8 rounded-full text-slate-300 hover:text-amber-400 hover:bg-amber-50 inline-flex items-center justify-center text-lg transition" title="Marcar como destacada">☆</button>`;
+          ? `<button type="button" onclick="toggleStarred('${safeId}')" class="w-8 h-8 rounded-full bg-amber-50 text-amber-500 hover:bg-amber-100 inline-flex items-center justify-center text-base transition" title="Quitar de destacadas">⭐</button>`
+          : `<button type="button" onclick="toggleStarred('${safeId}')" class="w-8 h-8 rounded-full text-slate-300 hover:text-amber-500 hover:bg-amber-50 inline-flex items-center justify-center text-base transition" title="Marcar como destacada">☆</button>`;
+        const rowBg = item.starred
+          ? "bg-amber-50/40"
+          : (item.learned ? "bg-emerald-50/20" : "");
 
         return `
-          <tr class="hover:bg-slate-50/80 transition ${item.starred ? "bg-amber-50/35" : (item.learned ? "bg-emerald-50/20" : "")}">
-            <td class="px-4 py-3 whitespace-nowrap text-center">${starBtn}</td>
+          <tr class="hover:bg-slate-50/80 transition ${rowBg}">
+            <td class="px-4 py-3 text-center whitespace-nowrap">${starBtn}</td>
             <td class="px-4 py-3 font-bold text-slate-900">
               <div class="flex items-center gap-1.5">
                 <button type="button" data-speak="${safeEn}" data-rate="normal" class="vocab-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar">🔊</button>
@@ -3011,6 +3380,7 @@
               </div>
             </td>
             <td class="px-4 py-3 text-slate-700 font-medium">${safeEs}</td>
+            <td class="px-4 py-3">${synHtml}</td>
             <td class="px-4 py-3 whitespace-nowrap">
               <span data-tooltip="${escapeHtml(catMeta.tooltip)}" class="cat-tooltip inline-block px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
                 ${escapeHtml(catMeta.label)}
@@ -3032,6 +3402,8 @@
           const safeId = escapeHtml(item.id);
           const safeEn = escapeHtml(item.english);
           const safeEs = escapeHtml(item.spanish);
+          const rawSyn = String(item.synonyms || "").trim();
+          const safeSyn = escapeHtml(rawSyn);
           const lvl = inferLevel(item);
           const levelBadge = lvl === "Básico"
             ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">Básico</span>`
@@ -3039,19 +3411,23 @@
           const statusBtn = item.learned
             ? `<button type="button" onclick="toggleLearned('${safeId}')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">✓ Aprendida</button>`
             : `<button type="button" onclick="toggleLearned('${safeId}')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Pendiente</button>`;
-          const starBtnMobile = item.starred
-            ? `<button type="button" onclick="toggleStarred('${safeId}')" class="w-9 h-9 rounded-full bg-amber-100 text-amber-500 inline-flex items-center justify-center text-base" title="Quitar de destacadas">⭐</button>`
-            : `<button type="button" onclick="toggleStarred('${safeId}')" class="w-9 h-9 rounded-full bg-slate-100 text-slate-400 inline-flex items-center justify-center text-lg" title="Marcar como destacada">☆</button>`;
+          const starBtn = item.starred
+            ? `<button type="button" onclick="toggleStarred('${safeId}')" class="w-9 h-9 rounded-full bg-amber-50 text-amber-500 inline-flex items-center justify-center text-base" title="Quitar de destacadas">⭐</button>`
+            : `<button type="button" onclick="toggleStarred('${safeId}')" class="w-9 h-9 rounded-full bg-slate-100 text-slate-400 inline-flex items-center justify-center text-base" title="Marcar como destacada">☆</button>`;
+          const cardBg = item.starred
+            ? "bg-amber-50/40"
+            : (item.learned ? "bg-emerald-50/20" : "bg-white");
 
           return `
-            <div class="p-4 space-y-2.5 ${item.starred ? "bg-amber-50/35" : (item.learned ? "bg-emerald-50/20" : "bg-white")}">
+            <div class="p-4 space-y-2.5 ${cardBg}">
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <p class="font-extrabold text-base text-slate-900">${safeEn}</p>
                   <p class="text-sm text-slate-600 font-medium">${safeEs}</p>
+                  ${rawSyn ? `<p class="text-xs text-indigo-700 mt-0.5"><span class="font-semibold text-slate-500">Sinónimos:</span> ${safeSyn}</p>` : ""}
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
-                  ${starBtnMobile}
+                  ${starBtn}
                   <button type="button" data-speak="${safeEn}" data-rate="normal" class="vocab-speak-btn w-9 h-9 rounded-full bg-blue-50 text-blue-600 inline-flex items-center justify-center text-sm" title="Pronunciar">🔊</button>
                 </div>
               </div>
@@ -3085,7 +3461,6 @@
       vocabList[idx].starred = !vocabList[idx].starred;
       saveVocab();
       renderVocabTable();
-      showToast(vocabList[idx].starred ? `"${vocabList[idx].english}" añadida a ⭐ Destacadas.` : `"${vocabList[idx].english}" quitada de destacadas.`);
     }
 
     function openEditModal(id) {
@@ -3094,6 +3469,7 @@
       document.getElementById("editId").value = item.id;
       document.getElementById("editEnglish").value = item.english;
       document.getElementById("editSpanish").value = item.spanish;
+      document.getElementById("editSynonyms").value = item.synonyms || "";
       document.getElementById("editCategory").value = item.category;
       document.getElementById("editLevel").value = inferLevel(item);
       document.getElementById("editNotes").value = item.notes || "";
@@ -3148,9 +3524,7 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY_IRREGULAR_STARRED);
         const parsed = raw ? JSON.parse(raw) : [];
-        if (Array.isArray(parsed)) {
-          irregularStarredSet = new Set(parsed.map(normalizeKey));
-        }
+        irregularStarredSet = new Set(Array.isArray(parsed) ? parsed : []);
       } catch (e) {
         irregularStarredSet = new Set();
       }
@@ -3162,16 +3536,13 @@
 
     function toggleIrregularStarred(infinitive) {
       const key = normalizeKey(infinitive);
-      if (!key) return;
-      const isNowStarred = !irregularStarredSet.has(key);
-      if (isNowStarred) {
-        irregularStarredSet.add(key);
-      } else {
+      if (irregularStarredSet.has(key)) {
         irregularStarredSet.delete(key);
+      } else {
+        irregularStarredSet.add(key);
       }
       saveIrregularStarred();
       renderIrregularVerbs();
-      showToast(isNowStarred ? `"${infinitive}" añadido a ⭐ Destacados.` : `"${infinitive}" quitado de destacados.`);
     }
 
     function toggleIrregularStarSort() {
@@ -3179,7 +3550,7 @@
       const icon = document.getElementById("irregularStarSortIcon");
       if (icon) {
         icon.textContent = irregularSortStarred ? "▲" : "⇅";
-        icon.className = irregularSortStarred ? "text-[11px] text-indigo-600 font-bold" : "text-[11px] text-slate-400";
+        icon.className = irregularSortStarred ? "text-[11px] text-amber-600 font-bold" : "text-[11px] text-slate-400";
       }
       renderIrregularVerbs();
     }
@@ -3187,7 +3558,7 @@
     function renderIrregularVerbs() {
       const tbody = document.getElementById("irregularTableBody");
       const emptyEl = document.getElementById("irregularEmptyState");
-      const badge = document.getElementById("irregularCountBadge");
+      const badgeEl = document.getElementById("irregularCountBadge");
       if (!tbody) return;
 
       const q = normalizeKey(irregularSearchQuery);
@@ -3207,8 +3578,8 @@
         });
       }
 
-      if (badge) {
-        badge.textContent = `${filtered.length} ${filtered.length === 1 ? "verbo" : "verbos"}`;
+      if (badgeEl) {
+        badgeEl.textContent = `${filtered.length} ${filtered.length === 1 ? "verbo" : "verbos"}`;
       }
 
       if (filtered.length === 0) {
@@ -3219,36 +3590,37 @@
       if (emptyEl) emptyEl.classList.add("hidden");
 
       tbody.innerHTML = filtered.map(v => {
-        const isStarred = irregularStarredSet.has(normalizeKey(v.infinitive));
         const safeInf = escapeHtml(v.infinitive);
-        const speakInf = escapeHtml(v.infinitive.replace(/\s*\/\s*/g, ", "));
-        const speakPast = escapeHtml(v.past.replace(/\s*\/\s*/g, ", "));
-        const speakPart = escapeHtml(v.participle.replace(/\s*\/\s*/g, ", "));
+        const safePast = escapeHtml(v.past);
+        const safePart = escapeHtml(v.participle);
+        const safeEs = escapeHtml(v.spanish);
+        const isStarred = irregularStarredSet.has(normalizeKey(v.infinitive));
         const starBtn = isStarred
-          ? `<button type="button" onclick="toggleIrregularStarred('${safeInf}')" class="w-8 h-8 rounded-full bg-amber-100 text-amber-500 hover:bg-amber-200 inline-flex items-center justify-center text-base transition" title="Quitar de destacados">⭐</button>`
-          : `<button type="button" onclick="toggleIrregularStarred('${safeInf}')" class="w-8 h-8 rounded-full text-slate-300 hover:text-amber-400 hover:bg-amber-50 inline-flex items-center justify-center text-lg transition" title="Marcar como destacado">☆</button>`;
+          ? `<button type="button" onclick="toggleIrregularStarred('${safeInf}')" class="w-8 h-8 rounded-full bg-amber-50 text-amber-500 hover:bg-amber-100 inline-flex items-center justify-center text-base transition" title="Quitar de destacados">⭐</button>`
+          : `<button type="button" onclick="toggleIrregularStarred('${safeInf}')" class="w-8 h-8 rounded-full text-slate-300 hover:text-amber-500 hover:bg-amber-50 inline-flex items-center justify-center text-base transition" title="Marcar como destacado">☆</button>`;
+
         return `
-          <tr class="hover:bg-slate-50/80 transition ${isStarred ? "bg-amber-50/35" : ""}">
-            <td class="px-4 py-3 whitespace-nowrap text-center">${starBtn}</td>
+          <tr class="hover:bg-slate-50/80 transition ${isStarred ? "bg-amber-50/40" : ""}">
+            <td class="px-4 py-3 text-center whitespace-nowrap">${starBtn}</td>
             <td class="px-4 py-3 font-bold text-slate-900 whitespace-nowrap">
               <div class="flex items-center gap-1.5">
-                <button type="button" data-speak="${speakInf}" class="irreg-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar infinitivo">🔊</button>
+                <button type="button" data-speak="${safeInf}" class="irreg-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar infinitivo">🔊</button>
                 <span>${safeInf}</span>
               </div>
             </td>
-            <td class="px-4 py-3 font-semibold text-indigo-700 whitespace-nowrap">
+            <td class="px-4 py-3 font-semibold text-indigo-800 whitespace-nowrap">
               <div class="flex items-center gap-1.5">
-                <button type="button" data-speak="${speakPast}" class="irreg-speak-btn w-7 h-7 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar pasado">🔊</button>
-                <span>${escapeHtml(v.past)}</span>
+                <button type="button" data-speak="${safePast.replace(/\s*\/\s*/g, ", ")}" class="irreg-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar pasado">🔊</button>
+                <span>${safePast}</span>
               </div>
             </td>
-            <td class="px-4 py-3 font-semibold text-violet-700 whitespace-nowrap">
+            <td class="px-4 py-3 font-semibold text-emerald-800 whitespace-nowrap">
               <div class="flex items-center gap-1.5">
-                <button type="button" data-speak="${speakPart}" class="irreg-speak-btn w-7 h-7 rounded-full bg-violet-50 text-violet-600 hover:bg-violet-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar participio">🔊</button>
-                <span>${escapeHtml(v.participle)}</span>
+                <button type="button" data-speak="${safePart.replace(/\s*\/\s*/g, ", ")}" class="irreg-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar participio">🔊</button>
+                <span>${safePart}</span>
               </div>
             </td>
-            <td class="px-4 py-3 text-slate-700 font-medium">${escapeHtml(v.spanish)}</td>
+            <td class="px-4 py-3 text-slate-700 font-medium">${safeEs}</td>
           </tr>
         `;
       }).join("");
@@ -3836,11 +4208,13 @@
               const keys = Object.keys(row);
               const enKey = keys.find(k => /^(english|ingl[eé]s|palabra|word|term)/i.test(k.trim())) || keys[0];
               const esKey = keys.find(k => /^(spanish|espa[nñ]ol|traducci[oó]n|meaning)/i.test(k.trim())) || keys[1];
-              const noteKey = keys.find(k => /^(notes|notas|ejemplo|example)/i.test(k.trim())) || keys[2];
+              const synKey = keys.find(k => /^(synonym|sin[oó]nimo)/i.test(k.trim()));
+              const noteKey = keys.find(k => /^(notes|notas|ejemplo|example)/i.test(k.trim())) || (synKey ? keys[3] : keys[2]);
               const lvlKey = keys.find(k => /^(level|nivel)/i.test(k.trim()));
 
               const enVal = capitalizeFirst(row[enKey]);
               const esVal = capitalizeFirst(row[esKey]);
+              const synVal = synKey ? String(row[synKey] || "").trim() : "";
               const noteVal = String(row[noteKey] || "").trim();
               const rawLvl = lvlKey ? String(row[lvlKey] || "").trim() : "";
               const lvlVal = /avanzado|advanced/i.test(rawLvl) ? "Avanzado" : "Básico";
@@ -3854,10 +4228,12 @@
                 id: generateId("xl"),
                 english: enVal,
                 spanish: esVal,
+                synonyms: synVal,
                 category: matchedCat,
                 level: lvlVal,
                 notes: noteVal,
-                learned: false
+                learned: false,
+                starred: false
               });
             });
           });
@@ -3887,85 +4263,75 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      URL.revokeObjectURL(url);
       showToast("Respaldo JSON descargado.");
     }
 
+    function triggerBlobDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
     function exportExcelFile() {
-      if (!vocabList.length) {
-        showToast("No hay entradas en el diccionario para exportar.");
-        return;
+      const dateStr = new Date().toISOString().slice(0, 10);
+      if (typeof XLSX !== "undefined") {
+        try {
+          const wb = XLSX.utils.book_new();
+          const grouped = {};
+          vocabList.forEach(item => {
+            const cat = item.category || "Vocabulary";
+            if (!grouped[cat]) grouped[cat] = [];
+            grouped[cat].push({
+              "Inglés": item.english,
+              "Español": item.spanish,
+              "Sinónimos": item.synonyms || "",
+              "Nivel": inferLevel(item),
+              "Estado": item.learned ? "Aprendida" : "Pendiente",
+              "Destacada": item.starred ? "Sí" : "No",
+              "Notas / Ejemplo": item.notes || ""
+            });
+          });
+
+          Object.keys(grouped).forEach(cat => {
+            const ws = XLSX.utils.json_to_sheet(grouped[cat]);
+            XLSX.utils.book_append_sheet(wb, ws, cat.slice(0, 31));
+          });
+
+          const wbout = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+          const blob = new Blob([wbout], {
+            type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          });
+          triggerBlobDownload(blob, `curso-ingles-diccionario-${dateStr}.xlsx`);
+          showToast("Archivo Excel (.xlsx) exportado.");
+          return;
+        } catch (err) {}
       }
 
-      const dateStr = new Date().toISOString().slice(0, 10);
-
-      // Si SheetJS no cargó (p. ej. sin conexión o bloqueo de CDN), exportamos CSV compatible con Excel
-      if (typeof XLSX === "undefined") {
-        const headers = ["Categoría", "Inglés", "Español", "Nivel", "Estado", "Destacada", "Notas / Ejemplo"];
-        const escapeCsv = val => `"${String(val ?? "").replace(/"/g, '""')}"`;
-        const rows = vocabList.map(item => [
+      // Respaldo automático en CSV compatible con Excel si la librería XLSX no estuviera disponible
+      const csvEscape = val => `"${String(val ?? "").replace(/"/g, '""')}"`;
+      const headers = ["Categoría", "Inglés", "Español", "Sinónimos", "Nivel", "Estado", "Destacada", "Notas / Ejemplo"];
+      const lines = [headers.map(csvEscape).join(";")];
+      vocabList.forEach(item => {
+        lines.push([
           item.category || "Vocabulary",
           item.english,
           item.spanish,
+          item.synonyms || "",
           inferLevel(item),
           item.learned ? "Aprendida" : "Pendiente",
           item.starred ? "Sí" : "No",
           item.notes || ""
-        ].map(escapeCsv).join(";"));
-
-        const csvContent = "\uFEFF" + [headers.map(escapeCsv).join(";"), ...rows].join("\r\n");
-        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `curso-ingles-diccionario-${dateStr}.csv`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast("Exportado como CSV compatible con Excel.");
-        return;
-      }
-
-      try {
-        const wb = XLSX.utils.book_new();
-        const grouped = {};
-        vocabList.forEach(item => {
-          const cat = item.category || "Vocabulary";
-          if (!grouped[cat]) grouped[cat] = [];
-          grouped[cat].push({
-            Inglés: item.english,
-            Español: item.spanish,
-            Nivel: inferLevel(item),
-            Estado: item.learned ? "Aprendida" : "Pendiente",
-            Destacada: item.starred ? "Sí" : "No",
-            "Notas / Ejemplo": item.notes || ""
-          });
-        });
-
-        Object.keys(grouped).sort((a, b) => a.localeCompare(b, "en")).forEach(cat => {
-          const safeSheetName = cat.replace(/[\\/?*[\]:]/g, " ").trim().slice(0, 31) || "Diccionario";
-          const ws = XLSX.utils.json_to_sheet(grouped[cat]);
-          XLSX.utils.book_append_sheet(wb, ws, safeSheetName);
-        });
-
-        const wbout = XLSX.write(wb, { bookType: "xlsx", type: "array" });
-        const blob = new Blob([wbout], {
-          type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-        });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `curso-ingles-diccionario-${dateStr}.xlsx`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast("Archivo Excel (.xlsx) exportado.");
-      } catch (err) {
-        console.error("Error al exportar a Excel:", err);
-        showToast("No se pudo generar el archivo Excel.");
-      }
+        ].map(csvEscape).join(";"));
+      });
+      const csvBlob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      triggerBlobDownload(csvBlob, `curso-ingles-diccionario-${dateStr}.csv`);
+      showToast("Archivo CSV compatible con Excel exportado.");
     }
 
     // =========================================================================
@@ -4160,6 +4526,7 @@
         if (idx !== -1) {
           vocabList[idx].english = capitalizeFirst(document.getElementById("editEnglish").value);
           vocabList[idx].spanish = capitalizeFirst(document.getElementById("editSpanish").value);
+          vocabList[idx].synonyms = document.getElementById("editSynonyms").value.trim();
           vocabList[idx].category = document.getElementById("editCategory").value;
           vocabList[idx].level = document.getElementById("editLevel").value;
           vocabList[idx].notes = document.getElementById("editNotes").value.trim();
@@ -4400,6 +4767,7 @@
         e.preventDefault();
         const en = capitalizeFirst(document.getElementById("addEnglish").value);
         const es = capitalizeFirst(document.getElementById("addSpanish").value);
+        const syn = document.getElementById("addSynonyms").value.trim();
         const cat = document.getElementById("addCategory").value;
         const lvl = document.getElementById("addLevel").value;
         const notes = document.getElementById("addNotes").value.trim();
@@ -4409,6 +4777,7 @@
           id: generateId("man"),
           english: en,
           spanish: es,
+          synonyms: syn,
           category: cat,
           level: lvl,
           notes,
