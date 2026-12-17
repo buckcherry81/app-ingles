@@ -916,9 +916,6 @@
               <button id="trSpeakTargetBtn" type="button" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-semibold hover:bg-blue-700 transition shadow-sm">
                 🔊 Oír
               </button>
-              <button id="trSpeakTargetSlowBtn" type="button" class="px-3 py-2 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold hover:bg-blue-100 transition">
-                🐢 Lento
-              </button>
               <button id="trCopyBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 transition">
                 📋 Copiar
               </button>
@@ -2871,7 +2868,6 @@
             ${explanation ? `<p class="text-slate-500">${escapeHtml(explanation)}</p>` : ""}
             <div class="flex items-center gap-1.5 text-slate-800 font-medium">
               <button type="button" data-speak="${safeEx}" data-rate="normal" class="vocab-speak-btn w-6 h-6 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-[11px] shrink-0 transition" title="Escuchar ejemplo">🔊</button>
-              <button type="button" data-speak="${safeEx}" data-rate="slow" class="vocab-speak-btn w-6 h-6 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white inline-flex items-center justify-center text-[11px] shrink-0 transition" title="Escuchar ejemplo lento">🐢</button>
               <span>${safeEx}</span>
             </div>
           </div>
@@ -2882,7 +2878,6 @@
       return `
         <div class="flex items-center gap-1.5 text-xs sm:text-sm text-slate-700">
           <button type="button" data-speak="${safeNote}" data-rate="normal" class="vocab-speak-btn w-6 h-6 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-[11px] shrink-0 transition" title="Escuchar ejemplo">🔊</button>
-          <button type="button" data-speak="${safeNote}" data-rate="slow" class="vocab-speak-btn w-6 h-6 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white inline-flex items-center justify-center text-[11px] shrink-0 transition" title="Escuchar ejemplo lento">🐢</button>
           <span>${safeNote}</span>
         </div>
       `;
@@ -3012,7 +3007,6 @@
             <td class="px-4 py-3 font-bold text-slate-900">
               <div class="flex items-center gap-1.5">
                 <button type="button" data-speak="${safeEn}" data-rate="normal" class="vocab-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar">🔊</button>
-                <button type="button" data-speak="${safeEn}" data-rate="slow" class="vocab-speak-btn w-7 h-7 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar lento">🐢</button>
                 <span>${safeEn}</span>
               </div>
             </td>
@@ -3059,7 +3053,6 @@
                 <div class="flex items-center gap-1 shrink-0">
                   ${starBtnMobile}
                   <button type="button" data-speak="${safeEn}" data-rate="normal" class="vocab-speak-btn w-9 h-9 rounded-full bg-blue-50 text-blue-600 inline-flex items-center justify-center text-sm" title="Pronunciar">🔊</button>
-                  <button type="button" data-speak="${safeEn}" data-rate="slow" class="vocab-speak-btn w-9 h-9 rounded-full bg-amber-50 text-amber-700 inline-flex items-center justify-center text-sm" title="Pronunciar lento">🐢</button>
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
@@ -3361,7 +3354,6 @@
                   </div>
                   <div class="inline-flex items-center gap-1 shrink-0">
                     <button type="button" data-speak="${safeEn}" data-rate="normal" class="theme-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs transition" title="Pronunciar">🔊</button>
-                    <button type="button" data-speak="${safeEn}" data-rate="slow" class="theme-speak-btn w-7 h-7 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white inline-flex items-center justify-center text-xs transition" title="Pronunciar lento">🐢</button>
                   </div>
                 </div>
               `;
@@ -3394,7 +3386,6 @@
                   </div>
                   <div class="inline-flex items-center gap-1.5 shrink-0">
                     <button type="button" data-speak="${safeEn}" data-rate="normal" class="theme-speak-btn px-2.5 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white text-xs font-semibold transition" title="Escuchar frase">🔊 Oír</button>
-                    <button type="button" data-speak="${safeEn}" data-rate="slow" class="theme-speak-btn px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white text-xs font-semibold transition" title="Escuchar lento">🐢</button>
                     <button type="button" data-copy="${safeEn}" class="theme-copy-btn px-2 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs font-semibold transition" title="Copiar frase">📋</button>
                   </div>
                 </div>
@@ -3546,7 +3537,6 @@
               </span>
               <div class="inline-flex items-center gap-1 shrink-0">
                 <button type="button" data-speak="${safeSentence}" data-rate="normal" class="sound-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs transition" title="Escuchar">🔊</button>
-                <button type="button" data-speak="${safeSentence}" data-rate="slow" class="sound-speak-btn w-7 h-7 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white inline-flex items-center justify-center text-xs transition" title="Escuchar lento">🐢</button>
               </div>
             </li>
           `;
@@ -3668,7 +3658,6 @@
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" onclick="speakText('${escapeHtml(item.english)}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-blue-700 hover:bg-blue-50">🔊 EN</button>
-            <button type="button" onclick="speakText('${escapeHtml(item.english)}', 0.65)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-amber-700 hover:bg-amber-50">🐢</button>
           </div>
         </div>
       `).join("");
@@ -3807,7 +3796,6 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="speakText('${escapeHtml(item.english)}')" class="px-2.5 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white text-xs font-semibold transition">🔊 Oír</button>
-              <button type="button" onclick="speakText('${escapeHtml(item.english)}', 0.65)" class="px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white text-xs font-semibold transition">🐢 Lento</button>
               <button type="button" onclick="speakSpanishText('${escapeHtml(item.spanish)}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold transition">🇪🇸 ES</button>
             </div>
             <button type="button" onclick="deleteSavedVoice('${escapeHtml(item.id)}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Eliminar">🗑️</button>
@@ -4346,13 +4334,6 @@
         const txt = document.getElementById("trOutputText")?.value.trim();
         if (!txt) return;
         if (trDirection === "es-en") speakText(txt);
-        else speakSpanishText(txt);
-      });
-
-      document.getElementById("trSpeakTargetSlowBtn")?.addEventListener("click", () => {
-        const txt = document.getElementById("trOutputText")?.value.trim();
-        if (!txt) return;
-        if (trDirection === "es-en") speakText(txt, 0.65);
         else speakSpanishText(txt);
       });
 
