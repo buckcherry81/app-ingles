@@ -247,29 +247,29 @@
       <!-- PESTAÑAS DE NAVEGACIÓN -->
       <nav class="mt-3 flex items-center gap-1 overflow-x-auto pb-1" aria-label="Secciones principales">
         <button data-tab="guide" type="button" class="tab-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1 bg-indigo-600 text-white shadow-sm">
-          Guía del curso
+          <span>📘</span> Guía del curso
         </button>
         <button data-tab="table" type="button" class="tab-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1 bg-slate-100 text-slate-700 hover:bg-slate-200">
-          Diccionario
+          <span>📖</span> Diccionario
         </button>
         <button data-tab="themes" type="button" class="tab-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1 bg-slate-100 text-slate-700 hover:bg-slate-200">
-          Contenidos temáticos
+          <span>🧭</span> Contenidos temáticos
         </button>
         <button data-tab="connecting" type="button" class="tab-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1 bg-slate-100 text-slate-700 hover:bg-slate-200">
-          Connecting Words
+          <span>🗣️</span> Connecting Words
         </button>
         <button data-tab="sounds" type="button" class="tab-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1 bg-slate-100 text-slate-700 hover:bg-slate-200">
-          Los 44 sonidos del inglés
+          <span>🔊</span> Los 44 sonidos del inglés
         </button>
         <button data-tab="translator" type="button" class="tab-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1 bg-slate-100 text-slate-700 hover:bg-slate-200">
-          Traductor de voz
+          <span>🎙️</span> Traductor de voz
         </button>
         <button data-tab="saved-translations" type="button" class="tab-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1 bg-slate-100 text-slate-700 hover:bg-slate-200">
-          Mis traducciones de voz
+          <span>🗂️</span> Mis traducciones de voz
           <span id="savedVoiceCountBadge" class="hidden ml-0.5 px-1.5 py-0 rounded-full text-[9px] font-bold bg-indigo-100 text-indigo-700">0</span>
         </button>
         <button data-tab="manage" type="button" class="tab-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1 bg-slate-100 text-slate-700 hover:bg-slate-200">
-          Importar Excel y Gestión
+          <span>📊</span> Importar Excel y Gestión
         </button>
       </nav>
     </div>
@@ -560,10 +560,11 @@
           </div>
 
           <!-- Filtro de estado -->
-          <div class="inline-flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200 self-start md:self-auto" role="group" aria-label="Filtrar por estado">
+          <div class="inline-flex flex-wrap items-center bg-slate-100 rounded-xl p-1 border border-slate-200 self-start md:self-auto" role="group" aria-label="Filtrar por estado">
             <button data-status="all" type="button" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition">Todas</button>
             <button data-status="pending" type="button" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Pendientes</button>
             <button data-status="learned" type="button" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Aprendidas</button>
+            <button data-status="starred" type="button" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">⭐ Destacadas</button>
           </div>
         </div>
 
@@ -597,6 +598,7 @@
               <option value="english-desc">Inglés (Z–A)</option>
               <option value="learned-asc">Aprendidas primero</option>
               <option value="learned-desc">Pendientes primero</option>
+              <option value="starred-asc">⭐ Destacadas primero</option>
               <option value="level-asc">Básico primero</option>
               <option value="level-desc">Avanzado primero</option>
             </select>
@@ -615,6 +617,12 @@
           <table class="min-w-full divide-y divide-slate-200 text-sm">
             <thead class="bg-slate-50 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
               <tr>
+                <th class="px-4 py-3 whitespace-nowrap">
+                  <button type="button" onclick="handleSort('starred')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-amber-600 transition" title="Ordenar por destacadas (⭐)">
+                    <span>⭐</span>
+                    <span id="sortIcon-starred" class="text-[11px] text-slate-400">⇅</span>
+                  </button>
+                </th>
                 <th class="px-4 py-3 whitespace-nowrap">
                   <button type="button" onclick="handleSort('english')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-indigo-700 transition" title="Ordenar alfabéticamente (A-Z / Z-A)">
                     <span>Inglés</span>
@@ -2647,7 +2655,8 @@
           spanish: capitalizeFirst(item.spanish),
           category: CATEGORY_META[item.category] ? item.category : "Vocabulary",
           level: inferLevel(item),
-          learned: Boolean(item.learned)
+          learned: Boolean(item.learned),
+          starred: Boolean(item.starred)
         };
         map.set(normalizeKey(cleanItem.english), cleanItem);
       });
@@ -2774,7 +2783,7 @@
     }
 
     function updateSortIcons() {
-      ["english", "category", "level", "learned"].forEach(col => {
+      ["starred", "english", "category", "level", "learned"].forEach(col => {
         const icon = document.getElementById(`sortIcon-${col}`);
         if (!icon) return;
         if (sortColumn === col) {
@@ -2821,6 +2830,7 @@
         if (currentLevel !== "all" && lvl !== currentLevel) return false;
         if (currentStatus === "pending" && item.learned) return false;
         if (currentStatus === "learned" && !item.learned) return false;
+        if (currentStatus === "starred" && !item.starred) return false;
         if (hideLearned && item.learned) return false;
         if (q) {
           const hay = `${item.english} ${item.spanish} ${item.category} ${item.notes || ""}`.toLowerCase();
@@ -2830,6 +2840,12 @@
       });
 
       filtered.sort((a, b) => {
+        if (sortColumn === "starred") {
+          const fa = a.starred ? 0 : 1;
+          const fb = b.starred ? 0 : 1;
+          if (fa !== fb) return sortDirection === "asc" ? fa - fb : fb - fa;
+          return a.english.localeCompare(b.english, "en", { sensitivity: "base" });
+        }
         if (sortColumn === "english") {
           const cmp = a.english.localeCompare(b.english, "en", { sensitivity: "base" });
           return sortDirection === "asc" ? cmp : -cmp;
@@ -2880,9 +2896,13 @@
         const statusBtn = item.learned
           ? `<button type="button" onclick="toggleLearned('${safeId}')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition">✓ Aprendida</button>`
           : `<button type="button" onclick="toggleLearned('${safeId}')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Pendiente</button>`;
+        const starBtn = item.starred
+          ? `<button type="button" onclick="toggleStarred('${safeId}')" class="w-8 h-8 rounded-full bg-amber-100 text-amber-500 hover:bg-amber-200 inline-flex items-center justify-center text-base transition" title="Quitar de destacadas">⭐</button>`
+          : `<button type="button" onclick="toggleStarred('${safeId}')" class="w-8 h-8 rounded-full text-slate-300 hover:text-amber-400 hover:bg-amber-50 inline-flex items-center justify-center text-lg transition" title="Marcar como destacada">☆</button>`;
 
         return `
-          <tr class="hover:bg-slate-50/80 transition ${item.learned ? "bg-emerald-50/20" : ""}">
+          <tr class="hover:bg-slate-50/80 transition ${item.starred ? "bg-amber-50/35" : (item.learned ? "bg-emerald-50/20" : "")}">
+            <td class="px-4 py-3 whitespace-nowrap text-center">${starBtn}</td>
             <td class="px-4 py-3 font-bold text-slate-900">
               <div class="flex items-center gap-1.5">
                 <button type="button" data-speak="${safeEn}" data-rate="normal" class="vocab-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar">🔊</button>
@@ -2919,15 +2939,19 @@
           const statusBtn = item.learned
             ? `<button type="button" onclick="toggleLearned('${safeId}')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">✓ Aprendida</button>`
             : `<button type="button" onclick="toggleLearned('${safeId}')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Pendiente</button>`;
+          const starBtnMobile = item.starred
+            ? `<button type="button" onclick="toggleStarred('${safeId}')" class="w-9 h-9 rounded-full bg-amber-100 text-amber-500 inline-flex items-center justify-center text-base" title="Quitar de destacadas">⭐</button>`
+            : `<button type="button" onclick="toggleStarred('${safeId}')" class="w-9 h-9 rounded-full bg-slate-100 text-slate-400 inline-flex items-center justify-center text-lg" title="Marcar como destacada">☆</button>`;
 
           return `
-            <div class="p-4 space-y-2.5 ${item.learned ? "bg-emerald-50/20" : "bg-white"}">
+            <div class="p-4 space-y-2.5 ${item.starred ? "bg-amber-50/35" : (item.learned ? "bg-emerald-50/20" : "bg-white")}">
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <p class="font-extrabold text-base text-slate-900">${safeEn}</p>
                   <p class="text-sm text-slate-600 font-medium">${safeEs}</p>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
+                  ${starBtnMobile}
                   <button type="button" data-speak="${safeEn}" data-rate="normal" class="vocab-speak-btn w-9 h-9 rounded-full bg-blue-50 text-blue-600 inline-flex items-center justify-center text-sm" title="Pronunciar">🔊</button>
                   <button type="button" data-speak="${safeEn}" data-rate="slow" class="vocab-speak-btn w-9 h-9 rounded-full bg-amber-50 text-amber-700 inline-flex items-center justify-center text-sm" title="Pronunciar lento">🐢</button>
                 </div>
@@ -2954,6 +2978,15 @@
       vocabList[idx].learned = !vocabList[idx].learned;
       saveVocab();
       renderVocabTable();
+    }
+
+    function toggleStarred(id) {
+      const idx = vocabList.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      vocabList[idx].starred = !vocabList[idx].starred;
+      saveVocab();
+      renderVocabTable();
+      showToast(vocabList[idx].starred ? `"${vocabList[idx].english}" añadida a ⭐ Destacadas.` : `"${vocabList[idx].english}" quitada de destacadas.`);
     }
 
     function openEditModal(id) {
@@ -4210,6 +4243,7 @@
     window.switchTab = switchTab;
     window.handleSort = handleSort;
     window.toggleLearned = toggleLearned;
+    window.toggleStarred = toggleStarred;
     window.openEditModal = openEditModal;
     window.deleteEntry = deleteEntry;
     window.speakText = speakText;
