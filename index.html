@@ -255,6 +255,9 @@
         <button data-tab="themes" type="button" class="tab-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1 bg-slate-100 text-slate-700 hover:bg-slate-200">
           <span>🧭</span> Contenidos temáticos
         </button>
+        <button data-tab="irregular" type="button" class="tab-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1 bg-slate-100 text-slate-700 hover:bg-slate-200">
+          <span>⚡</span> Irregular Verbs
+        </button>
         <button data-tab="connecting" type="button" class="tab-btn px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold whitespace-nowrap transition flex items-center gap-1 bg-slate-100 text-slate-700 hover:bg-slate-200">
           <span>🗣️</span> Connecting Words
         </button>
@@ -305,6 +308,9 @@
           </button>
           <button type="button" onclick="switchTab('themes')" class="px-4 py-2 rounded-xl bg-white/15 text-white border border-white/25 font-semibold text-sm hover:bg-white/25 transition">
             Ir a Contenidos temáticos
+          </button>
+          <button type="button" onclick="switchTab('irregular')" class="px-4 py-2 rounded-xl bg-white/15 text-white border border-white/25 font-semibold text-sm hover:bg-white/25 transition">
+            Ir a Irregular Verbs
           </button>
           <button type="button" onclick="switchTab('connecting')" class="px-4 py-2 rounded-xl bg-white/15 text-white border border-white/25 font-semibold text-sm hover:bg-white/25 transition">
             Ir a Connecting Words
@@ -720,37 +726,74 @@
     </section>
 
     <!-- =========================================================
+         PESTAÑA 2C: IRREGULAR VERBS
+         ========================================================= -->
+    <section id="tab-irregular" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Irregular Verbs</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Los verbos irregulares más comunes del inglés con su infinitivo (presente), pasado, participio y traducción al español.</p>
+          </div>
+          <span id="irregularCountBadge" class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200/80 px-3 py-1.5 rounded-xl self-start md:self-auto whitespace-nowrap">42 verbos</span>
+        </div>
+
+        <!-- Buscador y filtro de destacados de verbos irregulares -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input id="irregularSearchInput" type="text" placeholder="Buscar verbo en inglés (infinitivo, pasado, participio) o en español..." class="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+            <button id="clearIrregularSearchBtn" type="button" title="Borrar búsqueda" aria-label="Borrar búsqueda" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200 inline-flex items-center justify-center text-xs font-bold transition">✕</button>
+          </div>
+
+          <div class="inline-flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200 self-start sm:self-auto" role="group" aria-label="Filtrar verbos irregulares">
+            <button data-irregular-filter="all" type="button" class="irregular-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition">Todos</button>
+            <button data-irregular-filter="starred" type="button" class="irregular-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">⭐ Destacados</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla de verbos irregulares -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
+              <tr>
+                <th class="px-4 py-3 whitespace-nowrap text-center w-16">
+                  <button type="button" onclick="toggleIrregularStarSort()" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-amber-600 transition" title="Ordenar por destacados (⭐)">
+                    <span>⭐</span>
+                    <span id="irregularStarSortIcon" class="text-[11px] text-slate-400">⇅</span>
+                  </button>
+                </th>
+                <th class="px-4 py-3 whitespace-nowrap">Infinitivo (Presente)</th>
+                <th class="px-4 py-3 whitespace-nowrap">Pasado</th>
+                <th class="px-4 py-3 whitespace-nowrap">Participio</th>
+                <th class="px-4 py-3 whitespace-nowrap">Español (Presente)</th>
+              </tr>
+            </thead>
+            <tbody id="irregularTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+        <div id="irregularEmptyState" class="hidden py-10 px-4 text-center text-slate-500 text-sm">
+          No se encontraron verbos irregulares con esa búsqueda.
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
          PESTAÑA 3: CONNECTING WORDS
          ========================================================= -->
     <section id="tab-connecting" class="tab-panel hidden space-y-4">
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div>
-            <h2 class="text-xl font-extrabold text-slate-900">Connecting Words</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Conexiones, reducciones y fusiones del inglés hablado real. Haz clic en los altavoces para comparar o edita tus propios apuntes.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="cwSaveStatus" class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">Guardado</span>
-            <button id="cwSpeakSelectionBtn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition shadow-sm">
-              🔊 Pronunciar selección
-            </button>
-            <button id="cwResetBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 transition">
-              ↺ Restaurar original
-            </button>
-          </div>
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Connecting Words</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Conexiones, reducciones y fusiones del inglés hablado real. Haz clic en los altavoces para comparar la pronunciación formal y nativa.</p>
         </div>
 
-        <!-- Barra de formato -->
-        <div class="flex flex-wrap items-center gap-1.5 p-2 bg-slate-50 border border-slate-200 rounded-xl">
-          <button type="button" onclick="formatCW('bold')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200 hover:bg-slate-100" title="Negrita">B</button>
-          <button type="button" onclick="formatCW('italic')" class="px-2.5 py-1 rounded-lg text-xs italic bg-white border border-slate-200 hover:bg-slate-100" title="Cursiva">I</button>
-          <button type="button" onclick="formatCW('insertUnorderedList')" class="px-2.5 py-1 rounded-lg text-xs bg-white border border-slate-200 hover:bg-slate-100" title="Lista">• Lista</button>
-          <button type="button" onclick="formatCW('formatBlock', 'H3')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100" title="Subtítulo">H3</button>
-          <button type="button" onclick="formatCW('formatBlock', 'P')" class="px-2.5 py-1 rounded-lg text-xs bg-white border border-slate-200 hover:bg-slate-100" title="Párrafo">Párrafo</button>
-        </div>
-
-        <!-- Editor editable -->
-        <div id="connectingEditor" contenteditable="true" class="min-h-[420px] p-4 sm:p-6 rounded-xl border border-slate-200 bg-white text-sm sm:text-base text-slate-700 focus:ring-2 focus:ring-indigo-500"></div>
+        <!-- Contenido de Connecting Words -->
+        <div id="connectingEditor" class="min-h-[420px] p-4 sm:p-6 rounded-xl border border-slate-200 bg-white text-sm sm:text-base text-slate-700"></div>
       </div>
     </section>
 
@@ -1092,6 +1135,7 @@
     const STORAGE_KEY_VOICE = "curso_ingles_selected_voice";
     const STORAGE_KEY_SAVED_VOICE = "curso_ingles_saved_voice_v1";
     const STORAGE_KEY_WEB_VIEW = "curso_ingles_force_web_view_v1";
+    const STORAGE_KEY_IRREGULAR_STARRED = "curso_ingles_irregular_starred_v1";
 
     const CATEGORY_META = {
       "Collocations": { label: "Collocations", tooltip: "Combinaciones naturales de palabras" },
@@ -1319,6 +1363,7 @@
       { id: "amp_l3", english: "In other words", spanish: "En otras palabras / Es decir", category: "Linking Words", level: "Básico", notes: "He is very thrifty; in other words, he hates wasting money.", learned: false },
       { id: "amp_l4", english: "Regardless of", spanish: "Independientemente de / Sin importar", category: "Linking Words", level: "Avanzado", notes: "Everyone is welcome to join, regardless of their level.", learned: false },
       { id: "amp_l5", english: "On the contrary", spanish: "Al contrario / Por el contrario", category: "Linking Words", level: "Avanzado", notes: "I don't dislike the city; on the contrary, I love living here.", learned: false },
+      { id: "xl_t3_2", english: "Also", spanish: "También", category: "Linking Words", level: "Básico", notes: "She speaks English and she also speaks French.", learned: false },
 
       // --- PHRASAL VERBS ---
       { id: "p1", english: "Give up", spanish: "Rendirse / Dejar (un hábito)", category: "Phrasal Verbs", level: "Básico", notes: "Never give up on your goals.", learned: false },
@@ -1431,7 +1476,9 @@
       { id: "xl_t2_12", english: "Slip", spanish: "Resbalar / Deslizarse", category: "Vocabulary", level: "Básico", notes: "The glass slipped out of John's hand.", learned: false },
       { id: "xl_t2_13", english: "Numb", spanish: "Entumecido / Dormido (sin sensibilidad)", category: "Vocabulary", level: "Avanzado", notes: "When Kate woke up, her arm was completely numb because she had been lying on it.", learned: false },
       { id: "xl_t2_14", english: "Spark", spanish: "Chispa", category: "Vocabulary", level: "Avanzado", notes: "The blaze was started by a spark from the fire.", learned: false },
-      { id: "xl_t2_15", english: "Blaze", spanish: "Llamarada / Incendio / Fuego intenso", category: "Vocabulary", level: "Avanzado", notes: "Three fire engines were called to tackle the blaze at the factory.", learned: false }
+      { id: "xl_t2_15", english: "Blaze", spanish: "Llamarada / Incendio / Fuego intenso", category: "Vocabulary", level: "Avanzado", notes: "Three fire engines were called to tackle the blaze at the factory.", learned: false },
+      { id: "xl_t3_1", english: "Colleagues", spanish: "Colegas", category: "Vocabulary", level: "Básico", notes: "I get along really well with my colleagues at the office.", learned: false },
+      { id: "xl_t3_3", english: "Belong", spanish: "Pertenecer", category: "Vocabulary", level: "Básico", notes: "This book belongs to my sister.", learned: false }
     ];
 
     // =========================================================================
@@ -2458,6 +2505,54 @@
     ];
 
     // =========================================================================
+    // VERBOS IRREGULARES MÁS COMUNES (42 ENTRADAS)
+    // =========================================================================
+    const IRREGULAR_VERBS = [
+      { infinitive: "Be", past: "Was / Were", participle: "Been", spanish: "Ser / Estar" },
+      { infinitive: "Become", past: "Became", participle: "Become", spanish: "Llegar a ser / Convertirse" },
+      { infinitive: "Begin", past: "Began", participle: "Begun", spanish: "Empezar / Comenzar" },
+      { infinitive: "Break", past: "Broke", participle: "Broken", spanish: "Romper" },
+      { infinitive: "Bring", past: "Brought", participle: "Brought", spanish: "Traer" },
+      { infinitive: "Build", past: "Built", participle: "Built", spanish: "Construir" },
+      { infinitive: "Buy", past: "Bought", participle: "Bought", spanish: "Comprar" },
+      { infinitive: "Catch", past: "Caught", participle: "Caught", spanish: "Atrapar / Coger" },
+      { infinitive: "Choose", past: "Chose", participle: "Chosen", spanish: "Elegir" },
+      { infinitive: "Come", past: "Came", participle: "Come", spanish: "Venir" },
+      { infinitive: "Do", past: "Did", participle: "Done", spanish: "Hacer" },
+      { infinitive: "Drink", past: "Drank", participle: "Drunk", spanish: "Beber" },
+      { infinitive: "Drive", past: "Drove", participle: "Driven", spanish: "Conducir" },
+      { infinitive: "Eat", past: "Ate", participle: "Eaten", spanish: "Comer" },
+      { infinitive: "Fall", past: "Fell", participle: "Fallen", spanish: "Caer" },
+      { infinitive: "Feel", past: "Felt", participle: "Felt", spanish: "Sentir" },
+      { infinitive: "Find", past: "Found", participle: "Found", spanish: "Encontrar" },
+      { infinitive: "Forget", past: "Forgot", participle: "Forgotten", spanish: "Olvidar" },
+      { infinitive: "Get", past: "Got", participle: "Got / Gotten", spanish: "Obtener / Conseguir" },
+      { infinitive: "Give", past: "Gave", participle: "Given", spanish: "Dar" },
+      { infinitive: "Go", past: "Went", participle: "Gone", spanish: "Ir" },
+      { infinitive: "Have", past: "Had", participle: "Had", spanish: "Tener / Haber" },
+      { infinitive: "Hear", past: "Heard", participle: "Heard", spanish: "Oír" },
+      { infinitive: "Keep", past: "Kept", participle: "Kept", spanish: "Guardar / Mantener" },
+      { infinitive: "Know", past: "Knew", participle: "Known", spanish: "Saber / Conocer" },
+      { infinitive: "Leave", past: "Left", participle: "Left", spanish: "Salir / Dejar" },
+      { infinitive: "Lose", past: "Lost", participle: "Lost", spanish: "Perder" },
+      { infinitive: "Make", past: "Made", participle: "Made", spanish: "Hacer / Fabricar" },
+      { infinitive: "Meet", past: "Met", participle: "Met", spanish: "Conocer / Quedar con" },
+      { infinitive: "Pay", past: "Paid", participle: "Paid", spanish: "Pagar" },
+      { infinitive: "Put", past: "Put", participle: "Put", spanish: "Poner" },
+      { infinitive: "Read", past: "Read", participle: "Read", spanish: "Leer" },
+      { infinitive: "Run", past: "Ran", participle: "Run", spanish: "Correr" },
+      { infinitive: "Say", past: "Said", participle: "Said", spanish: "Decir" },
+      { infinitive: "See", past: "Saw", participle: "Seen", spanish: "Ver" },
+      { infinitive: "Send", past: "Sent", participle: "Sent", spanish: "Enviar" },
+      { infinitive: "Sleep", past: "Slept", participle: "Slept", spanish: "Dormir" },
+      { infinitive: "Speak", past: "Spoke", participle: "Spoken", spanish: "Hablar" },
+      { infinitive: "Take", past: "Took", participle: "Taken", spanish: "Tomar / Llevar" },
+      { infinitive: "Think", past: "Thought", participle: "Thought", spanish: "Pensar" },
+      { infinitive: "Understand", past: "Understood", participle: "Understood", spanish: "Entender / Comprender" },
+      { infinitive: "Write", past: "Wrote", participle: "Written", spanish: "Escribir" }
+    ];
+
+    // =========================================================================
     // ESTADO DE LA APLICACIÓN
     // =========================================================================
     let vocabList = [];
@@ -2483,6 +2578,11 @@
     let themeTypeFilter = "all";
     let themeLevelFilter = "all";
     let themeSearchQuery = "";
+
+    let irregularSearchQuery = "";
+    let irregularFilterMode = "all";
+    let irregularSortStarred = false;
+    let irregularStarredSet = new Set();
 
     let savedVoiceSearchQuery = "";
 
@@ -3039,16 +3139,120 @@
     function loadConnectingWords() {
       const editor = document.getElementById("connectingEditor");
       if (!editor) return;
-      const saved = localStorage.getItem(STORAGE_KEY_CW);
-      editor.innerHTML = saved && saved.trim() ? saved : DEFAULT_CW_HTML;
+      editor.innerHTML = DEFAULT_CW_HTML;
     }
 
-    function formatCW(command, value = null) {
-      document.execCommand(command, false, value);
-      const editor = document.getElementById("connectingEditor");
-      if (editor) {
-        localStorage.setItem(STORAGE_KEY_CW, editor.innerHTML);
+    // =========================================================================
+    // IRREGULAR VERBS
+    // =========================================================================
+    function loadIrregularStarred() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_IRREGULAR_STARRED);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed)) {
+          irregularStarredSet = new Set(parsed.map(normalizeKey));
+        }
+      } catch (e) {
+        irregularStarredSet = new Set();
       }
+    }
+
+    function saveIrregularStarred() {
+      localStorage.setItem(STORAGE_KEY_IRREGULAR_STARRED, JSON.stringify(Array.from(irregularStarredSet)));
+    }
+
+    function toggleIrregularStarred(infinitive) {
+      const key = normalizeKey(infinitive);
+      if (!key) return;
+      const isNowStarred = !irregularStarredSet.has(key);
+      if (isNowStarred) {
+        irregularStarredSet.add(key);
+      } else {
+        irregularStarredSet.delete(key);
+      }
+      saveIrregularStarred();
+      renderIrregularVerbs();
+      showToast(isNowStarred ? `"${infinitive}" añadido a ⭐ Destacados.` : `"${infinitive}" quitado de destacados.`);
+    }
+
+    function toggleIrregularStarSort() {
+      irregularSortStarred = !irregularSortStarred;
+      const icon = document.getElementById("irregularStarSortIcon");
+      if (icon) {
+        icon.textContent = irregularSortStarred ? "▲" : "⇅";
+        icon.className = irregularSortStarred ? "text-[11px] text-indigo-600 font-bold" : "text-[11px] text-slate-400";
+      }
+      renderIrregularVerbs();
+    }
+
+    function renderIrregularVerbs() {
+      const tbody = document.getElementById("irregularTableBody");
+      const emptyEl = document.getElementById("irregularEmptyState");
+      const badge = document.getElementById("irregularCountBadge");
+      if (!tbody) return;
+
+      const q = normalizeKey(irregularSearchQuery);
+      let filtered = IRREGULAR_VERBS.filter(v => {
+        const isStarred = irregularStarredSet.has(normalizeKey(v.infinitive));
+        if (irregularFilterMode === "starred" && !isStarred) return false;
+        if (!q) return true;
+        return `${v.infinitive} ${v.past} ${v.participle} ${v.spanish}`.toLowerCase().includes(q);
+      });
+
+      if (irregularSortStarred) {
+        filtered = [...filtered].sort((a, b) => {
+          const sa = irregularStarredSet.has(normalizeKey(a.infinitive)) ? 0 : 1;
+          const sb = irregularStarredSet.has(normalizeKey(b.infinitive)) ? 0 : 1;
+          if (sa !== sb) return sa - sb;
+          return a.infinitive.localeCompare(b.infinitive, "en", { sensitivity: "base" });
+        });
+      }
+
+      if (badge) {
+        badge.textContent = `${filtered.length} ${filtered.length === 1 ? "verbo" : "verbos"}`;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = "";
+        if (emptyEl) emptyEl.classList.remove("hidden");
+        return;
+      }
+      if (emptyEl) emptyEl.classList.add("hidden");
+
+      tbody.innerHTML = filtered.map(v => {
+        const isStarred = irregularStarredSet.has(normalizeKey(v.infinitive));
+        const safeInf = escapeHtml(v.infinitive);
+        const speakInf = escapeHtml(v.infinitive.replace(/\s*\/\s*/g, ", "));
+        const speakPast = escapeHtml(v.past.replace(/\s*\/\s*/g, ", "));
+        const speakPart = escapeHtml(v.participle.replace(/\s*\/\s*/g, ", "));
+        const starBtn = isStarred
+          ? `<button type="button" onclick="toggleIrregularStarred('${safeInf}')" class="w-8 h-8 rounded-full bg-amber-100 text-amber-500 hover:bg-amber-200 inline-flex items-center justify-center text-base transition" title="Quitar de destacados">⭐</button>`
+          : `<button type="button" onclick="toggleIrregularStarred('${safeInf}')" class="w-8 h-8 rounded-full text-slate-300 hover:text-amber-400 hover:bg-amber-50 inline-flex items-center justify-center text-lg transition" title="Marcar como destacado">☆</button>`;
+        return `
+          <tr class="hover:bg-slate-50/80 transition ${isStarred ? "bg-amber-50/35" : ""}">
+            <td class="px-4 py-3 whitespace-nowrap text-center">${starBtn}</td>
+            <td class="px-4 py-3 font-bold text-slate-900 whitespace-nowrap">
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-speak="${speakInf}" class="irreg-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar infinitivo">🔊</button>
+                <span>${safeInf}</span>
+              </div>
+            </td>
+            <td class="px-4 py-3 font-semibold text-indigo-700 whitespace-nowrap">
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-speak="${speakPast}" class="irreg-speak-btn w-7 h-7 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar pasado">🔊</button>
+                <span>${escapeHtml(v.past)}</span>
+              </div>
+            </td>
+            <td class="px-4 py-3 font-semibold text-violet-700 whitespace-nowrap">
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-speak="${speakPart}" class="irreg-speak-btn w-7 h-7 rounded-full bg-violet-50 text-violet-600 hover:bg-violet-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar participio">🔊</button>
+                <span>${escapeHtml(v.participle)}</span>
+              </div>
+            </td>
+            <td class="px-4 py-3 text-slate-700 font-medium">${escapeHtml(v.spanish)}</td>
+          </tr>
+        `;
+      }).join("");
     }
 
     // =========================================================================
@@ -3927,37 +4131,45 @@
       });
 
       const cwEditor = document.getElementById("connectingEditor");
-      const cwStatus = document.getElementById("cwSaveStatus");
-      cwEditor?.addEventListener("input", () => {
-        localStorage.setItem(STORAGE_KEY_CW, cwEditor.innerHTML);
-        if (cwStatus) cwStatus.textContent = "Guardado ✓";
-      });
       cwEditor?.addEventListener("click", e => {
         const btn = e.target.closest(".cw-speak-btn");
         if (!btn) return;
         e.preventDefault();
         speakText(btn.getAttribute("data-speak"));
       });
-      document.getElementById("cwSpeakSelectionBtn")?.addEventListener("click", () => {
-        const sel = window.getSelection()?.toString().trim();
-        if (!sel) {
-          showToast("Subraya primero una frase en inglés.");
-          return;
-        }
-        speakText(sel);
+
+      const irregularSearchInput = document.getElementById("irregularSearchInput");
+      const clearIrregularSearchBtn = document.getElementById("clearIrregularSearchBtn");
+      irregularSearchInput?.addEventListener("input", e => {
+        irregularSearchQuery = e.target.value;
+        clearIrregularSearchBtn?.classList.toggle("hidden", !irregularSearchQuery);
+        renderIrregularVerbs();
       });
-      document.getElementById("cwResetBtn")?.addEventListener("click", () => {
-        openConfirmModal(
-          "Restaurar Connecting Words",
-          "¿Quieres restaurar el contenido original de Connecting Words? Se perderán tus ediciones manuales.",
-          () => {
-            if (cwEditor) {
-              cwEditor.innerHTML = DEFAULT_CW_HTML;
-              localStorage.setItem(STORAGE_KEY_CW, DEFAULT_CW_HTML);
-              showToast("Contenido original restaurado.");
-            }
-          }
-        );
+      clearIrregularSearchBtn?.addEventListener("click", () => {
+        if (!irregularSearchInput) return;
+        irregularSearchInput.value = "";
+        irregularSearchQuery = "";
+        clearIrregularSearchBtn.classList.add("hidden");
+        renderIrregularVerbs();
+        irregularSearchInput.focus();
+      });
+      document.getElementById("tab-irregular")?.addEventListener("click", e => {
+        const btn = e.target.closest(".irreg-speak-btn");
+        if (!btn) return;
+        speakText(btn.getAttribute("data-speak"));
+      });
+
+      document.querySelectorAll(".irregular-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          irregularFilterMode = btn.getAttribute("data-irregular-filter") || "all";
+          document.querySelectorAll(".irregular-filter-btn").forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? "irregular-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition"
+              : "irregular-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+          });
+          renderIrregularVerbs();
+        });
       });
 
       const soundSearchInput = document.getElementById("soundSearchInput");
@@ -4235,6 +4447,8 @@
       renderVocabTable();
       renderThemeFilters();
       renderThemesContent();
+      loadIrregularStarred();
+      renderIrregularVerbs();
       loadConnectingWords();
       renderSounds();
       loadSavedVoiceTranslations();
@@ -4244,11 +4458,12 @@
     window.handleSort = handleSort;
     window.toggleLearned = toggleLearned;
     window.toggleStarred = toggleStarred;
+    window.toggleIrregularStarred = toggleIrregularStarred;
+    window.toggleIrregularStarSort = toggleIrregularStarSort;
     window.openEditModal = openEditModal;
     window.deleteEntry = deleteEntry;
     window.speakText = speakText;
     window.speakSpanishText = speakSpanishText;
-    window.formatCW = formatCW;
     window.deleteSavedVoice = deleteSavedVoice;
 
     if (document.readyState === "loading") {
