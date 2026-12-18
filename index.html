@@ -67,7 +67,7 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Estilos del editor Connecting Words */
+    /* Estilos de la vista Connecting Words (solo lectura) */
     #connectingEditor {
       outline: none;
       line-height: 1.7;
@@ -203,7 +203,7 @@
           </div>
         </div>
 
-        <!-- Controles globales: Voz, Velocidad y Progreso -->
+        <!-- Controles globales: Voz, Velocidad, Progreso y Gestión -->
         <div class="flex flex-wrap items-center gap-2 sm:gap-3">
           <!-- Selector de voz -->
           <div class="flex items-center gap-1.5 bg-slate-100 rounded-xl px-2.5 py-1.5 border border-slate-200 max-w-full">
@@ -303,7 +303,7 @@
       <div class="bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-600 rounded-2xl p-6 sm:p-8 text-white shadow-md">
         <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">Guía de uso: Curso de Inglés</h2>
         <p class="text-blue-50 text-sm sm:text-base max-w-3xl leading-relaxed">
-          Bienvenido a tu espacio personal de estudio y pronunciación. Esta aplicación reúne en un solo lugar tu diccionario personal, las conexiones del habla natural, la práctica de los 44 sonidos del inglés y un traductor de voz con su propio archivo independiente.
+          Bienvenido a tu espacio personal de estudio y pronunciación. Esta aplicación reúne en un solo lugar tu diccionario personal con sinónimos y favoritas, verbos irregulares, contenidos temáticos, conexiones del habla natural, los 44 sonidos del inglés y un traductor de voz independiente.
         </p>
         <div class="mt-5 flex flex-wrap gap-2.5">
           <button type="button" onclick="switchTab('table')" class="px-4 py-2 rounded-xl bg-white text-indigo-700 font-semibold text-sm shadow-sm hover:bg-blue-50 transition">
@@ -328,7 +328,7 @@
             Ir a Mis traducciones de voz
           </button>
           <button type="button" onclick="switchTab('manage')" class="px-4 py-2 rounded-xl bg-white/15 text-white border border-white/25 font-semibold text-sm hover:bg-white/25 transition">
-            Ir a Importar Excel y Gestión
+            Ir a Gestión / Excel
           </button>
         </div>
       </div>
@@ -349,7 +349,7 @@
           <div class="bg-white/90 rounded-xl p-4 border border-amber-200/70">
             <p class="font-bold text-slate-900 mb-1">1. Elige un grupo pequeño y concreto</p>
             <p class="text-slate-600 leading-relaxed">
-              No intentes memorizar decenas de entradas de golpe. Selecciona un conjunto reducido y manejable (por ejemplo, entre 5 y 10 palabras o expresiones del diccionario, 2 o 3 conexiones de <em>Connecting Words</em> o un par de bloques de sonidos).
+              No intentes memorizar decenas de entradas de golpe. Marca entre 5 y 10 palabras o verbos con la estrella <strong>⭐</strong> para crear tu grupo de estudio semanal.
             </p>
           </div>
           <div class="bg-white/90 rounded-xl p-4 border border-amber-200/70">
@@ -361,7 +361,7 @@
           <div class="bg-white/90 rounded-xl p-4 border border-amber-200/70">
             <p class="font-bold text-slate-900 mb-1">3. Asimila de verdad antes de avanzar</p>
             <p class="text-slate-600 leading-relaxed">
-              Es mucho más eficaz centrarse en algo pequeño y repetirlo durante un tiempo que intentar aprender mucho en muy poco tiempo. Esa repetición sostenida es lo que te permitirá interiorizar de verdad cada concepto y recordarlo con naturalidad.
+              Es mucho más eficaz centrarse en algo pequeño y repetirlo durante un tiempo que intentar aprender mucho en muy poco tiempo. Esa repetición sostenida interioriza cada concepto con naturalidad.
             </p>
           </div>
         </div>
@@ -379,12 +379,12 @@
             <p>Te permite elegir entre las voces en inglés disponibles en tu navegador (británicas, americanas, etc.).</p>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-            <p class="font-semibold text-slate-900 mb-1">Velocidad de pronunciación</p>
-            <p>Alterna entre <strong>Normal (1.0x)</strong> y <strong>Lento (0.75x)</strong> para adaptarlo a tu ritmo.</p>
+            <p class="font-semibold text-slate-900 mb-1">Velocidad global (1.0x / 0.75x)</p>
+            <p>Alterna entre velocidad <strong>Normal (1.0x)</strong> y <strong>Lenta (0.75x)</strong>; todos los botones de audio <strong>🔊</strong> usan este ajuste.</p>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-            <p class="font-semibold text-slate-900 mb-1">Barra de progreso</p>
-            <p>Muestra en tiempo real cuántas palabras de tu diccionario has marcado como aprendidas respecto al total.</p>
+            <p class="font-semibold text-slate-900 mb-1">Progreso y Gestión / Excel</p>
+            <p>Consulta tu progreso de palabras aprendidas y accede rápidamente a la importación/exportación desde <strong>⚙️ Gestión / Excel</strong>.</p>
           </div>
         </div>
 
@@ -405,7 +405,7 @@
           <button type="button" onclick="switchTab('table')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">Abrir →</button>
         </div>
         <p class="text-sm text-slate-600 leading-relaxed">
-          Tu base de datos personal organizada por categorías, niveles (<strong>Básico / Avanzado</strong>) y estado (<em>Pendiente / Aprendida</em>), con audio normal y lento tanto en las palabras como en sus ejemplos.
+          Tu base de datos personal organizada por categorías, niveles (<strong>Básico / Avanzado</strong>), <strong>sinónimos en inglés</strong>, estado (<em>Pendiente / Aprendida</em>) y favoritas (<strong>⭐ Destacadas</strong>), con audio en cada palabra, sinónimo y ejemplo.
         </p>
 
         <div class="overflow-x-auto rounded-xl border border-slate-200">
@@ -472,9 +472,8 @@
             Dedicada a las <strong>conexiones, reducciones y fusiones de palabras</strong> del habla nativa (<em>want to → wanna</em>, <em>going to → gonna</em>, <em>give me → gimme</em>).
           </p>
           <ul class="space-y-1.5 text-sm text-slate-600">
-            <li>• <strong>Audio en cada ejemplo:</strong> Compara el ejemplo formal frente a la pronunciación nativa.</li>
-            <li>• <strong>Documento editable con autoguardado:</strong> Añade tus propios apuntes y ejemplos; siempre puedes volver a la versión inicial con <em>Restaurar original</em>.</li>
-            <li>• <strong>Pronunciar selección:</strong> Subraya cualquier frase y escúchala al instante.</li>
+            <li>• <strong>Audio en cada ejemplo:</strong> Compara la frase formal frente a la pronunciación nativa.</li>
+            <li>• <strong>Vista limpia de lectura:</strong> Enfócate en escuchar y repetir cada expresión con naturalidad.</li>
           </ul>
         </div>
 
@@ -510,7 +509,7 @@
             Habla o escribe en español para obtener y escuchar la traducción al inglés (y viceversa). El micrófono mantiene la <strong>escucha continua</strong> hasta que vuelves a pulsar detener (⏹️).
           </p>
           <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 leading-relaxed">
-            <strong>Reproducción automática:</strong> Si marcas la casilla <em>«Reproducir traducción automáticamente»</em>, el audio sonará en cuanto detengas la escucha. Si la dejas sin marcar, no se reproducirá sola y tendrás que pulsar <strong>🔊 Oír</strong> después.
+            <strong>Reproducción automática:</strong> Si marcas la casilla <em>«Reproducir traducción automáticamente»</em>, el audio sonará en cuanto detengas la escucha. Si la dejas sin marcar, tendrás que pulsar <strong>🔊 Oír</strong> después.
           </p>
         </div>
 
@@ -523,10 +522,10 @@
             <button type="button" onclick="switchTab('saved-translations')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">Abrir →</button>
           </div>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Espacio independiente donde se guardan las frases que quieras conservar desde el <strong>Traductor de voz</strong>, sin mezclar ni ensuciar las categorías de tu <strong>Diccionario</strong> principal.
+            Espacio independiente donde se guardan las frases que quieras conservar desde el <strong>Traductor de voz</strong>, sin mezclar las categorías de tu <strong>Diccionario</strong> principal.
           </p>
           <p class="text-xs text-slate-500">
-            Incluye buscador propio y reproducción en inglés (normal y lento) y en español.
+            Incluye buscador propio y reproducción en inglés (con la velocidad global) y en español.
           </p>
         </div>
 
@@ -534,12 +533,12 @@
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
               <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 inline-flex items-center justify-center text-sm">6</span>
-              Importar Excel y Gestión
+              Gestión / Excel
             </h3>
             <button type="button" onclick="switchTab('manage')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">Abrir →</button>
           </div>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Importa archivos <code>.xlsx</code>, <code>.xls</code> o <code>.csv</code> con filtro antiduplicados, añade entradas manualmente y guarda copias de seguridad en <strong>JSON</strong> o <strong>Excel</strong>.
+            Importa archivos <code>.xlsx</code>, <code>.xls</code> o <code>.csv</code> con filtro antiduplicados, añade entradas manualmente con sus sinónimos y guarda copias de seguridad en <strong>JSON</strong> o <strong>Excel</strong>.
           </p>
         </div>
       </div>
@@ -626,7 +625,7 @@
           <table class="min-w-full divide-y divide-slate-200 text-sm">
             <thead class="bg-slate-50 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
               <tr>
-                <th class="px-4 py-3 whitespace-nowrap">
+                <th class="px-3 py-3 whitespace-nowrap text-center w-12">
                   <button type="button" onclick="handleSort('starred')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-amber-600 transition" title="Ordenar por destacadas (⭐)">
                     <span>⭐</span>
                     <span id="sortIcon-starred" class="text-[11px] text-slate-400">⇅</span>
@@ -737,7 +736,7 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
           <div>
             <h2 class="text-xl font-extrabold text-slate-900">Irregular Verbs</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Los verbos irregulares más comunes del inglés con su infinitivo (presente), pasado, participio y traducción al español.</p>
+            <p class="text-xs sm:text-sm text-slate-500">Los 42 verbos irregulares más comunes del inglés con su infinitivo (presente), pasado, participio y traducción al español.</p>
           </div>
           <span id="irregularCountBadge" class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200/80 px-3 py-1.5 rounded-xl self-start md:self-auto whitespace-nowrap">42 verbos</span>
         </div>
@@ -787,7 +786,7 @@
     </section>
 
     <!-- =========================================================
-         PESTAÑA 3: CONNECTING WORDS
+         PESTAÑA 3: CONNECTING WORDS (SOLO LECTURA)
          ========================================================= -->
     <section id="tab-connecting" class="tab-panel hidden space-y-4">
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
@@ -1137,7 +1136,6 @@
     // CONSTANTES Y CONFIGURACIÓN
     // =========================================================================
     const STORAGE_KEY_VOCAB = "curso_ingles_vocab_v2";
-    const STORAGE_KEY_CW = "curso_ingles_connecting_words_v2";
     const STORAGE_KEY_VOICE = "curso_ingles_selected_voice";
     const STORAGE_KEY_SAVED_VOICE = "curso_ingles_saved_voice_v1";
     const STORAGE_KEY_WEB_VIEW = "curso_ingles_force_web_view_v1";
@@ -1164,7 +1162,7 @@
     ];
 
     // =========================================================================
-    // DICCIONARIO BASE (284 ENTRADAS SIN DUPLICADOS CON NIVELES)
+    // DICCIONARIO BASE (316 ENTRADAS ÚNICAS EN 7 CATEGORÍAS)
     // =========================================================================
     const INITIAL_VOCAB = [
       // --- COLLOCATIONS ---
@@ -1253,6 +1251,9 @@
       { id: "amp_e3", english: "Better safe than sorry", spanish: "Más vale prevenir que curar", category: "Expressions", level: "Básico", notes: "Take an umbrella with you; better safe than sorry.", learned: false },
       { id: "amp_e4", english: "Take it for granted", spanish: "Dar algo por sentado", category: "Expressions", level: "Avanzado", notes: "We often take good health for granted until we get sick.", learned: false },
       { id: "amp_e5", english: "For the time being", spanish: "Por el momento / De momento", category: "Expressions", level: "Avanzado", notes: "We are staying in a rented flat for the time being.", learned: false },
+      { id: "xl_t4_1", english: "Not at all", spanish: "En absoluto / Para nada", category: "Expressions", level: "Básico", notes: "My boss was not at all pleased with my work, so he fired me.", learned: false },
+      { id: "xl_t4_2", english: "On duty", spanish: "De guardia / De servicio", category: "Expressions", level: "Básico", notes: "The nurse is on duty until eight o'clock tomorrow morning.", learned: false },
+      { id: "xl_t4_3", english: "Bear with me", spanish: "Ten paciencia conmigo / Un momento, por favor", category: "Expressions", level: "Avanzado", notes: "Please bear with me while I look up your reservation.", learned: false },
 
       // --- FALSE FRIENDS ---
       { id: "f1", english: "Actually", spanish: "En realidad / De hecho", category: "False Friends", level: "Básico", notes: "No significa \"actualmente\" (que es \"currently\"). Ej.: Actually, I don't really like coffee.", learned: false },
@@ -1369,7 +1370,7 @@
       { id: "amp_l3", english: "In other words", spanish: "En otras palabras / Es decir", category: "Linking Words", level: "Básico", notes: "He is very thrifty; in other words, he hates wasting money.", learned: false },
       { id: "amp_l4", english: "Regardless of", spanish: "Independientemente de / Sin importar", category: "Linking Words", level: "Avanzado", notes: "Everyone is welcome to join, regardless of their level.", learned: false },
       { id: "amp_l5", english: "On the contrary", spanish: "Al contrario / Por el contrario", category: "Linking Words", level: "Avanzado", notes: "I don't dislike the city; on the contrary, I love living here.", learned: false },
-      { id: "xl_t3_2", english: "Also", spanish: "También", category: "Linking Words", level: "Básico", notes: "She speaks English and she also speaks French.", learned: false },
+      { id: "xl_t3_2", english: "Also", spanish: "También / Además", category: "Linking Words", level: "Básico", notes: "She speaks English and also understands French.", learned: false },
 
       // --- PHRASAL VERBS ---
       { id: "p1", english: "Give up", spanish: "Rendirse / Dejar (un hábito)", category: "Phrasal Verbs", level: "Básico", notes: "Never give up on your goals.", learned: false },
@@ -1484,7 +1485,15 @@
       { id: "xl_t2_14", english: "Spark", spanish: "Chispa", category: "Vocabulary", level: "Avanzado", notes: "The blaze was started by a spark from the fire.", learned: false },
       { id: "xl_t2_15", english: "Blaze", spanish: "Llamarada / Incendio / Fuego intenso", category: "Vocabulary", level: "Avanzado", notes: "Three fire engines were called to tackle the blaze at the factory.", learned: false },
       { id: "xl_t3_1", english: "Colleagues", spanish: "Colegas", category: "Vocabulary", level: "Básico", notes: "I get along really well with my colleagues at the office.", learned: false },
-      { id: "xl_t3_3", english: "Belong", spanish: "Pertenecer", category: "Vocabulary", level: "Básico", notes: "This book belongs to my sister.", learned: false }
+      { id: "xl_t3_3", english: "Belong", spanish: "Pertenecer", category: "Vocabulary", level: "Básico", notes: "This book belongs to my sister.", learned: false },
+      { id: "xl_t4_4", english: "Confidence", spanish: "Confianza / Seguridad en uno mismo", category: "Vocabulary", level: "Básico", notes: "She spoke with great confidence during the interview.", learned: false },
+      { id: "xl_t4_5", english: "Household", spanish: "Hogar / Doméstico / Unidad familiar", category: "Vocabulary", level: "Básico", notes: "We share all the household expenses equally.", learned: false },
+      { id: "xl_t4_6", english: "Devoted", spanish: "Dedicado / Devoto / Entregado", category: "Vocabulary", level: "Avanzado", notes: "He is a devoted father who always puts his family first.", learned: false },
+      { id: "xl_t4_7", english: "Throughout", spanish: "Durante todo / A lo largo de", category: "Vocabulary", level: "Básico", notes: "Airplanes are landing throughout the day.", learned: false },
+      { id: "xl_t4_8", english: "Arrange", spanish: "Colocar / Organizar / Acordar", category: "Vocabulary", level: "Básico", notes: "Let's arrange a meeting for next Monday.", learned: false },
+      { id: "xl_t4_9", english: "Incidentals", spanish: "Imprevistos / Gastos menores", category: "Vocabulary", level: "Avanzado", notes: "My incidentals on the trip came to no more than about £40.", learned: false },
+      { id: "xl_t4_10", english: "Complimentary", spanish: "De cortesía / Gratuito", category: "Vocabulary", level: "Avanzado", notes: "The gym provides complimentary energy bars and sports drinks.", learned: false },
+      { id: "xl_t4_11", english: "Bellhop", spanish: "Botones (de hotel)", category: "Vocabulary", level: "Avanzado", notes: "The bellhop carried our suitcases up to the third floor.", learned: false }
     ];
 
     // =========================================================================
@@ -1495,105 +1504,108 @@
       "c1": "Decide / Choose",
       "c2": "Downpour / Pouring rain",
       "c3": "Come down with a cold",
-      "c_ext_1": "Focus / Concentrate",
+      "c_ext_1": "Focus / Take notice",
       "c_ext_2": "Be logical / Add up",
       "c_ext_3": "Take a glance / Check out",
-      "c_ext_4": "Sit down",
+      "c_ext_4": "Sit down / Be seated",
       "c_ext_5": "Stay in contact",
-      "c_ext_6": "Bold coffee / Rich coffee",
-      "c_ext_7": "Junk food / Takeaway",
-      "c_ext_8": "Improve / Move forward",
+      "c_ext_6": "Bold coffee / Dark roast",
+      "c_ext_7": "Junk food / Takeout",
+      "c_ext_8": "Move forward / Improve",
       "c_ext_9": "Attract attention / Stand out",
-      "c_ext_10": "Announce / Reveal",
+      "c_ext_10": "Deliver the news / Inform",
       "c_ext_11": "Prepare / Gear up",
-      "id_mxkukomd_4fu6i": "Blank out / Slip one's mind",
-      "id_mxkukomd_ycdcn": "Bitterly lament / Feel awful about",
-      "id_mxkukomd_3oc3c": "Help out / Give a hand",
+      "id_mxkukomd_4fu6i": "Totally forget / Blank out",
+      "id_mxkukomd_ycdcn": "Strongly lament / Rue",
+      "id_mxkukomd_3oc3c": "Help someone out / Lend a hand",
       "id_mxkukomd_7biby": "Try your hardest / Give it your all",
-      "id_mxkukomd_kgqmu": "Have a snack / Eat quickly",
-      "id_mxkukomd_5ydbl": "Enjoy oneself / Have fun",
-      "id_mxkukomd_z88qq": "Strongly suggest / Endorse",
-      "id_mxkukomd_mjxqu": "Keep one's word / Follow through",
-      "id_mxkukomd_4pywu": "Slip up / Go wrong",
-      "id_mxkukomd_hcwil": "Try hard / Strive",
-      "id_mxkukomd_garfm": "Be behind schedule / Fall behind",
-      "id_mxkukomd_9o7zb": "Be efficient / Cut down time",
+      "id_mxkukomd_kgqmu": "Have a quick snack",
+      "id_mxkukomd_5ydbl": "Enjoy yourself / Have fun",
+      "id_mxkukomd_z88qq": "Strongly advise / Vouch for",
+      "id_mxkukomd_mjxqu": "Honor a pledge / Stick to your word",
+      "id_mxkukomd_4pywu": "Slip up / Blunder",
+      "id_mxkukomd_hcwil": "Try hard / Put in work",
+      "id_mxkukomd_garfm": "Be behind schedule",
+      "id_mxkukomd_9o7zb": "Cut down time / Be efficient",
       "id_mxkukomd_lz5lx": "Pass the time / Hang out",
-      "id_mxkukomd_the2k": "Have a rest / Pause",
+      "id_mxkukomd_the2k": "Rest briefly / Pause",
       "id_mxkukomd_lrzrc": "Take a chance / Gamble",
-      "id_mxkukomd_cgsin": "No rush / Go at your own pace",
-      "cur_c1": "Decide / Settle on",
-      "cur_c2": "Make the most of / Benefit from",
-      "cur_c3": "Talk briefly to / Speak with",
-      "cur_c4": "Watch over / Look after",
+      "id_mxkukomd_cgsin": "Go at your own pace / No hurry",
+      "cur_c1": "Decide / Reach a verdict",
+      "cur_c2": "Make the most of / Capitalize on",
+      "cur_c3": "Speak briefly with / Talk to",
+      "cur_c4": "Watch over / Monitor",
       "cur_c5": "Drop by / Call on",
-      "cur_c6": "Cut costs / Put money aside",
+      "cur_c6": "Set aside money / Economize",
       "amp_c1": "Quit a habit / Kick a habit",
-      "amp_c2": "Let a chance slip by",
-      "amp_c3": "Come to terms / Strike a deal",
-      "amp_c4": "Finish on time",
-      "amp_c5": "Infer / Reach a verdict",
+      "amp_c2": "Pass up a chance / Lose out",
+      "amp_c3": "Come to terms / Settle",
+      "amp_c4": "Finish on time / Deliver on schedule",
+      "amp_c5": "Infer / Deduce",
 
       // --- EXPRESSIONS ---
-      "id_mxkukomd_ttpg3": "I am accustomed to",
+      "id_mxkukomd_ttpg3": "I'm accustomed to",
       "id_mxkukomd_6u0ce": "I'm not in the mood for",
       "id_mxkukomd_kptf3": "I would prefer",
       "id_mxkukomd_cpki2": "I'm just going to / On the verge of",
       "id_mxkukomd_baii3": "Keep me posted / Inform me",
       "id_mxkukomd_3kj17": "I've been too busy",
-      "id_mxkukomd_9ot6o": "No way / Out of the question",
-      "id_mxkukomd_zbmen": "Shortly afterwards",
-      "id_mxkukomd_o1qej": "Deal with it / Toughen up",
-      "id_mxkukomd_t11q0": "Despite everything / Against all expectations",
-      "id_mxkukomd_wpy0p": "What is your job?",
-      "id_mxkukomd_ysrs7": "What's wrong? / What happened?",
+      "id_mxkukomd_9ot6o": "No way / Absolutely not",
+      "id_mxkukomd_zbmen": "Shortly after / Not long after",
+      "id_mxkukomd_o1qej": "Toughen up / Deal with it",
+      "id_mxkukomd_t11q0": "Despite all expectations",
+      "id_mxkukomd_wpy0p": "What's your job / occupation?",
+      "id_mxkukomd_ysrs7": "What's wrong?",
       "id_mxkukomd_mkwhu": "Postpone / Reschedule",
       "id_mxkukomd_ngluf": "That's unfair",
       "id_mxkukomd_6e1ra": "Guide us through / Explain step by step",
-      "id_mxkukomd_s9uay": "Summarize / In short",
+      "id_mxkukomd_s9uay": "Summarize briefly / In short",
       "id_mxkukomd_nke8s": "Thrilled / Delighted",
-      "e_ext_1": "Your choice / Whatever you prefer",
-      "e_ext_2": "Forget it / Don't worry about it",
-      "e_ext_3": "Doesn't matter / It's all the same",
-      "e_ext_4": "It's been ages / Been a while",
+      "e_ext_1": "Your call / Whatever you prefer",
+      "e_ext_2": "Forget it / Doesn't matter",
+      "e_ext_3": "It's all the same / Doesn't matter",
+      "e_ext_4": "It's been ages!",
       "e_ext_5": "No problem / Don't mention it",
       "e_ext_6": "Works for me / Great idea",
       "e_ext_7": "Incidentally / Speaking of which",
       "e_ext_8": "To my knowledge",
       "e_ext_9": "Eventually / Over time",
-      "e_ext_10": "Unexpectedly / All of a sudden",
-      "e_ext_11": "Frankly / Truthfully",
+      "e_ext_10": "Out of nowhere / Unexpectedly",
+      "e_ext_11": "Honestly / Frankly",
       "e_ext_12": "Help me out / Lend a hand",
-      "e_ext_13": "Makes sense / I get it",
-      "cur_e1": "It varies / Hard to say",
-      "cur_e2": "It's no surprise / That explains it",
-      "cur_e3": "Ultimately / All things considered",
-      "cur_e4": "To be safe / As a precaution",
+      "e_ext_13": "Makes sense / Alright then",
+      "cur_e1": "It varies / That depends",
+      "cur_e2": "No surprise / It figures",
+      "cur_e3": "Ultimately / When all is said and done",
+      "cur_e4": "As a precaution / To be safe",
       "cur_e5": "That's just your opinion",
       "cur_e6": "Same here / Me too",
-      "xl_1": "Straight ahead",
+      "xl_1": "Straight ahead / Keep going straight",
       "amp_e1": "Up to now / Until now",
-      "amp_e2": "Couldn't be better / Feeling great",
-      "amp_e3": "Play it safe",
+      "amp_e2": "Couldn't be better",
+      "amp_e3": "Play it safe / Err on the side of caution",
       "amp_e4": "Undervalue / Take lightly",
       "amp_e5": "For now / Temporarily",
+      "xl_t4_1": "Not in the least / By no means",
+      "xl_t4_2": "Working / On shift",
+      "xl_t4_3": "Be patient with me / Hang on",
 
       // --- FALSE FRIENDS ---
-      "f1": "In fact / Really",
+      "f1": "In fact / As a matter of fact",
       "f2": "Reasonable / Practical",
-      "f3": "Finally / In the end",
-      "id_mxkukomd_hpcw5": "Blocked up / Bound up",
+      "f3": "In the end / Ultimately",
+      "id_mxkukomd_hpcw5": "Blocked up / Congested",
       "id_mxkukomd_07hrm": "Expression / Saying",
-      "f_ext_1": "Dispute / Quarrel",
-      "f_ext_2": "Go to / Be present at",
+      "f_ext_1": "Quarrel / Dispute",
+      "f_ext_2": "Be present at / Go to",
       "f_ext_3": "Rug / Floor covering",
-      "f_ext_4": "Trickery / Fraud",
+      "f_ext_4": "Fraud / Trickery",
       "f_ext_5": "Way out / Departure",
-      "f_ext_6": "Cloth / Textile",
-      "f_ext_7": "Reading room / Book archive",
-      "f_ext_8": "Spot / Observe",
-      "f_ext_9": "Fake / Act as if",
-      "f_ext_10": "Become aware / Understand",
+      "f_ext_6": "Cloth / Material",
+      "f_ext_7": "Reading room / Media center",
+      "f_ext_8": "Spot / Observe / Announcement",
+      "f_ext_9": "Fake / Act like",
+      "f_ext_10": "Understand / Become aware",
       "f_ext_11": "Continue / Restart",
       "f_ext_12": "Cord / Line",
       "f_ext_13": "Achievement / Triumph",
@@ -1601,141 +1613,141 @@
       "f_ext_15": "Understanding / Compassionate",
       "cur_f1": "Real / Genuine",
       "cur_f2": "Weird / Strange",
-      "cur_f3": "Profession / Occupation",
+      "cur_f3": "Profession / Vocation",
       "cur_f4": "Middle ground / Settlement",
-      "cur_f5": "Debate / Conversation",
+      "cur_f5": "Conversation / Debate",
       "cur_f6": "Present / Acquaint",
-      "cur_f7": "Capture / Log",
+      "cur_f7": "Capture / Document",
       "cur_f8": "Subject / Theme",
-      "amp_f1": "University / Faculty",
-      "amp_f2": "Mother and father",
-      "amp_f3": "Cleanser / Bar of soap",
-      "amp_f4": "Rational / Lucid",
-      "amp_f5": "Outskirts / Residential area",
+      "amp_f1": "University / Institute",
+      "amp_f2": "Mother and father / Guardians",
+      "amp_f3": "Cleanser / Bar soap",
+      "amp_f4": "Rational / Sound of mind",
+      "amp_f5": "Residential area / Outskirts",
 
       // --- IDIOMS ---
-      "i1": "Warm up / Ease the tension",
-      "i2": "Easy / A breeze",
-      "i3": "Be spot on / Be exactly right",
+      "i1": "Ease the tension / Get started",
+      "i2": "Super easy / A breeze",
+      "i3": "Be spot on / Get it exactly right",
       "id_mxkukomd_z7jn3": "In short / Briefly",
-      "id_mxkukomd_recbd": "Good luck / Best of luck",
-      "id_mxkukomd_butfk": "Hurry up / Get a move on",
-      "id_mxkukomd_kfntz": "Unwell / Feeling sick",
-      "id_mxkukomd_vnjes": "Be overpriced / Cost a fortune",
-      "id_mxkukomd_lhiu6": "Face the music / Endure",
-      "id_mxkukomd_o00yp": "Wrap up / Stop working",
-      "id_mxkukomd_ks8vx": "Give away a secret / Spill the beans",
-      "id_mxkukomd_4tf7r": "Rarely / Hardly ever",
-      "id_mxkukomd_kf9js": "Spiral out of control",
-      "id_mxkukomd_p7sdc": "Silver lining / Hidden benefit",
+      "id_mxkukomd_recbd": "Good luck / Fingers crossed",
+      "id_mxkukomd_butfk": "Hurry up / Get moving",
+      "id_mxkukomd_kfntz": "Feel unwell / Feel sick",
+      "id_mxkukomd_vnjes": "Be very expensive / Cost a fortune",
+      "id_mxkukomd_lhiu6": "Face the music / Bite down",
+      "id_mxkukomd_o00yp": "Stop working / Wrap up",
+      "id_mxkukomd_ks8vx": "Reveal a secret / Blow the surprise",
+      "id_mxkukomd_4tf7r": "Very rarely / Hardly ever",
+      "id_mxkukomd_kf9js": "Spin out of control",
+      "id_mxkukomd_p7sdc": "Silver lining / Hidden advantage",
       "id_mxkukomd_blw6x": "Grasp / Comprehend",
-      "id_mxkukomd_npvff": "Confess / Reveal the secret",
-      "i_ext_1": "Tardy is better than never",
+      "id_mxkukomd_npvff": "Confess / Give away the secret",
+      "i_ext_1": "Better delayed than skipped",
       "i_ext_2": "Stay up late working / Pull an all-nighter",
-      "i_ext_3": "Skimp / Take shortcuts",
+      "i_ext_3": "Take shortcuts / Skimp",
       "i_ext_4": "Go to bed / Turn in",
       "i_ext_5": "Accomplish two things at once",
-      "i_ext_6": "Miss out / Be too late",
+      "i_ext_6": "Lose your chance / Be too late",
       "i_ext_7": "Hard work pays off",
-      "i_ext_8": "Sharp / Alert / Quick",
-      "i_ext_9": "Tease / Joke with someone",
-      "i_ext_10": "Agree completely / Be on the same page",
-      "i_ext_11": "Right on cue",
-      "i_ext_12": "Have it all / Win-win",
+      "i_ext_8": "Sharp / Alert / Prepared",
+      "i_ext_9": "Tease / Joke around",
+      "i_ext_10": "Agree completely / Align",
+      "i_ext_11": "Right on cue!",
+      "i_ext_12": "Win-win situation",
       "i_ext_13": "Breaking point / Final blow",
-      "i_ext_14": "Time goes by fast",
-      "cur_i1": "Start over / Back to the drawing board",
-      "cur_i2": "Be in charge / Run the show",
-      "cur_i3": "Master it / Pick it up",
-      "cur_i4": "In the same situation",
+      "i_ext_14": "Time goes by quickly",
+      "cur_i1": "Start over / Begin from scratch",
+      "cur_i2": "Be in charge / Make the rules",
+      "cur_i3": "Master it / Learn the ropes",
+      "cur_i4": "Facing the same situation",
       "cur_i5": "Improvise / Go with the flow",
       "cur_i6": "Stressed / Under strain",
-      "amp_i1": "Think it over",
+      "amp_i1": "Think it over overnight",
       "amp_i2": "Quickly gained, quickly lost",
       "amp_i3": "Go above and beyond",
-      "amp_i4": "Infer / Sense the hidden meaning",
-      "amp_i5": "Avoid the point / Stall",
+      "amp_i4": "Understand the hidden meaning",
+      "amp_i5": "Dodge the issue / Stall",
 
       // --- LINKING WORDS ---
-      "l1": "However / Nonetheless",
-      "l2": "Moreover / In addition",
+      "l1": "Nonetheless / Yet",
+      "l2": "Moreover / Additionally",
       "l3": "In spite of / Regardless of",
-      "id_mxkukomd_7odji": "Nevertheless / Yet",
-      "id_mxkukomd_yaxqr": "From one perspective",
-      "id_mxkukomd_08lsp": "Conversely / In contrast",
-      "id_mxkukomd_011vx": "Though / Despite the fact that",
+      "id_mxkukomd_7odji": "Nevertheless / Still",
+      "id_mxkukomd_yaxqr": "Firstly / From one angle",
+      "id_mxkukomd_08lsp": "Conversely / Alternatively",
+      "id_mxkukomd_011vx": "Though / In spite of the fact that",
       "id_mxkukomd_e3pw1": "Maybe / Possibly",
       "id_mxkukomd_hpvqv": "Thus / Consequently",
-      "id_mxkukomd_mj692": "Besides / Furthermore",
+      "id_mxkukomd_mj692": "Additionally / Besides",
       "l_ext_1": "Consequently / Therefore",
-      "l_ext_2": "Provided that / On condition that",
-      "l_ext_3": "Moreover / Apart from that",
-      "l_ext_4": "As a result / Accordingly",
+      "l_ext_2": "Provided that / So long as",
+      "l_ext_3": "Furthermore / What's more",
+      "l_ext_4": "As a result / Hence",
       "l_ext_5": "Because of / Owing to",
       "l_ext_6": "Still / All the same",
-      "l_ext_7": "For example / Such as",
-      "l_ext_8": "On the other hand / By comparison",
+      "l_ext_7": "For example / Namely",
+      "l_ext_8": "By comparison / On the flip side",
       "l_ext_9": "So as to / To",
-      "l_ext_10": "Despite / Regardless of",
-      "l_ext_11": "In the meantime / At the same time",
-      "l_ext_12": "Furthermore / What is more",
-      "l_ext_13": "In summary / In conclusion",
+      "l_ext_10": "Despite / Notwithstanding",
+      "l_ext_11": "In the meantime / Simultaneously",
+      "l_ext_12": "Furthermore / In addition",
+      "l_ext_13": "In summary / Overall",
       "l_ext_14": "Except if / If not",
       "l_ext_15": "While / In contrast to",
-      "cur_l1": "In addition to / Along with",
-      "cur_l2": "Due to / Owing to",
+      "cur_l1": "Along with / In addition to",
+      "cur_l2": "Due to / On account of",
       "cur_l3": "Actually / Indeed",
       "cur_l4": "Rather than / In place of",
       "cur_l5": "As long as / On condition that",
-      "cur_l6": "Because / As",
-      "amp_l1": "Whether or not",
-      "amp_l2": "Most importantly / Primarily",
-      "amp_l3": "That is to say / Put simply",
-      "amp_l4": "Despite / Irrespective of",
+      "cur_l6": "Because / Seeing that",
+      "amp_l1": "Whether or not / No matter if",
+      "amp_l2": "Most importantly / First and foremost",
+      "amp_l3": "That is to say / Namely",
+      "amp_l4": "Irrespective of / Despite",
       "amp_l5": "Quite the opposite / Conversely",
-      "xl_t3_2": "Too / As well / In addition",
+      "xl_t3_2": "Too / As well",
 
       // --- PHRASAL VERBS ---
       "p1": "Quit / Surrender",
-      "p2": "Anticipate / Be excited about",
+      "p2": "Anticipate eagerly / Be excited about",
       "p3": "Use up / Exhaust",
       "id_mxkukomd_sl6j4": "Split up / Separate",
       "id_mxkukomd_n5jrm": "Mention / Raise",
-      "id_mxkukomd_lwghu": "Cancel / Scrap",
+      "id_mxkukomd_lwghu": "Cancel / Scratch",
       "id_mxkukomd_r22bw": "Continue / Keep going",
-      "id_mxkukomd_xtutp": "Reconnect / Get up to date",
-      "id_mxkukomd_pwi0r": "Invent / Think of",
-      "id_mxkukomd_3ue1a": "Pop in / Stop by",
+      "id_mxkukomd_xtutp": "Reconnect / Bring up to date",
+      "id_mxkukomd_pwi0r": "Invent / Devise",
+      "id_mxkukomd_3ue1a": "Stop by / Visit briefly",
       "id_mxkukomd_oy6hm": "Wind up / Turn out",
       "id_mxkukomd_m7l10": "Solve / Work out",
       "id_mxkukomd_7iqm0": "Complete / Fill in",
       "id_mxkukomd_b7au9": "Discover / Learn",
       "id_mxkukomd_g9djh": "Adapt to / Become accustomed to",
-      "id_mxkukomd_t4mm3": "Spend time / Chill out",
+      "id_mxkukomd_t4mm3": "Spend time together / Chill",
       "id_mxkukomd_b3ecm": "Investigate / Examine",
       "id_mxkukomd_ptfpr": "Postpone / Delay",
       "id_mxkukomd_fwegd": "Wear / Dress in",
       "id_mxkukomd_rqltp": "Tolerate / Endure",
-      "id_mxkukomd_g2khg": "Bump into / Come across",
+      "id_mxkukomd_g2khg": "Bump into / Encounter",
       "id_mxkukomd_idl59": "Boast / Brag",
-      "id_mxkukomd_uczr6": "Appear / Turn up",
+      "id_mxkukomd_uczr6": "Appear / Arrive",
       "id_mxkukomd_b2bjl": "Switch off / Shut down",
       "id_mxkukomd_tp60w": "Prove to be / End up",
-      "id_mxkukomd_cw87y": "Exercise / Succeed",
-      "p_ext_1": "Get on with / Click with",
+      "id_mxkukomd_cw87y": "Exercise / Resolve",
+      "p_ext_1": "Get on with / Have a good rapport",
       "p_ext_2": "Take care of / Watch over",
-      "p_ext_3": "Collect / Learn",
+      "p_ext_3": "Collect / Learn informally",
       "p_ext_4": "Depart / Remove",
       "cur_p1": "Stop working / Malfunction",
-      "cur_p2": "Take a look at / Inspect",
-      "cur_p3": "Stumble upon / Encounter",
-      "cur_p4": "Reduce / Scale back",
-      "cur_p5": "Recover from / Overcome",
+      "cur_p2": "Inspect / Leave (hotel)",
+      "cur_p3": "Stumble upon / Run across",
+      "cur_p4": "Reduce / Limit",
+      "cur_p5": "Recover from / Move past",
       "cur_p6": "Return / Hand back",
       "cur_p7": "Search for / Check",
       "cur_p8": "Establish / Arrange",
       "amp_p1": "Search for / Seek",
-      "amp_p2": "Increase / Show up",
+      "amp_p2": "Increase volume / Show up",
       "amp_p3": "Conduct / Perform",
       "amp_p4": "Highlight / Indicate",
       "amp_p5": "Resolve / Organize",
@@ -1743,27 +1755,27 @@
 
       // --- VOCABULARY ---
       "v1": "Trustworthy / Dependable",
-      "v2": "Intense / Crushing",
+      "v2": "Intense / Daunting",
       "v3": "Simple / Direct",
       "id_mxkukomd_vsn5q": "Help / Aid",
-      "id_mxkukomd_lig92": "Amidst / Between",
+      "id_mxkukomd_lig92": "Amidst / Surrounded by",
       "id_mxkukomd_5at90": "Annoy / Disturb",
       "id_mxkukomd_znais": "Next to / Alongside",
       "id_mxkukomd_9xqpg": "Hardly / Scarcely",
-      "id_mxkukomd_v5bkh": "Foundation / Groundwork",
+      "id_mxkukomd_v5bkh": "Foundation / Ground",
       "id_mxkukomd_v0e4n": "Explode / Pop",
       "id_mxkukomd_udvkd": "Challenge / Venture",
-      "id_mxkukomd_b1tfz": "Stamina / Persistence",
+      "id_mxkukomd_b1tfz": "Stamina / Resilience",
       "id_mxkukomd_2yfsx": "Ashamed / Self-conscious",
       "id_mxkukomd_xbstg": "Avarice / Selfishness",
       "id_mxkukomd_qdynk": "Regular spot / Haunt",
-      "id_mxkukomd_ty8cb": "Uncertain / Reluctant",
+      "id_mxkukomd_ty8cb": "Reluctant / Uncertain",
       "id_mxkukomd_h3x8q": "Alternatively / Rather",
       "id_mxkukomd_72qky": "Result / Consequence",
       "id_mxkukomd_pac6y": "Miss / Ignore",
-      "id_mxkukomd_hzi7d": "Or else / Alternatively",
-      "id_mxkukomd_hqgr9": "Formula / Cooking instructions",
-      "id_mxkukomd_9tg9w": "Feel sorry / Lament",
+      "id_mxkukomd_hzi7d": "If not / Or else",
+      "id_mxkukomd_hqgr9": "Cooking instructions / Formula",
+      "id_mxkukomd_9tg9w": "Lament / Feel sorry about",
       "id_mxkukomd_wsh8b": "Laziness / Idleness",
       "id_mxkukomd_dg2u4": "Hit / Smashed",
       "id_mxkukomd_cod79": "Effort / Battle",
@@ -1771,54 +1783,61 @@
       "id_mxkukomd_npe6n": "Gaze / Glare",
       "id_mxkukomd_8tshs": "Delicate / Emotional",
       "id_mxkukomd_fgq9j": "Glisten / Sparkle",
-      "id_mxkukomd_nc65i": "Ruin / Wreck",
-      "id_mxkukomd_xvrf4": "Establish / Resolve",
+      "id_mxkukomd_nc65i": "Ruin / Pamper",
+      "id_mxkukomd_xvrf4": "Resolve / Relocate",
       "id_mxkukomd_ukev0": "Although / However",
-      "id_mxkukomd_np724": "Hard / Difficult",
-      "id_mxkukomd_0ls5s": "In the direction of / Toward",
+      "id_mxkukomd_np724": "Hard / Challenging",
+      "id_mxkukomd_0ls5s": "Toward / In the direction of",
       "id_mxkukomd_t2783": "Resist / Endure",
-      "cur_v1": "Reasonably priced / Budget-friendly",
+      "cur_v1": "Inexpensive / Reasonably priced",
       "cur_v2": "Conscious / Informed",
-      "cur_v3": "Handy / Practical",
-      "cur_v4": "Motivate / Inspire",
+      "cur_v3": "Practical / Handy",
+      "cur_v4": "Motivate / Support",
       "cur_v5": "Enhance / Get better",
-      "cur_v6": "Visible / Evident",
-      "cur_v7": "Delay / Put off",
+      "cur_v6": "Obvious / Evident",
+      "cur_v7": "Delay / Reschedule",
       "cur_v8": "Ready / Eager",
       "xl_2": "Across / Via",
-      "xl_3": "Rub / Scour",
+      "xl_3": "Scour / Rub hard",
       "xl_5": "Attitude / Mentality",
-      "amp_v1": "Accomplish / Reach",
+      "amp_v1": "Accomplish / Attain",
       "amp_v2": "Timetable / Agenda",
-      "amp_v3": "Detailed / Exhaustive",
-      "amp_v4": "Perspective / Understanding",
-      "amp_v5": "Tough / Adaptable",
+      "amp_v3": "Detailed / Comprehensive",
+      "amp_v4": "Understanding / Perspective",
+      "amp_v5": "Adaptable / Tough",
       "xl_t2_2": "Cash machine / Cashpoint",
       "xl_t2_3": "Lightheaded / Woozy",
       "xl_t2_4": "Beneath / Below",
       "xl_t2_5": "Cover / Pack",
-      "xl_t2_6": "Remaining food / Scraps",
-      "xl_t2_7": "Starting point / Path entrance",
+      "xl_t2_6": "Remains / Uneaten food",
+      "xl_t2_7": "Starting point / Trail start",
       "xl_t2_8": "Comfort / Reassurance",
       "xl_t2_9": "Hurried / Pressed for time",
-      "xl_t2_10": "Hack / Clear one's throat",
-      "xl_t2_11": "Respiratory organ",
+      "xl_t2_10": "Hack / Clear throat",
+      "xl_t2_11": "Respiratory organ / Chest",
       "xl_t2_12": "Slide / Skid",
-      "xl_t2_13": "Insensitive / Deadened",
-      "xl_t2_14": "Flash / Ember",
-      "xl_t2_15": "Inferno / Fierce fire",
+      "xl_t2_13": "Deadened / Tingling",
+      "xl_t2_14": "Ember / Flash",
+      "xl_t2_15": "Fire / Inferno",
       "xl_t3_1": "Coworkers / Teammates",
-      "xl_t3_3": "Be owned by / Fit in"
+      "xl_t3_3": "Be owned by / Fit in",
+      "xl_t4_4": "Self-assurance / Trust",
+      "xl_t4_5": "Domestic / Family",
+      "xl_t4_6": "Dedicated / Loyal",
+      "xl_t4_7": "All through / During the whole",
+      "xl_t4_8": "Organize / Set up",
+      "xl_t4_9": "Extra expenses / Minor costs",
+      "xl_t4_10": "Free / On the house",
+      "xl_t4_11": "Bellboy / Hotel porter"
     };
 
     INITIAL_VOCAB.forEach(item => {
-      if (!item.synonyms) {
-        item.synonyms = INITIAL_SYNONYMS[item.id] || "";
-      }
+      item.synonyms = INITIAL_SYNONYMS[item.id] || "";
+      if (typeof item.starred !== "boolean") item.starred = false;
     });
 
     // =========================================================================
-    // CONTENIDO INICIAL DE CONNECTING WORDS
+    // CONTENIDO DE CONNECTING WORDS
     // =========================================================================
     const DEFAULT_CW_HTML = `
       <h2>1. Reducciones con «TO» (se convierte en /ə/ o se fusiona)</h2>
@@ -1887,51 +1906,51 @@
     `;
 
     // =========================================================================
-    // VERBOS IRREGULARES MÁS COMUNES (42 VERBOS)
+    // 42 VERBOS IRREGULARES MÁS COMUNES
     // =========================================================================
-    const IRREGULAR_VERBS = [
-      { infinitive: "Be", past: "Was / Were", participle: "Been", spanish: "Ser / Estar" },
-      { infinitive: "Become", past: "Became", participle: "Become", spanish: "Convertirse en / Llegar a ser" },
-      { infinitive: "Begin", past: "Began", participle: "Begun", spanish: "Empezar / Comenzar" },
-      { infinitive: "Break", past: "Broke", participle: "Broken", spanish: "Romper" },
-      { infinitive: "Bring", past: "Brought", participle: "Brought", spanish: "Traer" },
-      { infinitive: "Build", past: "Built", participle: "Built", spanish: "Construir" },
-      { infinitive: "Buy", past: "Bought", participle: "Bought", spanish: "Comprar" },
-      { infinitive: "Catch", past: "Caught", participle: "Caught", spanish: "Atrapar / Coger" },
-      { infinitive: "Choose", past: "Chose", participle: "Chosen", spanish: "Elegir / Escoger" },
-      { infinitive: "Come", past: "Came", participle: "Come", spanish: "Venir" },
-      { infinitive: "Cost", past: "Cost", participle: "Cost", spanish: "Costar" },
-      { infinitive: "Do", past: "Did", participle: "Done", spanish: "Hacer" },
-      { infinitive: "Drink", past: "Drank", participle: "Drunk", spanish: "Beber" },
-      { infinitive: "Drive", past: "Drove", participle: "Driven", spanish: "Conducir" },
-      { infinitive: "Eat", past: "Ate", participle: "Eaten", spanish: "Comer" },
-      { infinitive: "Fall", past: "Fell", participle: "Fallen", spanish: "Caer" },
-      { infinitive: "Feel", past: "Felt", participle: "Felt", spanish: "Sentir" },
-      { infinitive: "Find", past: "Found", participle: "Found", spanish: "Encontrar" },
-      { infinitive: "Fly", past: "Flew", participle: "Flown", spanish: "Volar" },
-      { infinitive: "Forget", past: "Forgot", participle: "Forgotten", spanish: "Olvidar" },
-      { infinitive: "Get", past: "Got", participle: "Got / Gotten", spanish: "Conseguir / Obtener / Llegar" },
-      { infinitive: "Give", past: "Gave", participle: "Given", spanish: "Dar" },
-      { infinitive: "Go", past: "Went", participle: "Gone", spanish: "Ir" },
-      { infinitive: "Have", past: "Had", participle: "Had", spanish: "Tener / Haber" },
-      { infinitive: "Hear", past: "Heard", participle: "Heard", spanish: "Oír" },
-      { infinitive: "Keep", past: "Kept", participle: "Kept", spanish: "Mantener / Guardar" },
-      { infinitive: "Know", past: "Knew", participle: "Known", spanish: "Saber / Conocer" },
-      { infinitive: "Leave", past: "Left", participle: "Left", spanish: "Salir / Dejar / Irse" },
-      { infinitive: "Lose", past: "Lost", participle: "Lost", spanish: "Perder" },
-      { infinitive: "Make", past: "Made", participle: "Made", spanish: "Hacer / Fabricar" },
-      { infinitive: "Meet", past: "Met", participle: "Met", spanish: "Conocer / Quedar / Reunirse" },
-      { infinitive: "Pay", past: "Paid", participle: "Paid", spanish: "Pagar" },
-      { infinitive: "Put", past: "Put", participle: "Put", spanish: "Poner" },
-      { infinitive: "Read", past: "Read", participle: "Read", spanish: "Leer" },
-      { infinitive: "Run", past: "Ran", participle: "Run", spanish: "Correr" },
-      { infinitive: "Say", past: "Said", participle: "Said", spanish: "Decir" },
-      { infinitive: "See", past: "Saw", participle: "Seen", spanish: "Ver" },
-      { infinitive: "Speak", past: "Spoke", participle: "Spoken", spanish: "Hablar" },
-      { infinitive: "Take", past: "Took", participle: "Taken", spanish: "Tomar / Coger / Llevar" },
-      { infinitive: "Tell", past: "Told", participle: "Told", spanish: "Decir / Contar" },
-      { infinitive: "Think", past: "Thought", participle: "Thought", spanish: "Pensar" },
-      { infinitive: "Write", past: "Wrote", participle: "Written", spanish: "Escribir" }
+    const IRREGULAR_VERBS_DATA = [
+      { id: "iv_be", infinitive: "Be", past: "Was / Were", participle: "Been", spanish: "Ser / Estar" },
+      { id: "iv_become", infinitive: "Become", past: "Became", participle: "Become", spanish: "Convertirse / Llegar a ser" },
+      { id: "iv_begin", infinitive: "Begin", past: "Began", participle: "Begun", spanish: "Empezar" },
+      { id: "iv_break", infinitive: "Break", past: "Broke", participle: "Broken", spanish: "Romper" },
+      { id: "iv_bring", infinitive: "Bring", past: "Brought", participle: "Brought", spanish: "Traer" },
+      { id: "iv_build", infinitive: "Build", past: "Built", participle: "Built", spanish: "Construir" },
+      { id: "iv_buy", infinitive: "Buy", past: "Bought", participle: "Bought", spanish: "Comprar" },
+      { id: "iv_catch", infinitive: "Catch", past: "Caught", participle: "Caught", spanish: "Atrapar / Coger" },
+      { id: "iv_choose", infinitive: "Choose", past: "Chose", participle: "Chosen", spanish: "Elegir" },
+      { id: "iv_come", infinitive: "Come", past: "Came", participle: "Come", spanish: "Venir" },
+      { id: "iv_do", infinitive: "Do", past: "Did", participle: "Done", spanish: "Hacer" },
+      { id: "iv_drink", infinitive: "Drink", past: "Drank", participle: "Drunk", spanish: "Beber" },
+      { id: "iv_drive", infinitive: "Drive", past: "Drove", participle: "Driven", spanish: "Conducir" },
+      { id: "iv_eat", infinitive: "Eat", past: "Ate", participle: "Eaten", spanish: "Comer" },
+      { id: "iv_fall", infinitive: "Fall", past: "Fell", participle: "Fallen", spanish: "Caer" },
+      { id: "iv_feel", infinitive: "Feel", past: "Felt", participle: "Felt", spanish: "Sentir" },
+      { id: "iv_find", infinitive: "Find", past: "Found", participle: "Found", spanish: "Encontrar" },
+      { id: "iv_fly", infinitive: "Fly", past: "Flew", participle: "Flown", spanish: "Volar" },
+      { id: "iv_forget", infinitive: "Forget", past: "Forgot", participle: "Forgotten", spanish: "Olvidar" },
+      { id: "iv_get", infinitive: "Get", past: "Got", participle: "Got / Gotten", spanish: "Obtener / Conseguir" },
+      { id: "iv_give", infinitive: "Give", past: "Gave", participle: "Given", spanish: "Dar" },
+      { id: "iv_go", infinitive: "Go", past: "Went", participle: "Gone", spanish: "Ir" },
+      { id: "iv_grow", infinitive: "Grow", past: "Grew", participle: "Grown", spanish: "Crecer / Cultivar" },
+      { id: "iv_have", infinitive: "Have", past: "Had", participle: "Had", spanish: "Tener" },
+      { id: "iv_hear", infinitive: "Hear", past: "Heard", participle: "Heard", spanish: "Oír" },
+      { id: "iv_keep", infinitive: "Keep", past: "Kept", participle: "Kept", spanish: "Guardar / Mantener" },
+      { id: "iv_know", infinitive: "Know", past: "Knew", participle: "Known", spanish: "Saber / Conocer" },
+      { id: "iv_leave", infinitive: "Leave", past: "Left", participle: "Left", spanish: "Salir / Dejar" },
+      { id: "iv_lose", infinitive: "Lose", past: "Lost", participle: "Lost", spanish: "Perder" },
+      { id: "iv_make", infinitive: "Make", past: "Made", participle: "Made", spanish: "Hacer / Fabricar" },
+      { id: "iv_meet", infinitive: "Meet", past: "Met", participle: "Met", spanish: "Conocer / Reunirse" },
+      { id: "iv_pay", infinitive: "Pay", past: "Paid", participle: "Paid", spanish: "Pagar" },
+      { id: "iv_put", infinitive: "Put", past: "Put", participle: "Put", spanish: "Poner" },
+      { id: "iv_read", infinitive: "Read", past: "Read", participle: "Read", spanish: "Leer" },
+      { id: "iv_run", infinitive: "Run", past: "Ran", participle: "Run", spanish: "Correr" },
+      { id: "iv_say", infinitive: "Say", past: "Said", participle: "Said", spanish: "Decir" },
+      { id: "iv_see", infinitive: "See", past: "Saw", participle: "Seen", spanish: "Ver" },
+      { id: "iv_send", infinitive: "Send", past: "Sent", participle: "Sent", spanish: "Enviar" },
+      { id: "iv_speak", infinitive: "Speak", past: "Spoke", participle: "Spoken", spanish: "Hablar" },
+      { id: "iv_take", infinitive: "Take", past: "Took", participle: "Taken", spanish: "Tomar / Llevar" },
+      { id: "iv_think", infinitive: "Think", past: "Thought", participle: "Thought", spanish: "Pensar / Creer" },
+      { id: "iv_write", infinitive: "Write", past: "Wrote", participle: "Written", spanish: "Escribir" }
     ];
 
     // =========================================================================
@@ -2893,8 +2912,16 @@
     // =========================================================================
     let vocabList = [];
     let savedVoiceList = [];
+    let irregularStarredSet = new Set();
     let availableVoices = [];
-    let selectedVoiceURI = localStorage.getItem(STORAGE_KEY_VOICE) || "";
+    let selectedVoiceURI = "";
+
+    try {
+      selectedVoiceURI = localStorage.getItem(STORAGE_KEY_VOICE) || "";
+    } catch (e) {
+      selectedVoiceURI = "";
+    }
+
     let globalRate = 1.0;
 
     let currentCategory = "all";
@@ -2905,6 +2932,10 @@
     let sortColumn = "default";
     let sortDirection = "asc";
 
+    let irregularSearchQuery = "";
+    let irregularFilter = "all";
+    let irregularStarSort = false;
+
     let soundGroupFilter = "all";
     let soundLevelFilter = "all";
     let soundSearchQuery = "";
@@ -2914,11 +2945,6 @@
     let themeTypeFilter = "all";
     let themeLevelFilter = "all";
     let themeSearchQuery = "";
-
-    let irregularSearchQuery = "";
-    let irregularFilterMode = "all";
-    let irregularSortStarred = false;
-    let irregularStarredSet = new Set();
 
     let savedVoiceSearchQuery = "";
 
@@ -2964,6 +2990,22 @@
       return "Básico";
     }
 
+    function safeStorageGet(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (e) {
+        // Ignorar restricciones de almacenamiento en iframes
+      }
+    }
+
     let toastTimer = null;
     function showToast(message) {
       const el = document.getElementById("toast");
@@ -2978,16 +3020,30 @@
 
     function copyTextSafely(text) {
       if (!text) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("Copiado al portapapeles.")).catch(() => {});
-      } else {
+      try {
         const ta = document.createElement("textarea");
         ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        ta.style.top = "-9999px";
         document.body.appendChild(ta);
+        ta.focus();
         ta.select();
-        document.execCommand("copy");
+        const copied = document.execCommand("copy");
         document.body.removeChild(ta);
-        showToast("Copiado al portapapeles.");
+        if (copied) {
+          showToast("Copiado al portapapeles.");
+          return;
+        }
+      } catch (err) {
+        // Fallback al método moderno si execCommand falla
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast("Copiado al portapapeles."))
+          .catch(() => showToast("No se pudo copiar el texto."));
+      } else {
+        showToast("No se pudo copiar el texto.");
       }
     }
 
@@ -2999,7 +3055,7 @@
       if (iconEl) iconEl.textContent = forceWebView ? "📱" : "🖥️";
       if (textEl) textEl.textContent = forceWebView ? "Versión móvil" : "Versión web";
       if (savePref) {
-        localStorage.setItem(STORAGE_KEY_WEB_VIEW, forceWebView ? "1" : "0");
+        safeStorageSet(STORAGE_KEY_WEB_VIEW, forceWebView ? "1" : "0");
       }
     }
 
@@ -3066,45 +3122,58 @@
 
     function speakText(text, customRate = null) {
       if (!text || !("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "en-US";
-      utter.rate = customRate !== null ? customRate : globalRate;
-      const chosen = availableVoices.find(v => v.voiceURI === selectedVoiceURI);
-      if (chosen) {
-        utter.voice = chosen;
-        utter.lang = chosen.lang;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = customRate !== null ? customRate : globalRate;
+        const chosen = availableVoices.find(v => v.voiceURI === selectedVoiceURI);
+        if (chosen) {
+          utter.voice = chosen;
+          utter.lang = chosen.lang;
+        }
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast("No se pudo reproducir el audio.");
       }
-      window.speechSynthesis.speak(utter);
     }
 
     function speakSpanishText(text) {
       if (!text || !("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "es-ES";
-      utter.rate = 1.0;
-      const esVoice = window.speechSynthesis.getVoices().find(v => /^es(-|_)/i.test(v.lang));
-      if (esVoice) utter.voice = esVoice;
-      window.speechSynthesis.speak(utter);
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "es-ES";
+        utter.rate = globalRate;
+        const esVoice = window.speechSynthesis.getVoices().find(v => /^es(-|_)/i.test(v.lang));
+        if (esVoice) utter.voice = esVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast("No se pudo reproducir el audio.");
+      }
     }
 
     // =========================================================================
-    // GESTIÓN DEL DICCIONARIO Y FILTROS
+    // GESTIÓN DEL DICCIONARIO, SINÓNIMOS, FAVORITAS Y FILTROS
     // =========================================================================
-    function mergeNewEntries(savedArray) {
-      const baseByEnglish = new Map();
-      INITIAL_VOCAB.forEach(base => {
-        baseByEnglish.set(normalizeKey(base.english), base);
+    function buildBaseSynonymMapByEnglish() {
+      const map = new Map();
+      INITIAL_VOCAB.forEach(item => {
+        if (item.english && item.synonyms) {
+          map.set(normalizeKey(item.english), item.synonyms);
+        }
       });
+      return map;
+    }
 
+    function mergeNewEntries(savedArray) {
+      const baseSynByEng = buildBaseSynonymMapByEnglish();
       const map = new Map();
       savedArray.forEach(item => {
         if (!item || !item.english) return;
-        const normKey = normalizeKey(item.english);
-        const baseMatch = baseByEnglish.get(normKey);
+        const normEng = normalizeKey(item.english);
         const existingSyn = String(item.synonyms || "").trim();
-        const fallbackSyn = (baseMatch && baseMatch.synonyms) || INITIAL_SYNONYMS[item.id] || "";
+        const fallbackSyn = INITIAL_SYNONYMS[item.id] || baseSynByEng.get(normEng) || "";
         const cleanItem = {
           ...item,
           english: capitalizeFirst(item.english),
@@ -3115,7 +3184,7 @@
           learned: Boolean(item.learned),
           starred: Boolean(item.starred)
         };
-        map.set(normKey, cleanItem);
+        map.set(normEng, cleanItem);
       });
 
       INITIAL_VOCAB.forEach(base => {
@@ -3136,7 +3205,7 @@
 
     function loadVocab() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY_VOCAB);
+        const raw = safeStorageGet(STORAGE_KEY_VOCAB);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length > 0) {
@@ -3145,7 +3214,9 @@
             return;
           }
         }
-      } catch (e) {}
+      } catch (e) {
+        // Si los datos guardados estuviesen dañados, se carga INITIAL_VOCAB
+      }
 
       vocabList = INITIAL_VOCAB.map(item => ({
         ...item,
@@ -3158,7 +3229,7 @@
     }
 
     function saveVocab() {
-      localStorage.setItem(STORAGE_KEY_VOCAB, JSON.stringify(vocabList));
+      safeStorageSet(STORAGE_KEY_VOCAB, JSON.stringify(vocabList));
       updateProgressUI();
     }
 
@@ -3225,7 +3296,7 @@
           <div class="space-y-1 text-xs sm:text-sm">
             ${explanation ? `<p class="text-slate-500">${escapeHtml(explanation)}</p>` : ""}
             <div class="flex items-center gap-1.5 text-slate-800 font-medium">
-              <button type="button" data-speak="${safeEx}" data-rate="normal" class="vocab-speak-btn w-6 h-6 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-[11px] shrink-0 transition" title="Escuchar ejemplo">🔊</button>
+              <button type="button" data-speak="${safeEx}" class="vocab-speak-btn w-6 h-6 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-[11px] shrink-0 transition" title="Escuchar ejemplo">🔊</button>
               <span>${safeEx}</span>
             </div>
           </div>
@@ -3235,8 +3306,20 @@
       const safeNote = escapeHtml(raw);
       return `
         <div class="flex items-center gap-1.5 text-xs sm:text-sm text-slate-700">
-          <button type="button" data-speak="${safeNote}" data-rate="normal" class="vocab-speak-btn w-6 h-6 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-[11px] shrink-0 transition" title="Escuchar ejemplo">🔊</button>
+          <button type="button" data-speak="${safeNote}" class="vocab-speak-btn w-6 h-6 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-[11px] shrink-0 transition" title="Escuchar ejemplo">🔊</button>
           <span>${safeNote}</span>
+        </div>
+      `;
+    }
+
+    function formatSynonymsWithAudio(synonyms) {
+      const raw = String(synonyms || "").trim();
+      if (!raw) return `<span class="text-slate-400 italic text-xs">—</span>`;
+      const speakable = escapeHtml(raw.replace(/\s*\/\s*/g, ", "));
+      return `
+        <div class="flex items-center gap-1.5 text-xs sm:text-sm text-slate-700">
+          <button type="button" data-speak="${speakable}" class="vocab-speak-btn w-6 h-6 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white inline-flex items-center justify-center text-[11px] shrink-0 transition" title="Escuchar sinónimos">🔊</button>
+          <span>${escapeHtml(raw)}</span>
         </div>
       `;
     }
@@ -3347,14 +3430,6 @@
         const safeId = escapeHtml(item.id);
         const safeEn = escapeHtml(item.english);
         const safeEs = escapeHtml(item.spanish);
-        const rawSyn = String(item.synonyms || "").trim();
-        const safeSyn = escapeHtml(rawSyn);
-        const synHtml = rawSyn
-          ? `<div class="flex items-center gap-1.5 text-slate-700 text-xs sm:text-sm">
-              <button type="button" data-speak="${safeSyn.replace(/\s*\/\s*/g, ", ")}" data-rate="normal" class="vocab-speak-btn w-6 h-6 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white inline-flex items-center justify-center text-[11px] shrink-0 transition" title="Pronunciar sinónimos">🔊</button>
-              <span>${safeSyn}</span>
-            </div>`
-          : `<span class="text-slate-400 italic text-xs">—</span>`;
         const catMeta = CATEGORY_META[item.category] || { label: item.category, tooltip: "" };
         const lvl = inferLevel(item);
         const levelBadge = lvl === "Básico"
@@ -3364,23 +3439,23 @@
           ? `<button type="button" onclick="toggleLearned('${safeId}')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition">✓ Aprendida</button>`
           : `<button type="button" onclick="toggleLearned('${safeId}')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Pendiente</button>`;
         const starBtn = item.starred
-          ? `<button type="button" onclick="toggleStarred('${safeId}')" class="w-8 h-8 rounded-full bg-amber-50 text-amber-500 hover:bg-amber-100 inline-flex items-center justify-center text-base transition" title="Quitar de destacadas">⭐</button>`
-          : `<button type="button" onclick="toggleStarred('${safeId}')" class="w-8 h-8 rounded-full text-slate-300 hover:text-amber-500 hover:bg-amber-50 inline-flex items-center justify-center text-base transition" title="Marcar como destacada">☆</button>`;
+          ? `<button type="button" onclick="toggleStarred('${safeId}')" class="w-7 h-7 rounded-full bg-amber-100 text-amber-500 hover:bg-amber-200 inline-flex items-center justify-center text-sm transition" title="Quitar de destacadas">⭐</button>`
+          : `<button type="button" onclick="toggleStarred('${safeId}')" class="w-7 h-7 rounded-full text-slate-300 hover:text-amber-500 hover:bg-amber-50 inline-flex items-center justify-center text-base transition" title="Marcar como destacada">☆</button>`;
         const rowBg = item.starred
           ? "bg-amber-50/40"
           : (item.learned ? "bg-emerald-50/20" : "");
 
         return `
           <tr class="hover:bg-slate-50/80 transition ${rowBg}">
-            <td class="px-4 py-3 text-center whitespace-nowrap">${starBtn}</td>
+            <td class="px-3 py-3 text-center whitespace-nowrap">${starBtn}</td>
             <td class="px-4 py-3 font-bold text-slate-900">
               <div class="flex items-center gap-1.5">
-                <button type="button" data-speak="${safeEn}" data-rate="normal" class="vocab-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar">🔊</button>
+                <button type="button" data-speak="${safeEn}" class="vocab-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar">🔊</button>
                 <span>${safeEn}</span>
               </div>
             </td>
             <td class="px-4 py-3 text-slate-700 font-medium">${safeEs}</td>
-            <td class="px-4 py-3">${synHtml}</td>
+            <td class="px-4 py-3">${formatSynonymsWithAudio(item.synonyms)}</td>
             <td class="px-4 py-3 whitespace-nowrap">
               <span data-tooltip="${escapeHtml(catMeta.tooltip)}" class="cat-tooltip inline-block px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
                 ${escapeHtml(catMeta.label)}
@@ -3402,8 +3477,6 @@
           const safeId = escapeHtml(item.id);
           const safeEn = escapeHtml(item.english);
           const safeEs = escapeHtml(item.spanish);
-          const rawSyn = String(item.synonyms || "").trim();
-          const safeSyn = escapeHtml(rawSyn);
           const lvl = inferLevel(item);
           const levelBadge = lvl === "Básico"
             ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">Básico</span>`
@@ -3412,8 +3485,8 @@
             ? `<button type="button" onclick="toggleLearned('${safeId}')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">✓ Aprendida</button>`
             : `<button type="button" onclick="toggleLearned('${safeId}')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Pendiente</button>`;
           const starBtn = item.starred
-            ? `<button type="button" onclick="toggleStarred('${safeId}')" class="w-9 h-9 rounded-full bg-amber-50 text-amber-500 inline-flex items-center justify-center text-base" title="Quitar de destacadas">⭐</button>`
-            : `<button type="button" onclick="toggleStarred('${safeId}')" class="w-9 h-9 rounded-full bg-slate-100 text-slate-400 inline-flex items-center justify-center text-base" title="Marcar como destacada">☆</button>`;
+            ? `<button type="button" onclick="toggleStarred('${safeId}')" class="w-9 h-9 rounded-full bg-amber-100 text-amber-500 inline-flex items-center justify-center text-base" title="Quitar de destacadas">⭐</button>`
+            : `<button type="button" onclick="toggleStarred('${safeId}')" class="w-9 h-9 rounded-full bg-slate-100 text-slate-400 inline-flex items-center justify-center text-lg" title="Marcar como destacada">☆</button>`;
           const cardBg = item.starred
             ? "bg-amber-50/40"
             : (item.learned ? "bg-emerald-50/20" : "bg-white");
@@ -3424,11 +3497,11 @@
                 <div>
                   <p class="font-extrabold text-base text-slate-900">${safeEn}</p>
                   <p class="text-sm text-slate-600 font-medium">${safeEs}</p>
-                  ${rawSyn ? `<p class="text-xs text-indigo-700 mt-0.5"><span class="font-semibold text-slate-500">Sinónimos:</span> ${safeSyn}</p>` : ""}
+                  ${item.synonyms ? `<p class="text-xs text-indigo-700 mt-1"><strong>Sinónimos:</strong> ${escapeHtml(item.synonyms)}</p>` : ""}
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
                   ${starBtn}
-                  <button type="button" data-speak="${safeEn}" data-rate="normal" class="vocab-speak-btn w-9 h-9 rounded-full bg-blue-50 text-blue-600 inline-flex items-center justify-center text-sm" title="Pronunciar">🔊</button>
+                  <button type="button" data-speak="${safeEn}" class="vocab-speak-btn w-9 h-9 rounded-full bg-blue-50 text-blue-600 inline-flex items-center justify-center text-sm" title="Pronunciar">🔊</button>
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
@@ -3469,7 +3542,8 @@
       document.getElementById("editId").value = item.id;
       document.getElementById("editEnglish").value = item.english;
       document.getElementById("editSpanish").value = item.spanish;
-      document.getElementById("editSynonyms").value = item.synonyms || "";
+      const synInput = document.getElementById("editSynonyms");
+      if (synInput) synInput.value = item.synonyms || "";
       document.getElementById("editCategory").value = item.category;
       document.getElementById("editLevel").value = inferLevel(item);
       document.getElementById("editNotes").value = item.notes || "";
@@ -3509,7 +3583,7 @@
     }
 
     // =========================================================================
-    // CONNECTING WORDS
+    // CONNECTING WORDS (SOLO LECTURA)
     // =========================================================================
     function loadConnectingWords() {
       const editor = document.getElementById("connectingEditor");
@@ -3518,39 +3592,38 @@
     }
 
     // =========================================================================
-    // IRREGULAR VERBS
+    // IRREGULAR VERBS (42 VERBOS CON FAVORITAS ⭐)
     // =========================================================================
     function loadIrregularStarred() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY_IRREGULAR_STARRED);
-        const parsed = raw ? JSON.parse(raw) : [];
-        irregularStarredSet = new Set(Array.isArray(parsed) ? parsed : []);
+        const raw = safeStorageGet(STORAGE_KEY_IRREGULAR_STARRED);
+        const arr = raw ? JSON.parse(raw) : [];
+        irregularStarredSet = new Set(Array.isArray(arr) ? arr : []);
       } catch (e) {
         irregularStarredSet = new Set();
       }
     }
 
     function saveIrregularStarred() {
-      localStorage.setItem(STORAGE_KEY_IRREGULAR_STARRED, JSON.stringify(Array.from(irregularStarredSet)));
+      safeStorageSet(STORAGE_KEY_IRREGULAR_STARRED, JSON.stringify(Array.from(irregularStarredSet)));
     }
 
-    function toggleIrregularStarred(infinitive) {
-      const key = normalizeKey(infinitive);
-      if (irregularStarredSet.has(key)) {
-        irregularStarredSet.delete(key);
+    function toggleIrregularStarred(id) {
+      if (irregularStarredSet.has(id)) {
+        irregularStarredSet.delete(id);
       } else {
-        irregularStarredSet.add(key);
+        irregularStarredSet.add(id);
       }
       saveIrregularStarred();
       renderIrregularVerbs();
     }
 
     function toggleIrregularStarSort() {
-      irregularSortStarred = !irregularSortStarred;
+      irregularStarSort = !irregularStarSort;
       const icon = document.getElementById("irregularStarSortIcon");
       if (icon) {
-        icon.textContent = irregularSortStarred ? "▲" : "⇅";
-        icon.className = irregularSortStarred ? "text-[11px] text-amber-600 font-bold" : "text-[11px] text-slate-400";
+        icon.textContent = irregularStarSort ? "▲" : "⇅";
+        icon.className = irregularStarSort ? "text-[11px] text-amber-600 font-bold" : "text-[11px] text-slate-400";
       }
       renderIrregularVerbs();
     }
@@ -3562,21 +3635,23 @@
       if (!tbody) return;
 
       const q = normalizeKey(irregularSearchQuery);
-      let filtered = IRREGULAR_VERBS.filter(v => {
-        const isStarred = irregularStarredSet.has(normalizeKey(v.infinitive));
-        if (irregularFilterMode === "starred" && !isStarred) return false;
-        if (!q) return true;
-        return `${v.infinitive} ${v.past} ${v.participle} ${v.spanish}`.toLowerCase().includes(q);
+      let filtered = IRREGULAR_VERBS_DATA.filter(v => {
+        if (irregularFilter === "starred" && !irregularStarredSet.has(v.id)) return false;
+        if (q) {
+          const hay = `${v.infinitive} ${v.past} ${v.participle} ${v.spanish}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
       });
 
-      if (irregularSortStarred) {
-        filtered = [...filtered].sort((a, b) => {
-          const sa = irregularStarredSet.has(normalizeKey(a.infinitive)) ? 0 : 1;
-          const sb = irregularStarredSet.has(normalizeKey(b.infinitive)) ? 0 : 1;
+      filtered.sort((a, b) => {
+        if (irregularStarSort) {
+          const sa = irregularStarredSet.has(a.id) ? 0 : 1;
+          const sb = irregularStarredSet.has(b.id) ? 0 : 1;
           if (sa !== sb) return sa - sb;
-          return a.infinitive.localeCompare(b.infinitive, "en", { sensitivity: "base" });
-        });
-      }
+        }
+        return a.infinitive.localeCompare(b.infinitive, "en", { sensitivity: "base" });
+      });
 
       if (badgeEl) {
         badgeEl.textContent = `${filtered.length} ${filtered.length === 1 ? "verbo" : "verbos"}`;
@@ -3584,43 +3659,42 @@
 
       if (filtered.length === 0) {
         tbody.innerHTML = "";
-        if (emptyEl) emptyEl.classList.remove("hidden");
+        emptyEl?.classList.remove("hidden");
         return;
       }
-      if (emptyEl) emptyEl.classList.add("hidden");
+      emptyEl?.classList.add("hidden");
 
       tbody.innerHTML = filtered.map(v => {
-        const safeInf = escapeHtml(v.infinitive);
-        const safePast = escapeHtml(v.past);
-        const safePart = escapeHtml(v.participle);
-        const safeEs = escapeHtml(v.spanish);
-        const isStarred = irregularStarredSet.has(normalizeKey(v.infinitive));
+        const isStarred = irregularStarredSet.has(v.id);
         const starBtn = isStarred
-          ? `<button type="button" onclick="toggleIrregularStarred('${safeInf}')" class="w-8 h-8 rounded-full bg-amber-50 text-amber-500 hover:bg-amber-100 inline-flex items-center justify-center text-base transition" title="Quitar de destacados">⭐</button>`
-          : `<button type="button" onclick="toggleIrregularStarred('${safeInf}')" class="w-8 h-8 rounded-full text-slate-300 hover:text-amber-500 hover:bg-amber-50 inline-flex items-center justify-center text-base transition" title="Marcar como destacado">☆</button>`;
+          ? `<button type="button" onclick="toggleIrregularStarred('${escapeHtml(v.id)}')" class="w-7 h-7 rounded-full bg-amber-100 text-amber-500 hover:bg-amber-200 inline-flex items-center justify-center text-sm transition" title="Quitar de destacados">⭐</button>`
+          : `<button type="button" onclick="toggleIrregularStarred('${escapeHtml(v.id)}')" class="w-7 h-7 rounded-full text-slate-300 hover:text-amber-500 hover:bg-amber-50 inline-flex items-center justify-center text-base transition" title="Marcar como destacado">☆</button>`;
+        const speakInf = escapeHtml(v.infinitive);
+        const speakPast = escapeHtml(v.past.replace(/\s*\/\s*/g, ", "));
+        const speakPart = escapeHtml(v.participle.replace(/\s*\/\s*/g, ", "));
 
         return `
           <tr class="hover:bg-slate-50/80 transition ${isStarred ? "bg-amber-50/40" : ""}">
             <td class="px-4 py-3 text-center whitespace-nowrap">${starBtn}</td>
             <td class="px-4 py-3 font-bold text-slate-900 whitespace-nowrap">
               <div class="flex items-center gap-1.5">
-                <button type="button" data-speak="${safeInf}" class="irreg-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar infinitivo">🔊</button>
-                <span>${safeInf}</span>
+                <button type="button" data-speak="${speakInf}" class="irreg-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Escuchar infinitivo">🔊</button>
+                <span>${escapeHtml(v.infinitive)}</span>
               </div>
             </td>
             <td class="px-4 py-3 font-semibold text-indigo-800 whitespace-nowrap">
               <div class="flex items-center gap-1.5">
-                <button type="button" data-speak="${safePast.replace(/\s*\/\s*/g, ", ")}" class="irreg-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar pasado">🔊</button>
-                <span>${safePast}</span>
+                <button type="button" data-speak="${speakPast}" class="irreg-speak-btn w-7 h-7 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Escuchar pasado">🔊</button>
+                <span>${escapeHtml(v.past)}</span>
               </div>
             </td>
             <td class="px-4 py-3 font-semibold text-emerald-800 whitespace-nowrap">
               <div class="flex items-center gap-1.5">
-                <button type="button" data-speak="${safePart.replace(/\s*\/\s*/g, ", ")}" class="irreg-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar participio">🔊</button>
-                <span>${safePart}</span>
+                <button type="button" data-speak="${speakPart}" class="irreg-speak-btn w-7 h-7 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Escuchar participio">🔊</button>
+                <span>${escapeHtml(v.participle)}</span>
               </div>
             </td>
-            <td class="px-4 py-3 text-slate-700 font-medium">${safeEs}</td>
+            <td class="px-4 py-3 text-slate-700 font-medium">${escapeHtml(v.spanish)}</td>
           </tr>
         `;
       }).join("");
@@ -3725,7 +3799,7 @@
                     <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(item.spanish)}</p>
                   </div>
                   <div class="inline-flex items-center gap-1 shrink-0">
-                    <button type="button" data-speak="${safeEn}" data-rate="normal" class="theme-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs transition" title="Pronunciar">🔊</button>
+                    <button type="button" data-speak="${safeEn}" class="theme-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs transition" title="Pronunciar">🔊</button>
                   </div>
                 </div>
               `;
@@ -3757,7 +3831,7 @@
                     <p class="text-xs sm:text-sm text-slate-600">${escapeHtml(item.spanish)}</p>
                   </div>
                   <div class="inline-flex items-center gap-1.5 shrink-0">
-                    <button type="button" data-speak="${safeEn}" data-rate="normal" class="theme-speak-btn px-2.5 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white text-xs font-semibold transition" title="Escuchar frase">🔊 Oír</button>
+                    <button type="button" data-speak="${safeEn}" class="theme-speak-btn px-2.5 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white text-xs font-semibold transition" title="Escuchar frase">🔊 Oír</button>
                     <button type="button" data-copy="${safeEn}" class="theme-copy-btn px-2 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs font-semibold transition" title="Copiar frase">📋</button>
                   </div>
                 </div>
@@ -3908,7 +3982,7 @@
                 ${highlightTargetWords(s.text, s.highlights)}
               </span>
               <div class="inline-flex items-center gap-1 shrink-0">
-                <button type="button" data-speak="${safeSentence}" data-rate="normal" class="sound-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs transition" title="Escuchar">🔊</button>
+                <button type="button" data-speak="${safeSentence}" class="sound-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs transition" title="Escuchar">🔊</button>
               </div>
             </li>
           `;
@@ -3932,7 +4006,7 @@
 
               <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
                 <span><strong>Ejemplo:</strong> "${escapeHtml(sound.exampleWord)}" <span class="text-slate-500">(${escapeHtml(sound.exampleHint)})</span></span>
-                <button type="button" data-speak="${escapeHtml(sound.exampleWord)}" data-rate="normal" class="sound-speak-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-indigo-700 font-semibold hover:bg-indigo-600 hover:text-white transition shrink-0">🔊 Oír</button>
+                <button type="button" data-speak="${escapeHtml(sound.exampleWord)}" class="sound-speak-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-indigo-700 font-semibold hover:bg-indigo-600 hover:text-white transition shrink-0">🔊 Oír</button>
               </div>
             </div>
 
@@ -4029,7 +4103,7 @@
             <p class="text-slate-600">🇪🇸 ${escapeHtml(item.spanish)}</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="speakText('${escapeHtml(item.english)}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-blue-700 hover:bg-blue-50">🔊 EN</button>
+            <button type="button" data-speak-en="${escapeHtml(item.english)}" class="hist-speak-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-blue-700 hover:bg-blue-50">🔊 EN</button>
           </div>
         </div>
       `).join("");
@@ -4118,7 +4192,7 @@
 
     function loadSavedVoiceTranslations() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY_SAVED_VOICE);
+        const raw = safeStorageGet(STORAGE_KEY_SAVED_VOICE);
         savedVoiceList = raw ? JSON.parse(raw) : [];
         if (!Array.isArray(savedVoiceList)) savedVoiceList = [];
       } catch (e) {
@@ -4128,7 +4202,7 @@
     }
 
     function saveSavedVoiceTranslations() {
-      localStorage.setItem(STORAGE_KEY_SAVED_VOICE, JSON.stringify(savedVoiceList));
+      safeStorageSet(STORAGE_KEY_SAVED_VOICE, JSON.stringify(savedVoiceList));
       renderSavedVoiceTranslations();
     }
 
@@ -4167,8 +4241,8 @@
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="speakText('${escapeHtml(item.english)}')" class="px-2.5 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white text-xs font-semibold transition">🔊 Oír</button>
-              <button type="button" onclick="speakSpanishText('${escapeHtml(item.spanish)}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold transition">🇪🇸 ES</button>
+              <button type="button" data-speak-en="${escapeHtml(item.english)}" class="sv-speak-en-btn px-2.5 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white text-xs font-semibold transition">🔊 Oír</button>
+              <button type="button" data-speak-es="${escapeHtml(item.spanish)}" class="sv-speak-es-btn px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold transition">🇪🇸 ES</button>
             </div>
             <button type="button" onclick="deleteSavedVoice('${escapeHtml(item.id)}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Eliminar">🗑️</button>
           </div>
@@ -4183,7 +4257,7 @@
     }
 
     // =========================================================================
-    // IMPORTACIÓN EXCEL Y RESPALDOS
+    // IMPORTACIÓN EXCEL Y EXPORTACIÓN (.xlsx CON RESPALDO .csv)
     // =========================================================================
     function handleExcelUpload(file) {
       if (!file || typeof XLSX === "undefined") {
@@ -4208,14 +4282,15 @@
               const keys = Object.keys(row);
               const enKey = keys.find(k => /^(english|ingl[eé]s|palabra|word|term)/i.test(k.trim())) || keys[0];
               const esKey = keys.find(k => /^(spanish|espa[nñ]ol|traducci[oó]n|meaning)/i.test(k.trim())) || keys[1];
-              const synKey = keys.find(k => /^(synonym|sin[oó]nimo)/i.test(k.trim()));
-              const noteKey = keys.find(k => /^(notes|notas|ejemplo|example)/i.test(k.trim())) || (synKey ? keys[3] : keys[2]);
+              const synKey = keys.find(k => /^(synonyms?|sin[oó]nimos?)/i.test(k.trim()));
+              const noteKey = keys.find(k => /^(notes?|notas?|ejemplo|example)/i.test(k.trim())) ||
+                keys.find(k => k !== enKey && k !== esKey && k !== synKey && !/^(level|nivel|estado|status|destacad|starred)/i.test(k.trim()));
               const lvlKey = keys.find(k => /^(level|nivel)/i.test(k.trim()));
 
               const enVal = capitalizeFirst(row[enKey]);
               const esVal = capitalizeFirst(row[esKey]);
               const synVal = synKey ? String(row[synKey] || "").trim() : "";
-              const noteVal = String(row[noteKey] || "").trim();
+              const noteVal = noteKey ? String(row[noteKey] || "").trim() : "";
               const rawLvl = lvlKey ? String(row[lvlKey] || "").trim() : "";
               const lvlVal = /avanzado|advanced/i.test(rawLvl) ? "Avanzado" : "Básico";
 
@@ -4254,19 +4329,6 @@
       reader.readAsArrayBuffer(file);
     }
 
-    function exportJsonBackup() {
-      const blob = new Blob([JSON.stringify(vocabList, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `curso-ingles-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("Respaldo JSON descargado.");
-    }
-
     function triggerBlobDownload(blob, filename) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -4278,67 +4340,79 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
+    function exportJsonBackup() {
+      try {
+        const blob = new Blob([JSON.stringify(vocabList, null, 2)], { type: "application/json" });
+        triggerBlobDownload(blob, `curso-ingles-respaldo-${new Date().toISOString().slice(0, 10)}.json`);
+        showToast("Respaldo JSON descargado.");
+      } catch (err) {
+        showToast("Error al exportar el respaldo JSON.");
+      }
+    }
+
+    function exportCsvFallback(dateStr) {
+      const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const header = ["Categoría", "Inglés", "Español", "Sinónimos", "Nivel", "Estado", "Destacada", "Notas / Ejemplo"].map(esc).join(";");
+      const lines = vocabList.map(item => [
+        item.category || "Vocabulary",
+        item.english,
+        item.spanish,
+        item.synonyms || "",
+        inferLevel(item),
+        item.learned ? "Aprendida" : "Pendiente",
+        item.starred ? "Sí" : "No",
+        item.notes || ""
+      ].map(esc).join(";"));
+      const csvContent = "\uFEFF" + [header, ...lines].join("\r\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      triggerBlobDownload(blob, `curso-ingles-diccionario-${dateStr}.csv`);
+      showToast("Exportado como CSV compatible con Excel.");
+    }
+
     function exportExcelFile() {
       const dateStr = new Date().toISOString().slice(0, 10);
-      if (typeof XLSX !== "undefined") {
-        try {
-          const wb = XLSX.utils.book_new();
-          const grouped = {};
-          vocabList.forEach(item => {
-            const cat = item.category || "Vocabulary";
-            if (!grouped[cat]) grouped[cat] = [];
-            grouped[cat].push({
-              "Inglés": item.english,
-              "Español": item.spanish,
-              "Sinónimos": item.synonyms || "",
-              "Nivel": inferLevel(item),
-              "Estado": item.learned ? "Aprendida" : "Pendiente",
-              "Destacada": item.starred ? "Sí" : "No",
-              "Notas / Ejemplo": item.notes || ""
-            });
-          });
-
-          Object.keys(grouped).forEach(cat => {
-            const ws = XLSX.utils.json_to_sheet(grouped[cat]);
-            XLSX.utils.book_append_sheet(wb, ws, cat.slice(0, 31));
-          });
-
-          const wbout = XLSX.write(wb, { bookType: "xlsx", type: "array" });
-          const blob = new Blob([wbout], {
-            type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-          });
-          triggerBlobDownload(blob, `curso-ingles-diccionario-${dateStr}.xlsx`);
-          showToast("Archivo Excel (.xlsx) exportado.");
-          return;
-        } catch (err) {}
+      if (typeof XLSX === "undefined") {
+        exportCsvFallback(dateStr);
+        return;
       }
 
-      // Respaldo automático en CSV compatible con Excel si la librería XLSX no estuviera disponible
-      const csvEscape = val => `"${String(val ?? "").replace(/"/g, '""')}"`;
-      const headers = ["Categoría", "Inglés", "Español", "Sinónimos", "Nivel", "Estado", "Destacada", "Notas / Ejemplo"];
-      const lines = [headers.map(csvEscape).join(";")];
-      vocabList.forEach(item => {
-        lines.push([
-          item.category || "Vocabulary",
-          item.english,
-          item.spanish,
-          item.synonyms || "",
-          inferLevel(item),
-          item.learned ? "Aprendida" : "Pendiente",
-          item.starred ? "Sí" : "No",
-          item.notes || ""
-        ].map(csvEscape).join(";"));
-      });
-      const csvBlob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
-      triggerBlobDownload(csvBlob, `curso-ingles-diccionario-${dateStr}.csv`);
-      showToast("Archivo CSV compatible con Excel exportado.");
+      try {
+        const wb = XLSX.utils.book_new();
+        const grouped = {};
+        vocabList.forEach(item => {
+          const cat = item.category || "Vocabulary";
+          if (!grouped[cat]) grouped[cat] = [];
+          grouped[cat].push({
+            "Inglés": item.english,
+            "Español": item.spanish,
+            "Sinónimos": item.synonyms || "",
+            "Nivel": inferLevel(item),
+            "Estado": item.learned ? "Aprendida" : "Pendiente",
+            "Destacada": item.starred ? "Sí" : "No",
+            "Notas / Ejemplo": item.notes || ""
+          });
+        });
+
+        Object.keys(grouped).forEach(cat => {
+          const ws = XLSX.utils.json_to_sheet(grouped[cat]);
+          const sheetName = cat.replace(/[\\/?*[\]:]/g, " ").slice(0, 31) || "Vocabulary";
+          XLSX.utils.book_append_sheet(wb, ws, sheetName);
+        });
+
+        const wbout = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+        const blob = new Blob([wbout], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+        triggerBlobDownload(blob, `curso-ingles-diccionario-${dateStr}.xlsx`);
+        showToast("Archivo Excel (.xlsx) exportado.");
+      } catch (err) {
+        exportCsvFallback(dateStr);
+      }
     }
 
     // =========================================================================
     // INICIALIZACIÓN DE EVENTOS
     // =========================================================================
     function initApp() {
-      if (window.screen && window.screen.width <= 520 && localStorage.getItem(STORAGE_KEY_WEB_VIEW) === "1") {
+      if (window.screen && window.screen.width <= 520 && safeStorageGet(STORAGE_KEY_WEB_VIEW) === "1") {
         applyWebViewMode(true, false);
       }
       document.getElementById("toggleWebViewBtn")?.addEventListener("click", () => {
@@ -4374,7 +4448,7 @@
 
       document.getElementById("voiceSelect")?.addEventListener("change", e => {
         selectedVoiceURI = e.target.value;
-        localStorage.setItem(STORAGE_KEY_VOICE, selectedVoiceURI);
+        safeStorageSet(STORAGE_KEY_VOICE, selectedVoiceURI);
       });
 
       const speedNormalBtn = document.getElementById("speedNormalBtn");
@@ -4390,6 +4464,7 @@
         speedNormalBtn.className = "px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition";
       });
 
+      // Diccionario
       const searchInput = document.getElementById("searchInput");
       const clearSearchBtn = document.getElementById("clearSearchBtn");
       searchInput?.addEventListener("input", e => {
@@ -4456,11 +4531,10 @@
       document.getElementById("tab-table")?.addEventListener("click", e => {
         const btn = e.target.closest(".vocab-speak-btn");
         if (!btn) return;
-        const text = btn.getAttribute("data-speak");
-        const rate = btn.getAttribute("data-rate") === "slow" ? 0.65 : null;
-        speakText(text, rate);
+        speakText(btn.getAttribute("data-speak"));
       });
 
+      // Contenidos temáticos
       const themeSearchInput = document.getElementById("themeSearchInput");
       const clearThemeSearchBtn = document.getElementById("clearThemeSearchBtn");
       themeSearchInput?.addEventListener("input", e => {
@@ -4506,9 +4580,7 @@
       document.getElementById("tab-themes")?.addEventListener("click", e => {
         const speakBtn = e.target.closest(".theme-speak-btn");
         if (speakBtn) {
-          const text = speakBtn.getAttribute("data-speak");
-          const rate = speakBtn.getAttribute("data-rate") === "slow" ? 0.65 : null;
-          speakText(text, rate);
+          speakText(speakBtn.getAttribute("data-speak"));
           return;
         }
         const copyBtn = e.target.closest(".theme-copy-btn");
@@ -4517,6 +4589,43 @@
         }
       });
 
+      // Irregular Verbs
+      const irregSearch = document.getElementById("irregularSearchInput");
+      const clearIrregSearch = document.getElementById("clearIrregularSearchBtn");
+      irregSearch?.addEventListener("input", e => {
+        irregularSearchQuery = e.target.value;
+        clearIrregSearch?.classList.toggle("hidden", !irregularSearchQuery);
+        renderIrregularVerbs();
+      });
+      clearIrregSearch?.addEventListener("click", () => {
+        if (!irregSearch) return;
+        irregSearch.value = "";
+        irregularSearchQuery = "";
+        clearIrregSearch.classList.add("hidden");
+        renderIrregularVerbs();
+        irregSearch.focus();
+      });
+
+      document.querySelectorAll(".irregular-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          irregularFilter = btn.getAttribute("data-irregular-filter") || "all";
+          document.querySelectorAll(".irregular-filter-btn").forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? "irregular-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition"
+              : "irregular-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+          });
+          renderIrregularVerbs();
+        });
+      });
+
+      document.getElementById("irregularTableBody")?.addEventListener("click", e => {
+        const btn = e.target.closest(".irreg-speak-btn");
+        if (!btn) return;
+        speakText(btn.getAttribute("data-speak"));
+      });
+
+      // Modales
       document.getElementById("closeEditModalBtn")?.addEventListener("click", closeEditModal);
       document.getElementById("cancelEditModalBtn")?.addEventListener("click", closeEditModal);
       document.getElementById("editEntryForm")?.addEventListener("submit", e => {
@@ -4526,7 +4635,7 @@
         if (idx !== -1) {
           vocabList[idx].english = capitalizeFirst(document.getElementById("editEnglish").value);
           vocabList[idx].spanish = capitalizeFirst(document.getElementById("editSpanish").value);
-          vocabList[idx].synonyms = document.getElementById("editSynonyms").value.trim();
+          vocabList[idx].synonyms = String(document.getElementById("editSynonyms")?.value || "").trim();
           vocabList[idx].category = document.getElementById("editCategory").value;
           vocabList[idx].level = document.getElementById("editLevel").value;
           vocabList[idx].notes = document.getElementById("editNotes").value.trim();
@@ -4545,48 +4654,15 @@
         if (fn) fn();
       });
 
-      const cwEditor = document.getElementById("connectingEditor");
-      cwEditor?.addEventListener("click", e => {
+      // Connecting Words (solo lectura con botones de audio)
+      document.getElementById("connectingEditor")?.addEventListener("click", e => {
         const btn = e.target.closest(".cw-speak-btn");
         if (!btn) return;
         e.preventDefault();
         speakText(btn.getAttribute("data-speak"));
       });
 
-      const irregularSearchInput = document.getElementById("irregularSearchInput");
-      const clearIrregularSearchBtn = document.getElementById("clearIrregularSearchBtn");
-      irregularSearchInput?.addEventListener("input", e => {
-        irregularSearchQuery = e.target.value;
-        clearIrregularSearchBtn?.classList.toggle("hidden", !irregularSearchQuery);
-        renderIrregularVerbs();
-      });
-      clearIrregularSearchBtn?.addEventListener("click", () => {
-        if (!irregularSearchInput) return;
-        irregularSearchInput.value = "";
-        irregularSearchQuery = "";
-        clearIrregularSearchBtn.classList.add("hidden");
-        renderIrregularVerbs();
-        irregularSearchInput.focus();
-      });
-      document.getElementById("tab-irregular")?.addEventListener("click", e => {
-        const btn = e.target.closest(".irreg-speak-btn");
-        if (!btn) return;
-        speakText(btn.getAttribute("data-speak"));
-      });
-
-      document.querySelectorAll(".irregular-filter-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          irregularFilterMode = btn.getAttribute("data-irregular-filter") || "all";
-          document.querySelectorAll(".irregular-filter-btn").forEach(b => {
-            const active = b === btn;
-            b.className = active
-              ? "irregular-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition"
-              : "irregular-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
-          });
-          renderIrregularVerbs();
-        });
-      });
-
+      // Los 44 sonidos del inglés
       const soundSearchInput = document.getElementById("soundSearchInput");
       const clearSoundSearchBtn = document.getElementById("clearSoundSearchBtn");
       soundSearchInput?.addEventListener("input", e => {
@@ -4632,11 +4708,10 @@
       document.getElementById("soundsGrid")?.addEventListener("click", e => {
         const btn = e.target.closest(".sound-speak-btn");
         if (!btn) return;
-        const text = btn.getAttribute("data-speak");
-        const rate = btn.getAttribute("data-rate") === "slow" ? 0.65 : null;
-        speakText(text, rate);
+        speakText(btn.getAttribute("data-speak"));
       });
 
+      // Traductor de voz
       recognition = setupSpeechRecognition();
       document.getElementById("trMicBtn")?.addEventListener("click", () => {
         if (!recognition) {
@@ -4734,6 +4809,13 @@
         renderSessionHistory();
       });
 
+      document.getElementById("trHistoryList")?.addEventListener("click", e => {
+        const btn = e.target.closest(".hist-speak-btn");
+        if (!btn) return;
+        speakText(btn.getAttribute("data-speak-en"));
+      });
+
+      // Mis traducciones de voz
       const svSearchInput = document.getElementById("savedVoiceSearchInput");
       const clearSvSearchBtn = document.getElementById("clearSavedVoiceSearchBtn");
       svSearchInput?.addEventListener("input", e => {
@@ -4750,6 +4832,18 @@
         svSearchInput.focus();
       });
 
+      document.getElementById("savedVoiceList")?.addEventListener("click", e => {
+        const enBtn = e.target.closest(".sv-speak-en-btn");
+        if (enBtn) {
+          speakText(enBtn.getAttribute("data-speak-en"));
+          return;
+        }
+        const esBtn = e.target.closest(".sv-speak-es-btn");
+        if (esBtn) {
+          speakSpanishText(esBtn.getAttribute("data-speak-es"));
+        }
+      });
+
       document.getElementById("clearSavedVoiceBtn")?.addEventListener("click", () => {
         if (!savedVoiceList.length) return;
         openConfirmModal(
@@ -4763,11 +4857,12 @@
         );
       });
 
+      // Alta manual
       document.getElementById("addEntryForm")?.addEventListener("submit", e => {
         e.preventDefault();
         const en = capitalizeFirst(document.getElementById("addEnglish").value);
         const es = capitalizeFirst(document.getElementById("addSpanish").value);
-        const syn = document.getElementById("addSynonyms").value.trim();
+        const syn = String(document.getElementById("addSynonyms")?.value || "").trim();
         const cat = document.getElementById("addCategory").value;
         const lvl = document.getElementById("addLevel").value;
         const notes = document.getElementById("addNotes").value.trim();
@@ -4781,7 +4876,8 @@
           category: cat,
           level: lvl,
           notes,
-          learned: false
+          learned: false,
+          starred: false
         });
         saveVocab();
         renderCategoryFilters();
@@ -4790,6 +4886,7 @@
         showToast(`"${en}" añadida al diccionario.`);
       });
 
+      // Importar Excel y respaldos
       document.getElementById("excelFileInput")?.addEventListener("change", e => {
         const file = e.target.files?.[0];
         if (file) handleExcelUpload(file);
@@ -4832,13 +4929,14 @@
         reader.readAsText(file);
       });
 
+      // Carga inicial
       loadVocab();
+      loadIrregularStarred();
       updateProgressUI();
       renderCategoryFilters();
       renderVocabTable();
       renderThemeFilters();
       renderThemesContent();
-      loadIrregularStarred();
       renderIrregularVerbs();
       loadConnectingWords();
       renderSounds();
