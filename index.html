@@ -125,20 +125,17 @@
         width: 2.15rem;
         height: 2.15rem;
         font-size: 0.9rem;
-      }
-    }
-
-    /* Separación entre vista de escritorio (incluyendo Preview dividido) y móviles reales (< 520px) */
-    @media (min-width: 521px) {
-      .mobile-dict-only {
+    /* Separación entre vista de escritorio (incluyendo Preview dividido) y móviles (<= 640px) */
+    @media (min-width: 641px) {
+      body:not(.force-mobile-view) .mobile-dict-only {
         display: none !important;
       }
-      body:not(.force-web-view) .mobile-switch-only {
+      body:not(.force-web-view):not(.force-mobile-view) .mobile-switch-only {
         display: none !important;
       }
     }
-    @media (max-width: 520px) {
-      .desktop-dict-only {
+    @media (max-width: 640px) {
+      body:not(.force-web-view) .desktop-dict-only {
         display: none !important;
       }
     }
@@ -147,6 +144,9 @@
     }
     body.force-web-view .desktop-dict-only {
       display: block !important;
+    }
+    body.force-mobile-view .desktop-dict-only {
+      display: none !important;
     }
 
     /* Resaltado de palabras objetivo en Los 44 sonidos del inglés */
@@ -3056,6 +3056,16 @@
     function applyWebViewMode(enable, savePref = true) {
       forceWebView = Boolean(enable);
       document.body.classList.toggle("force-web-view", forceWebView);
+      document.body.classList.toggle("force-mobile-view", !forceWebView);
+
+      const viewportMeta = document.getElementById("viewportMeta");
+      if (viewportMeta) {
+        viewportMeta.setAttribute(
+          "content",
+          forceWebView ? "width=1200" : "width=device-width, initial-scale=1.0"
+        );
+      }
+
       const iconEl = document.getElementById("toggleWebViewIcon");
       const textEl = document.getElementById("toggleWebViewText");
       if (iconEl) iconEl.textContent = forceWebView ? "📱" : "🖥️";
@@ -4418,8 +4428,10 @@
     // INICIALIZACIÓN DE EVENTOS
     // =========================================================================
     function initApp() {
-      if (window.screen && window.screen.width <= 520 && safeStorageGet(STORAGE_KEY_WEB_VIEW) === "1") {
-        applyWebViewMode(true, false);
+      const isSmallDevice = (window.screen && Math.min(window.screen.width, window.screen.height) <= 640) || window.innerWidth <= 640;
+      if (isSmallDevice) {
+        const savedWebPref = safeStorageGet(STORAGE_KEY_WEB_VIEW);
+        applyWebViewMode(savedWebPref === "1", false);
       }
       document.getElementById("toggleWebViewBtn")?.addEventListener("click", () => {
         applyWebViewMode(!forceWebView, true);
