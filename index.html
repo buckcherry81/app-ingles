@@ -631,36 +631,36 @@
 
         <!-- Vista de tabla para tablet/escritorio -->
         <div class="desktop-dict-only overflow-x-auto">
-          <table class="min-w-full divide-y divide-slate-200 text-sm">
-            <thead class="bg-slate-50 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
+          <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+            <thead class="bg-slate-50 text-left text-[11px] font-bold uppercase tracking-wider text-slate-500">
               <tr>
-                <th class="px-3 py-3 whitespace-nowrap text-center w-12">
-                  <button type="button" onclick="handleSort('starred')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-amber-600 transition" title="Ordenar por destacadas (⭐)">
+                <th class="px-1.5 py-2.5 whitespace-nowrap text-center w-9">
+                  <button type="button" onclick="handleSort('starred')" class="inline-flex items-center gap-0.5 uppercase tracking-wider font-bold text-slate-600 hover:text-amber-600 transition" title="Ordenar por destacadas (⭐)">
                     <span>⭐</span>
-                    <span id="sortIcon-starred" class="text-[11px] text-slate-400">⇅</span>
+                    <span id="sortIcon-starred" class="text-[10px] text-slate-400">⇅</span>
                   </button>
                 </th>
-                <th class="px-4 py-3 whitespace-nowrap">
+                <th class="px-2.5 py-2.5 whitespace-nowrap">
                   <button type="button" onclick="handleSort('english')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-indigo-700 transition" title="Ordenar alfabéticamente (A-Z / Z-A)">
                     <span>Inglés</span>
                     <span id="sortIcon-english" class="text-[11px] text-slate-400">⇅</span>
                   </button>
                 </th>
-                <th class="px-4 py-3">Español</th>
-                <th class="px-4 py-3">Sinónimos</th>
-                <th class="px-4 py-3 whitespace-nowrap">
+                <th class="px-2.5 py-2.5">Español</th>
+                <th class="px-2.5 py-2.5">Sinónimos</th>
+                <th class="px-2.5 py-2.5 whitespace-nowrap">
                   <button type="button" onclick="handleSort('category')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-indigo-700 transition" title="Ordenar categorías alfabéticamente (A-Z / Z-A)">
                     <span>Categoría</span>
                     <span id="sortIcon-category" class="text-[11px] text-slate-400">⇅</span>
                   </button>
                 </th>
-                <th class="px-4 py-3 whitespace-nowrap">
+                <th class="px-2 py-2.5 whitespace-nowrap">
                   <button type="button" onclick="handleSort('level')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-indigo-700 transition" title="Ordenar por nivel (Básico / Avanzado)">
                     <span>Nivel</span>
                     <span id="sortIcon-level" class="text-[11px] text-slate-400">⇅</span>
                   </button>
                 </th>
-                <th class="px-4 py-3 whitespace-nowrap">
+                <th class="px-2 py-2.5 whitespace-nowrap">
                   <div class="flex flex-col gap-1">
                     <button type="button" onclick="handleSort('learned')" class="inline-flex items-center gap-1 uppercase tracking-wider font-bold text-slate-600 hover:text-indigo-700 transition text-left w-fit" title="Ordenar por estado (Aprendidas / Pendientes)">
                       <span>Estado</span>
@@ -672,8 +672,8 @@
                     </label>
                   </div>
                 </th>
-                <th class="px-4 py-3">Notas / Ejemplo</th>
-                <th class="px-4 py-3 text-right">Acciones</th>
+                <th class="px-2.5 py-2.5">Notas / Ejemplo</th>
+                <th class="px-1.5 py-2.5 text-right w-14">Acc.</th>
               </tr>
             </thead>
             <tbody id="vocabTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
@@ -3953,26 +3953,26 @@
 
         return `
           <tr class="hover:bg-slate-50/80 transition ${rowBg}">
-            <td class="px-3 py-3 text-center whitespace-nowrap">${starBtn}</td>
-            <td class="px-4 py-3 font-bold text-slate-900">
+            <td class="px-1.5 py-2.5 text-center whitespace-nowrap">${starBtn}</td>
+            <td class="px-2.5 py-2.5 font-bold text-slate-900">
               <div class="flex items-center gap-1.5">
                 <button type="button" data-speak="${safeEn}" class="vocab-speak-btn w-7 h-7 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white inline-flex items-center justify-center text-xs shrink-0 transition" title="Pronunciar">🔊</button>
                 <span>${safeEn}</span>
               </div>
             </td>
-            <td class="px-4 py-3 text-slate-700 font-medium">${safeEs}</td>
-            <td class="px-4 py-3">${formatSynonymsWithAudio(item.synonyms)}</td>
-            <td class="px-4 py-3 whitespace-nowrap">
-              <span data-tooltip="${escapeHtml(catMeta.tooltip)}" class="cat-tooltip inline-block px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
+            <td class="px-2.5 py-2.5 text-slate-700 font-medium">${safeEs}</td>
+            <td class="px-2.5 py-2.5">${formatSynonymsWithAudio(item.synonyms)}</td>
+            <td class="px-2.5 py-2.5 whitespace-nowrap">
+              <span data-tooltip="${escapeHtml(catMeta.tooltip)}" class="cat-tooltip inline-block px-2 py-0.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
                 ${escapeHtml(catMeta.label)}
               </span>
             </td>
-            <td class="px-4 py-3 whitespace-nowrap">${levelBadge}</td>
-            <td class="px-4 py-3 whitespace-nowrap">${statusBtn}</td>
-            <td class="px-4 py-3">${formatNotesWithAudio(item.notes)}</td>
-            <td class="px-4 py-3 text-right whitespace-nowrap">
-              <button type="button" onclick="openEditModal('${safeId}')" class="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition" title="Editar">✏️</button>
-              <button type="button" onclick="deleteEntry('${safeId}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition" title="Eliminar">🗑️</button>
+            <td class="px-2.5 py-2.5 whitespace-nowrap">${levelBadge}</td>
+            <td class="px-2.5 py-2.5 whitespace-nowrap">${statusBtn}</td>
+            <td class="px-2.5 py-2.5">${formatNotesWithAudio(item.notes)}</td>
+            <td class="px-1.5 py-2.5 text-right whitespace-nowrap">
+              <button type="button" onclick="openEditModal('${safeId}')" class="p-1 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition text-xs" title="Editar">✏️</button>
+              <button type="button" onclick="deleteEntry('${safeId}')" class="p-1 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition text-xs" title="Eliminar">🗑️</button>
             </td>
           </tr>
         `;
